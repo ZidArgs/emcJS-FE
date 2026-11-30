@@ -3,6 +3,8 @@ import AbstractFormElement from "../../AbstractFormElement.js";
 import FormElementRegistry from "../../../../../registry/form/FormElementRegistry.js";
 import {registerFocusable} from "../../../../../util/element/ElementFocusManager.js";
 import Direction from "../../../../../enum/Direction.js";
+import "../../../../icon/FontIcon.js";
+import "../../../../i18n/I18nTooltip.js";
 import "./components/CodeArea.js";
 import TPL from "./CodeInput.js.html" assert {type: "html"};
 import STYLE from "./CodeInput.js.css" assert {type: "css"};
@@ -29,6 +31,10 @@ export default class CodeInput extends AbstractFormElement {
 
     #expandButtonEl;
 
+    #expandButtonIconEl;
+
+    #expandButtonTooltipEl;
+
     constructor() {
         super();
         TPL.apply(this.shadowRoot);
@@ -37,19 +43,11 @@ export default class CodeInput extends AbstractFormElement {
         this.#containerEl = this.shadowRoot.getElementById("container");
         this.#lineInfoEl = this.shadowRoot.getElementById("line-info");
         this.#expandButtonEl = this.shadowRoot.getElementById("expand-button");
+        this.#expandButtonIconEl = this.shadowRoot.getElementById("expand-button-icon");
+        this.#expandButtonTooltipEl = this.shadowRoot.getElementById("expand-button-tooltip");
         this.#inputEl = this.shadowRoot.getElementById("input");
         this.#inputEl.addEventListener("input", () => {
             this.value = this.#inputEl.value;
-        });
-        this.#inputEl.addEventListener("keydown", (event) => {
-            if (event.key === "Enter") {
-                if (event.shiftKey === this.newlineOnShift) {
-                    event.stopPropagation();
-                    return false;
-                } else {
-                    event.preventDefault();
-                }
-            }
         });
         this.#inputEl.addEventListener("selectionchange", (event) => {
             this.#updateCaretPosition(event.data);
@@ -57,11 +55,14 @@ export default class CodeInput extends AbstractFormElement {
         this.#expandButtonEl.addEventListener("click", () => {
             if (this.#containerEl.classList.contains("expanded")) {
                 this.#containerEl.classList.remove("expanded");
-                this.#expandButtonEl.innerText = "⛶";
+                this.#expandButtonIconEl.icon = "resize-max";
+                this.#expandButtonTooltipEl.i18nTooltip = "expand";
             } else {
                 this.#containerEl.classList.add("expanded");
-                this.#expandButtonEl.innerText = "🗙";
+                this.#expandButtonIconEl.icon = "resize-min";
+                this.#expandButtonTooltipEl.i18nTooltip = "close";
             }
+            this.focus();
         });
     }
 

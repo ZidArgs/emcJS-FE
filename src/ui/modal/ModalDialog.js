@@ -246,6 +246,14 @@ export default class ModalDialog extends Modal {
             dialogEl.submit();
             event.stopPropagation();
         });
+        inputEl.addEventListener("keydown", (event) => {
+            // allow submitting through enter press
+            if (event.key === "Enter") {
+                dialogEl.submit();
+                event.stopPropagation();
+                event.preventDefault();
+            }
+        });
         dialogEl.append(inputEl);
         dialogEl.initialFocusElement = inputEl;
         // ---
@@ -273,6 +281,14 @@ export default class ModalDialog extends Modal {
             dialogEl.submit();
             event.stopPropagation();
         });
+        inputEl.addEventListener("keydown", (event) => {
+            // allow submitting through enter press
+            if (event.key === "Enter") {
+                dialogEl.submit();
+                event.stopPropagation();
+                event.preventDefault();
+            }
+        });
         dialogEl.append(inputEl);
         dialogEl.initialFocusElement = inputEl;
         // ---
@@ -299,6 +315,14 @@ export default class ModalDialog extends Modal {
         inputEl.addEventListener("submit", (event) => {
             dialogEl.submit();
             event.stopPropagation();
+        });
+        inputEl.addEventListener("keydown", (event) => {
+            // allow submitting through enter press
+            if (event.key === "Enter") {
+                dialogEl.submit();
+                event.stopPropagation();
+                event.preventDefault();
+            }
         });
         dialogEl.append(inputEl);
         dialogEl.initialFocusElement = inputEl;

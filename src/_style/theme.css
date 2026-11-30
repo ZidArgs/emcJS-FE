@@ -661,6 +661,18 @@ all; top_bottom right_left; top right bottom left
     --keycap-back-color: #d6d6d6;
     --keycap-text-color: #333333;
 
+    /* === signal ===*/
+    --signal-indicator-back-color: #00000000;
+    --signal-indicator-containers-color: #ffffff;
+    --signal-indicator-shadow-color: #000000;
+    --signal-indicator-no-color: #222222;
+    --signal-indicator-0-color: #ff0000;
+    --signal-indicator-25-color: #ffb000;
+    --signal-indicator-50-color: #ffef00;
+    --signal-indicator-75-color: #aeff00;
+    --signal-indicator-100-color: #00ff00;
+
+
     /* === z-index (max = 2147483647) === */
     --z-index-busy-indicator: 1000000000;
     --z-index-input-expanded: 100000000;

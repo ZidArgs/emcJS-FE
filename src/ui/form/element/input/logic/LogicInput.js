@@ -3,6 +3,7 @@ import {isEqual} from "@emcjs/core/util/helper/Comparator.js";
 import {debounce} from "@emcjs/core/util/Debouncer.js";
 import {reduceLogic} from "@emcjs/logic/util/LogicReducer.js";
 import AbstractFormElement from "../../AbstractFormElement.js";
+import {attachButtonAction} from "../../../../../util/form/ButtonActionEventHelper.js";
 import FormElementRegistry from "../../../../../registry/form/FormElementRegistry.js";
 import {registerFocusable} from "../../../../../util/element/ElementFocusManager.js";
 import Direction from "../../../../../enum/Direction.js";
@@ -88,23 +89,13 @@ export default class LogicInput extends ContextMenuManagerMixin(AbstractFormElem
         this.#logicContainerEl = this.shadowRoot.getElementById("logic-container");
         /* --- */
         this.#optimizeButtonEl = this.shadowRoot.getElementById("optimize");
-        this.#optimizeButtonEl.addEventListener("keydown", (event) => {
-            if (event.key === "Enter") {
-                event.stopPropagation();
-            }
-        });
-        this.#optimizeButtonEl.addEventListener("click", (event) => {
+        attachButtonAction(this.#optimizeButtonEl, (event) => {
             this.value = reduceLogic(this.value);
             event.stopPropagation();
         });
         /* --- */
         this.#jsonButtonEl = this.shadowRoot.getElementById("json");
-        this.#jsonButtonEl.addEventListener("keydown", (event) => {
-            if (event.key === "Enter") {
-                event.stopPropagation();
-            }
-        });
-        this.#jsonButtonEl.addEventListener("click", async (event) => {
+        attachButtonAction(this.#jsonButtonEl, async (event) => {
             event.stopPropagation();
             const result = await this.#logicJSONModal.show(this.value);
             if (result) {
@@ -113,23 +104,6 @@ export default class LogicInput extends ContextMenuManagerMixin(AbstractFormElem
         });
         /* --- */
         this.#placeholderEl = this.shadowRoot.getElementById("droptarget");
-        this.#placeholderEl.addEventListener("keydown", (event) => {
-            if (event.key === "Enter") {
-                event.stopPropagation();
-            }
-        });
-        this.#placeholderEl.addEventListener("keydown", (event) => {
-            if (event.key === "Enter") {
-                event.preventDefault();
-                event.stopPropagation();
-            }
-        });
-        this.#placeholderEl.addEventListener("keyup", (event) => {
-            if (event.key === "Enter") {
-                event.stopPropagation();
-                this.#placeholderEl.click();
-            }
-        });
         this.#placeholderEl.ondragover = (event) => {
             event.preventDefault();
             event.stopPropagation();
@@ -150,7 +124,7 @@ export default class LogicInput extends ContextMenuManagerMixin(AbstractFormElem
             event.stopPropagation();
             return false;
         };
-        this.#placeholderEl.addEventListener("click", (event) => {
+        attachButtonAction(this.#placeholderEl, (event) => {
             const e = new Event("placeholderclicked");
             this.dispatchEvent(e);
             event.stopPropagation();

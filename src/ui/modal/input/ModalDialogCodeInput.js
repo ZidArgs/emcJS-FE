@@ -47,6 +47,10 @@ export default class ModalDialogCodeInput extends ModalDialog {
             const {message} = event;
             this.#errorEl.innerHTML = message;
         });
+        this.#inputEl.addEventListener("submit", (event) => {
+            this.submit();
+            event.stopPropagation();
+        });
         this.#errorEl.addEventListener("click", () => {
             this.#inputEl.focus();
         });

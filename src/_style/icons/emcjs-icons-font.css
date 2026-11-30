@@ -5,12 +5,12 @@
 
 @font-face {
     font-family: "emcJS-Icons";
-    src: url("font/emcJS-Icons.eot?t=1796003968876");
-    src: url("font/emcJS-Icons.eot?t=1796003968876#iefix") format("embedded-opentype"),
-        url("font/emcJS-Icons.woff2?t=1796003968876") format("woff2"),
-        url("font/emcJS-Icons.woff?t=1796003968876") format("woff"),
-        url("font/emcJS-Icons.ttf?t=1796003968876") format("truetype"),
-        url("font/emcJS-Icons.svg?t=1796003968876") format("svg");
+    src: url("font/emcJS-Icons.eot?t=1796019909364");
+    src: url("font/emcJS-Icons.eot?t=1796019909364#iefix") format("embedded-opentype"),
+        url("font/emcJS-Icons.woff2?t=1796019909364") format("woff2"),
+        url("font/emcJS-Icons.woff?t=1796019909364") format("woff"),
+        url("font/emcJS-Icons.ttf?t=1796019909364") format("truetype"),
+        url("font/emcJS-Icons.svg?t=1796019909364") format("svg");
     font-weight: normal;
     font-style: normal;
 }

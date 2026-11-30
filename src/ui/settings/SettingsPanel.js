@@ -42,7 +42,6 @@ export default class SettingsPanel extends CustomElement {
         STYLE.apply(this.shadowRoot);
         /* --- */
         this.#errorButtonManager.setFormContext(this.#formContext);
-        this.#formContext.allowEnter = true;
         this.#formContext.hideErrors = false;
         /* --- */
         this.#titleTextEl = this.shadowRoot.getElementById("title-text");

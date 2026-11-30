@@ -24,12 +24,6 @@
         "value": false
     },
     {
-        "type": "SwitchInput",
-        "name": "newlineOnShift",
-        "label": "Hold shift to send on Enter (if off hold shift for newline)",
-        "value": false
-    },
-    {
         "type": "SimpleSelect",
         "name": "resize",
         "label": "Resize",

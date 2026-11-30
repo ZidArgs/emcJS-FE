@@ -1,3 +1,4 @@
+import {attachButtonAction} from "../../../util/form/ButtonActionEventHelper.js";
 import AbstractElement from "./AbstractElement.js";
 import TPL from "./AbstractRestrictorElement.js.html" assert {type: "html"};
 import STYLE from "./AbstractRestrictorElement.js.css" assert {type: "css"};
@@ -21,7 +22,7 @@ export default class AbstractRestrictorElement extends AbstractElement {
         this.#placeholderEl = this.shadowRoot.getElementById("droptarget");
         this.#placeholderEl.ondragover = AbstractElement.allowDrop;
         this.#placeholderEl.ondrop = AbstractElement.dropOnPlaceholder;
-        this.#placeholderEl.addEventListener("click", (event) => {
+        attachButtonAction(this.#placeholderEl, (event) => {
             const e = new Event("placeholderclicked", {
                 bubbles: true,
                 cancelable: true

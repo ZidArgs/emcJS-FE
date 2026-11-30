@@ -67,7 +67,9 @@ export default class AbstractFormElement extends CustomFormElement {
         });
         /* --- */
         this.shadowRoot.addEventListener("keydown", (event) => {
-            if (event.key === "Enter") {
+            if (event.ctrlKey && event.key === "Enter") {
+                event.stopPropagation();
+                event.preventDefault();
                 if (this.form != null) {
                     this.form.dispatchEvent(new Event("submit", {
                         bubbles: true,

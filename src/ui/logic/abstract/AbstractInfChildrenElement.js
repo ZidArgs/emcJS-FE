@@ -1,3 +1,4 @@
+import {attachButtonAction} from "../../../util/form/ButtonActionEventHelper.js";
 import AbstractElement from "./AbstractElement.js";
 import TPL from "./AbstractInfChildrenElement.js.html" assert {type: "html"};
 
@@ -17,7 +18,7 @@ export default class AbstractInfChildrenElement extends AbstractElement {
         this.#placeholderEl = this.shadowRoot.getElementById("droptarget");
         this.#placeholderEl.addEventListener("dragover", AbstractElement.allowDrop);
         this.#placeholderEl.addEventListener("drop", AbstractElement.dropOnPlaceholder);
-        this.#placeholderEl.addEventListener("click", (event) => {
+        attachButtonAction(this.#placeholderEl, (event) => {
             const e = new Event("placeholderclicked", {
                 bubbles: true,
                 cancelable: true

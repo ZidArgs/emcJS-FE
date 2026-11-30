@@ -1,11 +1,5 @@
 [
     {
-        "type": "SwitchInput",
-        "name": "newlineOnShift",
-        "label": "Hold shift to add newline",
-        "value": false
-    },
-    {
         "type": "SimpleSelect",
         "name": "resize",
         "label": "Resize",

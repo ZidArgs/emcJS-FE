@@ -1,0 +1,44 @@
+:host {
+    display: inline-block;
+    width: 1em;
+    height: 1em;
+    background-color: var(--signal-indicator-back-color, #00000000);
+}
+
+.background {
+    position: absolute;
+    color: var(--signal-indicator-containers-color, #ffffff);
+    filter: drop-shadow(var(--signal-indicator-shadow-color, #000000) 1px 1px 1px);
+}
+
+#signal-icon {
+    color: var(--signal-indicator-no-color, #222222);
+    filter: drop-shadow(var(--signal-indicator-shadow-color, #000000) 1px 1px 1px);
+
+    &[icon="cross"] {
+        position: absolute;
+        font-size: 0.5em;
+        top: 0.7em;
+        left: 0.7em;
+    }
+
+    &[icon="signal-0"] {
+        color: var(--signal-indicator-0-color, #ff0000);
+    }
+
+    &[icon="signal-25"] {
+        color: var(--signal-indicator-25-color, #ffb000);
+    }
+
+    &[icon="signal-50"] {
+        color: var(--signal-indicator-50-color, #ffef00);
+    }
+
+    &[icon="signal-75"] {
+        color: var(--signal-indicator-75-color, #aeff00);
+    }
+
+    &[icon="signal-100"] {
+        color: var(--signal-indicator-100-color, #00ff00);
+    }
+}

@@ -70,9 +70,9 @@ export default class KeyBindInput extends IconStyleMixin(AbstractFormElement) {
         });
         this.#inputEl.addEventListener("keydown", (event) => {
             const {
-                key, shiftKey
+                key, ctrlKey
             } = event;
-            if ((key === "Enter" && !shiftKey) || key === " ") {
+            if ((key === "Enter" && !ctrlKey) || key === " ") {
                 this.#keyBindEditPanel.show();
                 event.preventDefault();
                 event.stopPropagation();

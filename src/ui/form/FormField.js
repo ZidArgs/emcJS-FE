@@ -2,6 +2,7 @@ import {immute} from "@emcjs/core/data/Immutable.js";
 import {debounce} from "@emcjs/core/util/Debouncer.js";
 import {instanceOfOne} from "@emcjs/core/util/helper/Class.js";
 import EventTargetManager from "@emcjs/core/util/event/EventTargetManager.js";
+import {attachButtonAction} from "../../util/form/ButtonActionEventHelper.js";
 import CustomElement from "../element/CustomElement.js";
 import CustomFormElement from "../element/CustomFormElement.js";
 import ControlButtonTypes from "../../enum/form/ControlButtonTypes.js";
@@ -95,41 +96,8 @@ export default class FormField extends CustomElement {
         this.#subtextEl = this.shadowRoot.getElementById("subtext");
         this.#errorEl = this.shadowRoot.getElementById("error");
         /* --- */
-        this.#copyEl.addEventListener("click", (event) => {
-            event.stopPropagation();
-            event.preventDefault();
-            this.#copy();
-        });
-        this.#copyEl.addEventListener("keydown", (event) => {
-            if (event.key === "Enter") {
-                event.preventDefault();
-                event.stopPropagation();
-            }
-        });
-        this.#copyEl.addEventListener("keyup", (event) => {
-            if (event.key === "Enter") {
-                event.stopPropagation();
-                this.#copy();
-            }
-        });
-        /* --- */
-        this.#resetEl.addEventListener("click", (event) => {
-            event.stopPropagation();
-            event.preventDefault();
-            this.#reset();
-        });
-        this.#resetEl.addEventListener("keydown", (event) => {
-            if (event.key === "Enter") {
-                event.preventDefault();
-                event.stopPropagation();
-            }
-        });
-        this.#resetEl.addEventListener("keyup", (event) => {
-            if (event.key === "Enter") {
-                event.stopPropagation();
-                this.#reset();
-            }
-        });
+        attachButtonAction(this.#copyEl, () => this.#copy());
+        attachButtonAction(this.#resetEl, () => this.#reset());
         /* --- */
         this.#errorEl.addEventListener("click", () => {
             if (this.assignedElement != null) {
@@ -175,6 +143,7 @@ export default class FormField extends CustomElement {
         if (this.assignedElement != null) {
             this.#assignedFormEl.reset();
             this.#setResetActive(false);
+            this.assignedElement.focus();
         }
     }
 

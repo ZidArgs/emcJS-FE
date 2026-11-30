@@ -30,6 +30,10 @@ export default class ModalDialogRelationSelect extends ModalDialog {
 
         this.#inputEl = els.getElementById("input");
         this.#contentEl.append(this.#inputEl);
+        this.#inputEl.addEventListener("submit", (event) => {
+            this.submit();
+            event.stopPropagation();
+        });
 
         this.#cancelEl = els.getElementById("cancel");
         this.#cancelEl.addEventListener("click", () => this.cancel());

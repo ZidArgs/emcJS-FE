@@ -1,6 +1,10 @@
 <div id="container">
     <div id="header">
-        <button id="expand-button" tabindex="-1">⛶</button>
+        <emc-i18n-tooltip id="expand-button-tooltip" i18n-tooltip="expand">
+            <button id="expand-button" tabindex="-1">
+                <emc-font-icon id="expand-button-icon" icon="resize-max"></emc-font-icon>
+            </button>
+        </emc-i18n-tooltip>
     </div>
     <emc-codearea id="input"></emc-codearea>
     <div id="footer">

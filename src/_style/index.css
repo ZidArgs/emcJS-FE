@@ -1,7 +1,7 @@
 @import "./theme.css";
 @import "./prestyle.css";
 @import "./scrollbar.css";
-@import "./icons/emcjs-icons-font.css";
+@import "./icons/emcJS-Icons-font.css";
 
 body {
     width: 100vw;

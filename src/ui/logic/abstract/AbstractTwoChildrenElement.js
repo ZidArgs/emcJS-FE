@@ -1,3 +1,4 @@
+import {attachButtonAction} from "../../../util/form/ButtonActionEventHelper.js";
 import AbstractElement from "./AbstractElement.js";
 import TPL from "./AbstractTwoChildrenElement.js.html" assert {type: "html"};
 
@@ -28,7 +29,7 @@ export default class AbstractTwoChildrenElement extends AbstractElement {
         this.#placeholder1El.addEventListener("dragover", AbstractElement.allowDrop);
         this.#placeholder0El.addEventListener("drop", AbstractElement.dropOnPlaceholder);
         this.#placeholder1El.addEventListener("drop", AbstractElement.dropOnPlaceholder);
-        this.#placeholder0El.addEventListener("click", (event) => {
+        attachButtonAction(this.#placeholder0El, (event) => {
             const e = new Event("placeholderclicked", {
                 bubbles: true,
                 cancelable: true
@@ -37,7 +38,7 @@ export default class AbstractTwoChildrenElement extends AbstractElement {
             this.dispatchEvent(e);
             event.stopPropagation();
         });
-        this.#placeholder1El.addEventListener("click", (event) => {
+        attachButtonAction(this.#placeholder1El, (event) => {
             const e = new Event("placeholderclicked", {
                 bubbles: true,
                 cancelable: true

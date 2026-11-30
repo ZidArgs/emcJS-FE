@@ -52,8 +52,6 @@ export default class FormContext extends EventTarget {
 
     #ghostInvisible = false;
 
-    #allowEnter = false;
-
     #hideErrors = null;
 
     #mutationObserver = new MutationObserverManager(MUTATION_CONFIG, (mutationsList) => {
@@ -75,16 +73,6 @@ export default class FormContext extends EventTarget {
 
     constructor(initValues = {}) {
         super();
-        this.#formEventManager.set("keydown", (event) => {
-            if (event.keyCode === 13) {
-                if (this.#allowEnter) {
-                    this.submit();
-                }
-                event.preventDefault();
-                event.stopPropagation();
-                return false;
-            }
-        });
         this.#formEventManager.set("submit", (event) => {
             this.submit();
             event.preventDefault();
@@ -229,14 +217,6 @@ export default class FormContext extends EventTarget {
 
     get ghostInvisible() {
         return this.#ghostInvisible;
-    }
-
-    set allowEnter(value) {
-        this.#allowEnter = !!value;
-    }
-
-    get allowEnter() {
-        return this.#allowEnter;
     }
 
     registerFormContainer(formContainerEl) {
