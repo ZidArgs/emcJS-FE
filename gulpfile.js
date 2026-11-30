@@ -42,18 +42,18 @@ function copyCSS() {
 
 function copyFonts() {
     const FILES = [
-        `${IN_PATH}/_fonts/**/*.ttf`,
-        `${IN_PATH}/_fonts/**/*.eot`,
-        `${IN_PATH}/_fonts/**/*.otf`,
-        `${IN_PATH}/_fonts/**/*.woff`,
-        `${IN_PATH}/_fonts/**/*.woff2`,
-        `${IN_PATH}/_fonts/**/*.svg`
+        `${IN_PATH}/_style/**/*.ttf`,
+        `${IN_PATH}/_style/**/*.eot`,
+        `${IN_PATH}/_style/**/*.otf`,
+        `${IN_PATH}/_style/**/*.woff`,
+        `${IN_PATH}/_style/**/*.woff2`,
+        `${IN_PATH}/_style/**/*.svg`
     ];
     let res = gulp.src(FILES);
     if (!REBUILD) {
-        res = res.pipe(changed(`${OUT_PATH}/_fonts`));
+        res = res.pipe(changed(`${OUT_PATH}/_style`));
     }
-    res = res.pipe(gulp.dest(`${OUT_PATH}/_fonts`));
+    res = res.pipe(gulp.dest(`${OUT_PATH}/_style`));
     return res;
 }
 
