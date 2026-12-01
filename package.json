@@ -3,7 +3,7 @@
   "version": "0.3.1",
   "description": "Modular JS API - Frontend",
   "author": "Denis Weiß (ZidArgs)",
-  "license": "MIT",
+  "license": "LGPL-3.0",
   "homepage": "https://github.com/ZidArgs/emcJS-FE",
   "repository": {
     "type": "git",
