@@ -47,7 +47,7 @@
     flex-shrink: 0;
     width: 2em;
     height: 2em;
-    padding: 0.25em;
+    padding: 4px;
     margin: 0px;
     margin-left: calc(-1 * var(--border-width));
     color: var(--button-color);
