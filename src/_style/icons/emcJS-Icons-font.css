@@ -1,0 +1,17 @@
+/*!
+ * emcJS-Icons v0.0.2
+ * License: SIL Open Font License v1.1 with Reserved Font Name emcJS-Icons
+ */
+
+@font-face {
+    font-family: "emcJS-Icons";
+    src: url("font/emcJS-Icons.eot?t=1796128366545");
+    src: url("font/emcJS-Icons.eot?t=1796128366545#iefix") format("embedded-opentype"),
+        url("font/emcJS-Icons.woff2?t=1796128366545") format("woff2"),
+        url("font/emcJS-Icons.woff?t=1796128366545") format("woff"),
+        url("font/emcJS-Icons.ttf?t=1796128366545") format("truetype"),
+        url("font/emcJS-Icons.svg?t=1796128366545") format("svg");
+    font-weight: normal;
+    font-style: normal;
+}
+
