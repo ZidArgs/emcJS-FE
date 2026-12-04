@@ -33,10 +33,10 @@ SourceImport.registerImportHandler("css", (sourceDir, name, contentPath) => {
     // if the file exists
     if (fs.existsSync(resolvedPath)) {
         const fileContent = fs.readFileSync(resolvedPath).toString();
-        return `const ${name} = new GlobalStyle(\`\n${fileContent.replace(/\\/g, "\\\\").split("\n").map((l) => `    ${l}`).join("\n")}\n\`);\n`;
+        return `const ${name} = new CSSTemplate(\`\n${fileContent.replace(/\\/g, "\\\\").split("\n").map((l) => `    ${l}`).join("\n")}\n\`, import.meta.url);\n`;
     }
     return `throw new Error("the imported file ${resolvedPath.replace(/\\/g, "/")} does not exist");\n`;
 }, () => {
     const modulePath = normalizePath(`${PACKAGE_NAME}/${CSSTemplatePath}`);
-    return `import GlobalStyle from "${modulePath}";`;
+    return `import CSSTemplate from "${modulePath}";`;
 });

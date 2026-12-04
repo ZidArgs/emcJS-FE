@@ -1,22 +1,29 @@
 import "../../polyfills/adoptedStyleSheet.polyfill.js";
 
+const URI_REGEXP = /(url\((?:"|')?)(.*?)((?:"|')?\))/g;
+
 const INDEX = new Map();
 
 export default class CSSTemplate {
 
     #stylesheets;
 
-    constructor(rules) {
+    constructor(rules, baseUrl) {
         if (rules instanceof CSSStyleSheet) {
             this.#stylesheets = rules;
-        } else if ("replaceSync" in CSSStyleSheet.prototype) {
-            const styleSheet = new CSSStyleSheet();
-            styleSheet.replaceSync(rules);
-            this.#stylesheets = styleSheet;
-        } else {
-            const element = document.createElement("style");
-            element.innerHTML = rules;
-            this.#stylesheets = element;
+        } else if (typeof rules === "string") {
+            if (baseUrl) {
+                rules = resolveBaseUrl(rules, baseUrl);
+            }
+            if ("replaceSync" in CSSStyleSheet.prototype) {
+                const styleSheet = new CSSStyleSheet(/* {baseUrl} */);
+                styleSheet.replaceSync(rules);
+                this.#stylesheets = styleSheet;
+            } else {
+                const element = document.createElement("style");
+                element.innerHTML = rules;
+                this.#stylesheets = element;
+            }
         }
     }
 
@@ -40,4 +47,15 @@ export default class CSSTemplate {
         return INDEX.get(ref);
     }
 
+}
+
+function resolveBaseUrl(rules, baseUrl) {
+    return rules.replace(URI_REGEXP, (match, prefix, urlValue, postfix) => {
+        if (urlValue.startsWith("data:")) {
+            return match;
+        }
+        const resultUrl = new URL(urlValue, baseUrl);
+        const resultPath = resultUrl.pathname;
+        return `${prefix}${resultPath}${postfix}`;
+    });
 }
