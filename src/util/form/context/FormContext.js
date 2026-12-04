@@ -1,4 +1,4 @@
-import ObservableStorage from "@emcjs/core/data/storage/observable/ObservableStorage.js";
+import BufferedStorage from "@emcjs/core/data/storage/buffered/BufferedStorage.js";
 import EventMultiTargetManager from "@emcjs/core/util/event/EventMultiTargetManager.js";
 import EventTargetManager from "@emcjs/core/util/event/EventTargetManager.js";
 import {
@@ -36,7 +36,7 @@ const REGISTERED_FORMS = new WeakMap();
 
 export default class FormContext extends EventTarget {
 
-    #dataStorage = new ObservableStorage();
+    #dataStorage = new BufferedStorage();
 
     #validators = new Set();
 

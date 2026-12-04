@@ -1,5 +1,5 @@
 import AppStateStorageWrapper from "@emcjs/core/data/state/AppStateStorageWrapper.js";
-import ObservableStorage from "@emcjs/core/data/storage/observable/ObservableStorage.js";
+import BufferedStorage from "@emcjs/core/data/storage/buffered/BufferedStorage.js";
 import {debounce} from "@emcjs/core/util/Debouncer.js";
 import {parseJSON} from "@emcjs/core/util/json/JSON.js";
 import EventTargetManager from "@emcjs/core/util/event/EventTargetManager.js";
@@ -83,8 +83,8 @@ export default class AbstractFormContentContext extends EventTarget {
     }
 
     set storage(value) {
-        if (value != null && !(value instanceof ObservableStorage) && !(value instanceof AppStateStorageWrapper)) {
-            throw new TypeError("ObservableStorage or AppStateStorageWrapper expected");
+        if (value != null && !(value instanceof BufferedStorage) && !(value instanceof AppStateStorageWrapper)) {
+            throw new TypeError("BufferedStorage or AppStateStorageWrapper expected");
         }
         if (this.#storage != value) {
             this.#storage = value;

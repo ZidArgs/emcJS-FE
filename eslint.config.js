@@ -41,7 +41,9 @@ export default defineConfig([
                 ...globals.node,
                 WeakRef: false,
                 Iterator: false,
-                importScripts: false
+                importScripts: false,
+                Float16Array: false,
+                cookieStore: false
             },
 
             parser: babelParser,
