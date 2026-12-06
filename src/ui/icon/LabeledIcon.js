@@ -71,18 +71,22 @@ export default class LabeledIcon extends CustomElement {
     attributeChangedCallback(name, oldValue, newValue) {
         if (oldValue != newValue) {
             switch (name) {
-                case "src":
-                    this.#iconEl.style.backgroundImage = `url("${newValue}")`;
-                    break;
-                case "text":
+                case "src": {
+                    if (newValue) {
+                        this.#iconEl.style.backgroundImage = `url("${newValue}")`;
+                    } else {
+                        this.#iconEl.style.backgroundImage = "";
+                    }
+                } break;
+                case "text": {
                     this.#iconEl.innerHTML = newValue;
-                    break;
-                case "halign":
+                } break;
+                case "halign": {
                     this.#iconEl.style.justifyContent = getAlign(newValue);
-                    break;
-                case "valign":
+                } break;
+                case "valign": {
                     this.#iconEl.style.alignItems = getAlign(newValue);
-                    break;
+                } break;
             }
         }
     }

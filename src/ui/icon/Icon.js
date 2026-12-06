@@ -27,8 +27,16 @@ export default class Icon extends CustomElement {
     }
 
     attributeChangedCallback(name, oldValue, newValue) {
-        if (name === "src" && oldValue != newValue) {
-            this.#iconEl.style.backgroundImage = `url("${newValue}")`;
+        if (oldValue != newValue) {
+            switch (name) {
+                case "src": {
+                    if (newValue) {
+                        this.#iconEl.style.backgroundImage = `url("${newValue}")`;
+                    } else {
+                        this.#iconEl.style.backgroundImage = "";
+                    }
+                } break;
+            }
         }
     }
 

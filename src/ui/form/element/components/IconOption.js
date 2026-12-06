@@ -1,4 +1,3 @@
-import {isHttpUrl} from "@emcjs/core/util/helper/CheckType.js";
 import CustomElement from "../../../element/CustomElement.js";
 import TPL from "./IconOption.js.html" assert {type: "html"};
 import STYLE from "./IconOption.js.css" assert {type: "css"};
@@ -74,7 +73,7 @@ export default class IconOption extends CustomElement {
         switch (name) {
             case "icon": {
                 if (oldValue != newValue) {
-                    if (isHttpUrl(newValue)) {
+                    if (newValue) {
                         this.#iconEl.style.backgroundImage = `url("${newValue}")`;
                     } else {
                         this.#iconEl.style.backgroundImage = "";
