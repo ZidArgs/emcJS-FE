@@ -30,7 +30,9 @@ export default class DataGridCellBoolOrLogic extends DataGridCell {
         this.#inputEl.addEventListener("action", async () => {
             if (this.#boolOrLogicModal != null) {
                 const value = await this.#boolOrLogicModal.show(this.value);
-                this.#onInput(value);
+                if (value !== undefined) {
+                    this.#onInput(value);
+                }
             }
         });
     }

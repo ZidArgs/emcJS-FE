@@ -121,11 +121,12 @@
     flex-shrink: 0;
     height: 1em;
     width: 1.5em;
+    margin-left: 4px;
     border-radius: 1em;
     color: var(--button-count-text-color, #ffffff);
     background-color: var(--button-count-back-color, #222222);
     font-family: monospace;
-    font-size: 1.4em;
+    font-size: 1em;
     line-height: 0.8em;
     content: attr(count-value);
 }

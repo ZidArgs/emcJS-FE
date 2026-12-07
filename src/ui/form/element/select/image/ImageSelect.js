@@ -63,6 +63,10 @@ export default class ImageSelect extends AbstractFormElement {
         });
         this.#imageEl = this.shadowRoot.getElementById("image");
         this.#inputEl = this.shadowRoot.getElementById("input");
+        /* --- */
+        this.#imageEl.addEventListener("error", () => {
+            this.#imageEl.src = "";
+        });
         this.#inputEl.addEventListener("focus", () => {
             this.#buttonEl.focus();
         });
@@ -91,8 +95,8 @@ export default class ImageSelect extends AbstractFormElement {
 
     async #showImageSelectModal() {
         const result = await this.#imageSelectModal.show(this.value);
-        if (result) {
-            this.value =  result;
+        if (result != null) {
+            this.value = result;
             this.dispatchEvent(new Event("input", {
                 bubbles: true,
                 cancelable: true
@@ -179,10 +183,10 @@ export default class ImageSelect extends AbstractFormElement {
     renderValue(value) {
         if (value != null && value !== "") {
             const data = this.#imageSelectPreviewManager.get(value);
-            this.#imageEl.data = value;
+            this.#imageEl.src = value;
             this.#inputEl.i18nValue = data?.label || value;
         } else {
-            this.#imageEl.data = "";
+            this.#imageEl.src = "";
             this.#inputEl.i18nValue = "";
         }
     }

@@ -163,12 +163,15 @@ export default class ImageSelectModal extends ModalDialog {
     async show(value) {
         this.#value = value;
         this.#applyValue();
-        const result = await super.show();
-        return result && this.#value;
+        return await super.show();
     }
 
-    get value() {
+    getSubmitValue() {
         return this.#value;
+    }
+
+    getCancelValue() {
+        return;
     }
 
     #applyValue() {

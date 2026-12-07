@@ -7,7 +7,7 @@
     color: var(--form-invalid-text-color, #a70000);
     background-color: var(--form-invalid-back-color, #ffeeee);
     font-size: 0.9em;
-    line-height: 1.4em;
+    line-height: 1.5em;
     cursor: pointer;
     user-select: none;
 

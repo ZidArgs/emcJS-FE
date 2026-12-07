@@ -38,6 +38,10 @@ export default class BoolOrLogicModal extends ModalDialog {
         return this.#inputEl.value;
     }
 
+    getCancelValue() {
+        return;
+    }
+
     set caption(value) {
         if (typeof value === "string" && value !== "") {
             super.caption = `Edit logic: ${value}`;

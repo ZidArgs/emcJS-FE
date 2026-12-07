@@ -19,9 +19,24 @@ export default class RangeInput extends SliderInput {
         STYLE.apply(this.shadowRoot);
         /* --- */
         this.#numberEl = this.shadowRoot.getElementById("number");
-        this.#numberEl.addEventListener("change", (event) => {
-            this.value = this.#numberEl.value;
+        this.#numberEl.addEventListener("input", (event) => {
             event.stopPropagation();
+        });
+        this.#numberEl.addEventListener("change", (event) => {
+            const value = parseInt(this.#numberEl.value) || 0;
+            if (value < this.min) {
+                this.value = this.min;
+            } else if (value > this.max) {
+                this.value = this.max;
+            } else  {
+                this.value = value;
+            }
+            event.stopPropagation();
+            // send input event
+            this.dispatchEvent(new Event("input", {
+                bubbles: true,
+                cancelable: true
+            }));
         });
     }
 

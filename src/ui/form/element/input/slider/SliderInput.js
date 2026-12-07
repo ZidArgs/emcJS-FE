@@ -59,7 +59,7 @@ export default class SliderInput extends AbstractFormElement {
     }
 
     get min() {
-        return this.getNumberAttribute("min");
+        return this.getNumberAttribute("min") ?? 0;
     }
 
     set max(value) {
@@ -67,7 +67,7 @@ export default class SliderInput extends AbstractFormElement {
     }
 
     get max() {
-        return this.getNumberAttribute("max");
+        return this.getNumberAttribute("max") ?? 10;
     }
 
     set gradations(value) {
@@ -119,8 +119,8 @@ export default class SliderInput extends AbstractFormElement {
     }
 
     #setRange() {
-        const min = parseInt(this.getAttribute("min") || "0");
-        const max = parseInt(this.getAttribute("max") || "10");
+        const min = this.min;
+        const max = this.max;
         if (min < max) {
             const parts = max - min;
             this.#inputWrapperEl.style.setProperty("--range-parts", parts);
@@ -132,8 +132,8 @@ export default class SliderInput extends AbstractFormElement {
     }
 
     #applyValueToBar(value) {
-        const min = parseInt(this.getAttribute("min") || "0");
-        const max = parseInt(this.getAttribute("max") || "10");
+        const min = this.min;
+        const max = this.max;
         if (min < max) {
             if (value !== "") {
                 this.#inputWrapperEl.style.setProperty("--range-value", value - min);
@@ -150,8 +150,8 @@ export default class SliderInput extends AbstractFormElement {
     // TODO add gradation increment value
     #applyGradationsValue() {
         if (this.gradations) {
-            const min = parseInt(this.getAttribute("min") || "0");
-            const max = parseInt(this.getAttribute("max") || "10");
+            const min = this.min;
+            const max = this.max;
             if (min < max) {
                 const parts = max - min;
                 if (parts < this.#inputEl.offsetWidth / 10) {

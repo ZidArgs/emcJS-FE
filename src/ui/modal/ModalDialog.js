@@ -120,10 +120,10 @@ export default class ModalDialog extends Modal {
     async show() {
         return new Promise((resolve) => {
             this.#onsubmit = function(value) {
-                resolve(value ?? true);
+                resolve(value);
             };
-            this.#oncancel = function() {
-                resolve(false);
+            this.#oncancel = function(value) {
+                resolve(value);
             };
             this.#onclose = function() {
                 resolve();
@@ -148,13 +148,16 @@ export default class ModalDialog extends Modal {
 
     cancel() {
         this.remove();
+        const value = this.getCancelValue();
         if (this.#oncancel) {
-            this.#oncancel();
+            this.#oncancel(value);
             this.#onsubmit = null;
             this.#oncancel = null;
             this.#onclose = null;
         }
-        this.dispatchEvent(new Event("cancel"));
+        const ev = new Event("cancel");
+        ev.value = value;
+        this.dispatchEvent(ev);
     }
 
     close() {
@@ -170,6 +173,10 @@ export default class ModalDialog extends Modal {
 
     getSubmitValue() {
         return true;
+    }
+
+    getCancelValue() {
+        return false;
     }
 
     static setDialogIcon(type, config) {
