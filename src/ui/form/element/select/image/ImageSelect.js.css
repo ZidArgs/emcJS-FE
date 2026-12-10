@@ -151,8 +151,7 @@
     pointer-events: none;
 }
 
-#image:not([src]),
-#image[src=""] {
+#image.error {
     display: none;
 }
 

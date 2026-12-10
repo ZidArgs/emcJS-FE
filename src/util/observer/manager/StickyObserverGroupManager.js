@@ -8,6 +8,10 @@ export default class StickyObserverGroupManager {
         this.#stickyObserver = stickyObserver;
     }
 
+    refresh() {
+        this.#stickyObserver.refresh();
+    }
+
     observe(node) {
         if (!(node instanceof Node)) {
             throw new TypeError("node must be an instance of Node");

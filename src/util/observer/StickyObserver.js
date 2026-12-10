@@ -74,6 +74,10 @@ export default class StickyObserver {
         this.#styleChangeObserver.blacklistClass(this.#stuckClassName);
     }
 
+    refresh() {
+        this.#styleChangeObserver.refreshStyle();
+    }
+
     set stuckClassName(value) {
         if (this.#stuckClassName !== value) {
             this.#styleChangeObserver.unblacklistClass(this.#stuckClassName);

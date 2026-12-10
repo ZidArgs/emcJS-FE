@@ -64,8 +64,11 @@ export default class ImageSelect extends AbstractFormElement {
         this.#imageEl = this.shadowRoot.getElementById("image");
         this.#inputEl = this.shadowRoot.getElementById("input");
         /* --- */
+        this.#imageEl.addEventListener("load", () => {
+            this.#imageEl.classList.remove("error");
+        });
         this.#imageEl.addEventListener("error", () => {
-            this.#imageEl.src = "";
+            this.#imageEl.classList.add("error");
         });
         this.#inputEl.addEventListener("focus", () => {
             this.#buttonEl.focus();

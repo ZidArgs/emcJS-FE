@@ -109,6 +109,7 @@ export default class DataGrid extends DataReceiverMixin(CustomElement) {
         this.#headerManager = new HeaderManager(this.#headerEl, this.#stickyObserver, this.#internalId);
         this.#headerManager.addEventListener("afterrender", debounce(async () => {
             this.#calculateCellFixes(this.#headEl);
+            this.#stickyObserver.refresh();
         }));
         this.#stickyObserver.onStuckChange((entries) => {
             for (const entry of entries) {
@@ -123,6 +124,7 @@ export default class DataGrid extends DataReceiverMixin(CustomElement) {
             this.#updateSelectionAfterRender();
             this.#refreshStuckAfterRender();
             this.#applyCellFixes(this.#bodyEl);
+            this.#stickyObserver.refresh();
         }));
         this.#rowManager.addEventListener("sort-change", (event) => {
             event.stopPropagation();
