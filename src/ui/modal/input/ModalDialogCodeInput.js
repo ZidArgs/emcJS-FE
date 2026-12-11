@@ -1,9 +1,13 @@
 import ModalDialog from "../ModalDialog.js";
-import Toast from "../../overlay/message/Toast.js";
+import Toast from "../../../util/toast/Toast.js";
 import "../../form/button/Button.js";
 import "../../form/element/input/code/CodeInput.js";
 import TPL from "./ModalDialogCodeInput.js.html" assert {type: "html"};
 import STYLE from "./ModalDialogCodeInput.js.css" assert {type: "css"};
+import {
+    readTextFromClipboard, writeTextToClipboard
+} from "../../../util/Clipboard.js";
+import {isNull} from "@emcjs/core/util/helper/CheckType.js";
 
 export default class ModalDialogCodeInput extends ModalDialog {
 
@@ -62,12 +66,13 @@ export default class ModalDialogCodeInput extends ModalDialog {
             if (!this.#inputEl.readOnly) {
                 event.stopPropagation();
                 event.preventDefault();
-                try {
-                    this.#inputEl.value = await navigator.clipboard.readText();
+                const cbText = await readTextFromClipboard();
+                if (!isNull(cbText)) {
+                    this.#inputEl.value = cbText;
                     this.#inputEl.dispatchEvent(new Event("input"));
-                    Toast.success("pasted from clipboard");
-                } catch {
-                    Toast.error("could not paste from clipboard");
+                    Toast.success({text: "pasted from clipboard"});
+                } else {
+                    Toast.error({text: "could not paste from clipboard"});
                 }
             }
         });
@@ -77,11 +82,10 @@ export default class ModalDialogCodeInput extends ModalDialog {
         this.#copyEl.addEventListener("click", async (event) => {
             event.stopPropagation();
             event.preventDefault();
-            try {
-                await navigator.clipboard.writeText(this.#inputEl.value ?? "");
-                Toast.success("copied to clipboard");
-            } catch {
-                Toast.error("could not write to clipboard");
+            if (await writeTextToClipboard(this.#inputEl.value ?? "")) {
+                Toast.success({text: "copied to clipboard"});
+            } else {
+                Toast.error({text: "could not copy to clipboard"});
             }
         });
         this.#footerEl.prepend(this.#copyEl);

@@ -1,8 +1,4 @@
-export async function copyToClipboard(text) {
-    return await modernCopy(text) || legacyCopy(text);
-}
-
-async function modernCopy(text) {
+export async function writeTextToClipboard(text) {
     if (navigator.clipboard && window.isSecureContext) {
         try {
             await navigator.clipboard.writeText(text);
@@ -14,23 +10,59 @@ async function modernCopy(text) {
     return false;
 }
 
-// Fallback for insecure contexts
-function legacyCopy(text) {
-    let success = false;
-    const textarea = document.createElement("textarea");
-    textarea.value = text;
-    textarea.style.position = "fixed";
-    textarea.style.opacity = "0";
-    document.body.appendChild(textarea);
-    textarea.focus();
-    textarea.select();
-
-    try {
-        success = document.execCommand("copy");
-    } catch {
-        success = false;
-    } finally {
-        document.body.removeChild(textarea);
+export async function writeJSONToClipboard(obj) {
+    if (navigator.clipboard && window.isSecureContext) {
+        try {
+            await navigator.clipboard.writeText(JSON.stringify(obj));
+            return true;
+        } catch {
+            // ignore
+        }
     }
-    return success;
+    return false;
+}
+
+export async function writeToClipboard(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+        try {
+            await navigator.clipboard.write(text);
+            return true;
+        } catch {
+            // ignore
+        }
+    }
+    return false;
+}
+
+export async function readTextFromClipboard() {
+    if (navigator.clipboard && window.isSecureContext) {
+        try {
+            return await navigator.clipboard.readText();
+        } catch {
+            // ignore
+        }
+    }
+    return null;
+}
+
+export async function readJSONFromClipboard() {
+    if (navigator.clipboard && window.isSecureContext) {
+        try {
+            return JSON.parse(await navigator.clipboard.readText());
+        } catch {
+            // ignore
+        }
+    }
+    return null;
+}
+
+export async function readFromClipboard() {
+    if (navigator.clipboard && window.isSecureContext) {
+        try {
+            return await navigator.clipboard.read();
+        } catch {
+            // ignore
+        }
+    }
+    return null;
 }

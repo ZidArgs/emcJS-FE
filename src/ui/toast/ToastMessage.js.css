@@ -1,0 +1,114 @@
+:host {
+    display: block;
+    margin: 5px;
+    min-width: 250px;
+    color: var(--color, #000000);
+    background-color: var(--background-color, #ffffff);
+    box-shadow: #00000080 5px 5px 4px 2px;
+    user-select: none;
+    cursor: pointer;
+    --color: #000000;
+    --background-color: #ffffff;
+}
+
+:host(.fade-out) {
+    pointer-events: none !important;
+}
+
+:host([type="info"]) {
+    --color: #00529b;
+    --background-color: #bde5f8;
+}
+
+:host([type="success"]) {
+    --color: #427800;
+    --background-color: #bdf8ca;
+}
+
+:host([type="warning"]) {
+    --color: #9f6000;
+    --background-color: #feefb3;
+}
+
+:host([type="error"]) {
+    --color: #d8000c;
+    --background-color: #ffd2d2;
+}
+
+#text {
+    position: relative;
+    box-sizing: border-box;
+    display: inline-block;
+    max-height: 500px;
+    padding: 20px;
+    white-space: pre;
+    font-weight: bold;
+    overflow-y: auto;
+}
+
+#close {
+    position: absolute;
+    top: 2px;
+    right: 2px;
+    display: none;
+    width: 15px;
+    height: 15px;
+    padding: 0px;
+    border: none;
+    align-items: center;
+    justify-content: center;
+    color: var(--color, #000000);
+    background-color: transparent;
+    appearance: none;
+    cursor: pointer;
+    font-size: 10px;
+    line-height: 1em;
+}
+
+:host([can-close]:not([can-close="false"])) #close {
+    display: flex;
+}
+
+#close:hover {
+    color: var(--background-color, #ffffff);
+    background-color: var(--color, #ff0000);
+}
+
+#close:focus {
+    outline: none;
+}
+
+#autoclose {
+    position: absolute;
+    right: 0;
+    top: 7px;
+    width: 0px;
+    height: 4px;
+    background-color: var(--color, #ff0000);
+    pointer-events: none;
+    opacity: 0;
+}
+
+:host([can-close]:not([can-close="false"])) #autoclose {
+    right: 22px;
+    --close-margin: 27px;
+}
+
+:host([show-progress]:not([show-progress="false"])) #autoclose {
+    opacity: 1;
+}
+
+:host(:hover) #autoclose,
+#autoclose.paused {
+    animation-play-state: paused !important;
+}
+
+@keyframes autoclose {
+    0% {
+        width: calc(100% - var(--close-margin, 0));
+    }
+
+    100% {
+        width: 0;
+    }
+}

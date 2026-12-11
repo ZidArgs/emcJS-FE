@@ -1,0 +1,128 @@
+:host {
+    position: fixed;
+    display: flex;
+    flex-direction: column;
+    margin: 10px;
+    z-index: var(--z-index-tooltop, 900800);
+    pointer-events: none;
+}
+
+:host([position^=top-]) {
+    flex-direction: column-reverse;
+    top: 0;
+}
+
+:host([position^=bottom-]) {
+    bottom: 0;
+}
+
+:host([position$=-left]) {
+    left: 0;
+
+    ::slotted(*) {
+        animation: popin-left ease-in-out 1 200ms;
+    }
+}
+
+:host([position$=-right]) {
+    right: 0;
+
+    ::slotted(*) {
+        animation: popin-right ease-in-out 1 200ms;
+    }
+}
+
+:host([position$=-center]) {
+    left: 50%;
+    transform: translate(-50%);
+}
+
+:host([position=top-center]) {
+    ::slotted(*) {
+        animation: popin-top-center ease-in-out 1 100ms;
+    }
+}
+
+:host([position=bottom-center]) {
+    ::slotted(*) {
+        animation: popin-bottom-center ease-in-out 1 100ms;
+    }
+}
+
+::slotted(*) {
+    pointer-events: all;
+}
+
+::slotted(.fade-out) {
+    animation: fade-out ease-in-out 1 200ms !important;
+}
+
+@keyframes popin-left {
+    0% {
+        max-height: 0px;
+        margin: 0px 5px;
+        transform: translateX(-150%);
+    }
+
+    50% {
+        max-height: 500px;
+        margin: 5px;
+        transform: translateX(-150%);
+    }
+
+    100% {
+        transform: translateX(0%);
+    }
+}
+
+@keyframes popin-right {
+    0% {
+        max-height: 0px;
+        margin: 0px 5px;
+        transform: translateX(150%);
+    }
+
+    50% {
+        max-height: 500px;
+        margin: 5px;
+        transform: translateX(150%);
+    }
+
+    100% {
+        transform: translateX(0%);
+    }
+}
+
+@keyframes popin-top-center {
+    0% {
+        transform: translateY(-150%);
+    }
+
+    100% {
+        transform: translateX(0%);
+    }
+}
+
+@keyframes popin-bottom-center {
+    0% {
+        transform: translateY(150%);
+    }
+
+    100% {
+        transform: translateX(0%);
+    }
+}
+
+@keyframes fade-out {
+    0% {
+        opacity: 1;
+        max-height: 500px;
+        margin: 5px;
+    }
+
+    100% {
+        opacity: 0;
+        max-height: 0px;
+        margin: 0px 5px;
+    }
+}

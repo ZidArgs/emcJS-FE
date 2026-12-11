@@ -7,9 +7,9 @@ import CustomElement from "../element/CustomElement.js";
 import CustomFormElement from "../element/CustomFormElement.js";
 import ControlButtonTypes from "../../enum/form/ControlButtonTypes.js";
 import {allNodesConnected} from "../../util/observer/IsConnectedObserver.js";
-import Toast from "../overlay/message/Toast.js";
 import AbstractFormElement from "./element/AbstractFormElement.js";
-import {copyToClipboard} from "../../util/Clipboard.js";
+import {writeTextToClipboard} from "../../util/Clipboard.js";
+import Toast from "../../util/toast/Toast.js";
 import "../i18n/I18nLabel.js";
 import "../i18n/I18nTextbox.js";
 import "../i18n/I18nTooltip.js";
@@ -131,11 +131,11 @@ export default class FormField extends CustomElement {
         this.#resolveFormElements();
     }
 
-    #copy() {
-        if (copyToClipboard(this.#getValue() ?? "")) {
-            Toast.success("copied to clipboard");
+    async #copy() {
+        if (await writeTextToClipboard(this.#getValue() ?? "")) {
+            Toast.success({text: "copied to clipboard"});
         } else {
-            Toast.error("could not write to clipboard");
+            Toast.error({text: "could not copy to clipboard"});
         }
     }
 
