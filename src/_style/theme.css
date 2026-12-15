@@ -32,15 +32,15 @@ all; top_bottom right_left; top right bottom left
     --navigation-button-margin-y: 2px;
     --navigation-button-text-color: var(--navigation-text-color);
     --navigation-button-back-color: var(--navigation-back-color);
-    --navigation-button-border-width: 0px;
     --navigation-button-border-color: #000000;
+    --navigation-button-border-width: 0px;
     --navigation-button-border-radius: 0px;
     --navigation-button-marker-color: #000000;
 
 
     /* === hamburger button === */
-    --hamburger-button-border-width: 0px;
     --hamburger-button-border-color: transparent;
+    --hamburger-button-border-width: 0px;
     --hamburger-button-border-radius: 0px;
     --hamburger-button-text-color: var(--navigation-text-color);
     --hamburger-button-back-color: var(--navigation-back-color);
@@ -175,8 +175,8 @@ all; top_bottom right_left; top right bottom left
     /* === input key === */
     --input-key-text-color: #000000;
     --input-key-back-color: #e5e5e5;
-    --input-key-border-width: 1px;
     --input-key-border-color: #222222;
+    --input-key-border-width: 1px;
     --input-key-border-radius: 4px;
     --input-key-shadow-color: #9d9d9d;
 
@@ -462,8 +462,8 @@ all; top_bottom right_left; top right bottom left
     /* === progress === */
     --progress-track-color: #ffffff;
     --progress-fill-color: #00eeff;
-    --progress-border-width: var(--input-border-width);
     --progress-border-color: var(--input-border-color);
+    --progress-border-width: var(--input-border-width);
     --progress-border-radius: var(--input-border-radius);
 
     /* === image/icon === */
@@ -625,13 +625,13 @@ all; top_bottom right_left; top right bottom left
     --scrollbar-size: 8px;
 
     --scrollbar-track-color: var(--page-back-color);
-    --scrollbar-track-border-width: 0px;
     --scrollbar-track-border-color: var(--page-border-color);
+    --scrollbar-track-border-width: 0px;
     --scrollbar-track-border-radius: 0px;
 
     --scrollbar-corner-color: #00000000;
-    --scrollbar-corner-border-width: 0px;
     --scrollbar-corner-border-color: #00000000;
+    --scrollbar-corner-border-width: 0px;
     --scrollbar-corner-border-radius: 0px;
 
     --scrollbar-resizer-top-color: #525252;
