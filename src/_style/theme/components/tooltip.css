@@ -1,0 +1,7 @@
+:root,
+:host {
+    /* === tooltip === */
+    --tooltip-back-color: var(--emc-back-color);
+    --tooltip-text-color: var(--emc-text-color);
+    --tooltip-border-color: var(--emc-border-color);
+}

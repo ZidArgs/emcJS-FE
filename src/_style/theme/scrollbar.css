@@ -27,6 +27,7 @@
     --scrollbar-thumb-active-color: var(--scrollbar-thumb-hover-color);
     --scrollbar-thumb-active-border-color: var(--scrollbar-thumb-hover-border-color);
 
+    /* TODO */
     --scrollbar-disabled-track-color: var(--input-disabled-back-color);
     --scrollbar-disabled-track-border-color: var(--input-disabled-text-color);
     --scrollbar-disabled-corner-color: #00000000;

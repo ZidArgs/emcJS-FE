@@ -1,0 +1,12 @@
+:root,
+:host {
+    /* === tree === */
+    --tree-back-color: var(--emc-back-color);
+    --tree-text-color: var(--emc-text-color);
+
+    --tree-hover-back-color: var(--emc-hover-back-color);
+    --tree-hover-text-color: var(--emc-hover-text-color);
+
+    --tree-marked-back-color: var(--emc-marked-back-color);
+    --tree-marked-text-color: var(--emc-marked-text-color);
+}

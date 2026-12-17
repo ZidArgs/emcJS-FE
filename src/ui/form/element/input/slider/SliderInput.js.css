@@ -3,20 +3,20 @@
     width: 200px;
     min-width: 200px;
     height: 2em;
-    --track-color: var(--range-track-color, #cccccc);
-    --fill-color: var(--range-fill-color, #b3e5ec);
-    --button-background-color: var(--range-button-back-color, #cccccc);
+    --track-color: var(--slider-track-color, #cccccc);
+    --fill-color: var(--slider-fill-color, #b3e5ec);
+    --button-background-color: var(--slider-button-back-color, #cccccc);
     --button-border-style: solid;
-    --button-border-width: var(--range-button-border-width, 1px);
-    --button-border-color: var(--range-button-border-color, #222222);
-    --button-border-radius: var(--range-button-border-radius, 2px);
-    --button-hover-background-color: var(--range-button-hover-back-color, #b3e5ec);
-    --button-hover-border-color: var(--range-button-hover-border-color, #222222);
+    --button-border-width: var(--slider-button-border-width, 1px);
+    --button-border-color: var(--slider-button-border-color, #222222);
+    --button-border-radius: var(--slider-button-border-radius, 2px);
+    --button-hover-background-color: var(--slider-button-hover-back-color, #b3e5ec);
+    --button-hover-border-color: var(--slider-button-hover-border-color, #222222);
 }
 
 :host(:invalid) {
-    --track-color: var(--range-invalid-track-color, #d8b5ad);
-    --fill-color: var(--range-invalid-fill-color, #ff9987);
+    --track-color: var(--slider-invalid-track-color, #d8b5ad);
+    --fill-color: var(--slider-invalid-fill-color, #ff9987);
     --background-color: var(--input-invalid-back-color, #ffebeb);
     --border-color: var(--input-invalid-border-color, #ff4444);
     --focus-color: var(--emc-focus-ring-invalid-color, #ff2500b0);
@@ -27,10 +27,10 @@
 }
 
 :host(:disabled) {
-    --track-color: var(--range-disabled-track-color, #757575);
-    --fill-color: var(--range-disabled-fill-color, #3f3f3f);
-    --button-background-color: var(--range-button-disabled-back-color, #696969);
-    --button-border-color: var(--range-button-disabled-border-color, #6a6a6a);
+    --track-color: var(--slider-disabled-track-color, #757575);
+    --fill-color: var(--slider-disabled-fill-color, #3f3f3f);
+    --button-background-color: var(--slider-button-disabled-back-color, #696969);
+    --button-border-color: var(--slider-button-disabled-border-color, #6a6a6a);
 }
 
 #container {
@@ -98,7 +98,7 @@
 #input-wrapper.gradations::before {
     background-image: linear-gradient(90deg, var(--background-color) 0.1em, transparent 0.1em, transparent calc(100% - 0.1em), var(--background-color) calc(100% - 0.1em));
     background-position: 0.2em center, center center;
-    background-size: calc((100% - 0.4em) / var(--range-parts, 10)) calc(100% - 0.4em), cover;
+    background-size: calc((100% - 0.4em) / var(--slider-parts, 10)) calc(100% - 0.4em), cover;
     background-repeat: repeat-x, no-repeat;
     background-clip: content-box, padding-box;
 }
@@ -113,7 +113,7 @@
     background-size: cover;
     background-repeat: no-repeat;
     background-clip: padding-box;
-    clip-path: rect(0px calc((100% - 0.4em) / var(--range-parts, 10) * var(--range-value, 0)) 100% 0.4em);
+    clip-path: rect(0px calc((100% - 0.4em) / var(--slider-parts, 10) * var(--slider-value, 0)) 100% 0.4em);
     pointer-events: none;
     content: " ";
 }
@@ -121,7 +121,7 @@
 #input-wrapper.gradations::after {
     background-image: linear-gradient(90deg, var(--background-color) 0.1em, transparent 0.1em, transparent calc(100% - 0.1em), var(--background-color) calc(100% - 0.1em));
     background-position: 0.2em center, center center;
-    background-size: calc((100% - 0.4em) / var(--range-parts, 10)) calc(100% - 0.4em), cover;
+    background-size: calc((100% - 0.4em) / var(--slider-parts, 10)) calc(100% - 0.4em), cover;
     background-repeat: repeat-x, no-repeat;
     background-clip: content-box, padding-box;
 }

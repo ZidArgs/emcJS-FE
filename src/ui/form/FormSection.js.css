@@ -81,7 +81,7 @@
     width: 100%;
     bottom: calc(-1 * var(--form-section-header-fixed-shadow-width, 4px));
     left: 0px;
-    background-image: linear-gradient(to bottom, var(--form-section-header-fixed-shadow-start-color, #00000030), #00000000);
+    background-image: linear-gradient(to bottom, var(--form-section-header-fixed-shadow-color, #00000030), #00000000);
 }
 
 h1,

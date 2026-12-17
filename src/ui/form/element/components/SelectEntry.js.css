@@ -13,19 +13,8 @@
 
 :host(:hover),
 :host(.marked) {
-    color: var(--select-option-marked-text-color, #000000);
-    background-color: var(--select-option-marked-back-color, #cccccc);
-}
-
-:host([selected]:not([selected="false"])) {
-    color: var(--select-option-selected-text-color, #000000);
-    background-color: var(--select-option-selected-back-color, #b1f4ff);
-}
-
-:host([selected]:not([selected="false"]):hover),
-:host([selected]:not([selected="false"]).marked) {
-    color: var(--select-option-selected-marked-text-color, #000000);
-    background-color: var(--select-option-selected-marked-back-color, #26e0ff);
+    color: var(--select-option-hover-text-color, #000000);
+    background-color: var(--select-option-hover-back-color, #9ff1ff);
 }
 
 #checkbox {

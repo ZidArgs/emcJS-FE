@@ -71,16 +71,16 @@
 #header:has-slotted {
     display: flex;
     border-bottom-style: solid;
-    border-bottom-width: var(--form-header-border-width, 2px);
-    border-bottom-color: var(--form-header-border-color, #222222);
+    border-bottom-width: var(--form-border-width, 2px);
+    border-bottom-color: var(--form-border-color, #222222);
     z-index: 100 !important;
 }
 
 #footer:has-slotted {
     display: flex;
     border-top-style: solid;
-    border-top-width: var(--form-footer-border-width, 2px);
-    border-top-color: var(--form-footer-border-color, #222222);
+    border-top-width: var(--form-border-width, 2px);
+    border-top-color: var(--form-border-color, #222222);
     z-index: 100 !important;
 }
 
@@ -88,15 +88,15 @@
 #header.has-slotted {
     display: flex;
     border-bottom-style: solid;
-    border-bottom-width: var(--form-header-border-width, 2px);
-    border-bottom-color: var(--form-header-border-color, #222222);
+    border-bottom-width: var(--form-border-width, 2px);
+    border-bottom-color: var(--form-border-color, #222222);
     z-index: 100 !important;
 }
 
 #footer.has-slotted {
     display: flex;
     border-top-style: solid;
-    border-top-width: var(--form-footer-border-width, 2px);
-    border-top-color: var(--form-footer-border-color, #222222);
+    border-top-width: var(--form-border-width, 2px);
+    border-top-color: var(--form-border-color, #222222);
     z-index: 100 !important;
 }

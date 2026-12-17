@@ -1,9 +1,10 @@
-import AbstractFormElement from "../../AbstractFormElement.js";
 import FormElementRegistry from "../../../../../registry/form/FormElementRegistry.js";
 import {registerFocusable} from "../../../../../util/element/ElementFocusManager.js";
 import {setBooleanAttribute} from "../../../../../util/node/NodeAttributes.js";
-import TPL from "./SwitchInput.js.html" assert {type: "html"};
+import AbstractFormElement from "../../AbstractFormElement.js";
+
 import STYLE from "./SwitchInput.js.css" assert {type: "css"};
+import TPL from "./SwitchInput.js.html" assert {type: "html"};
 
 export default class SwitchInput extends AbstractFormElement {
 
@@ -23,7 +24,7 @@ export default class SwitchInput extends AbstractFormElement {
         STYLE.apply(this.shadowRoot);
         /* --- */
         this.#inputEl = this.shadowRoot.getElementById("input");
-        this.#inputEl.addEventListener("input", () => {
+        this.#inputEl.addEventListener("input", (event) => {
             if (this.readOnly) {
                 this.#inputEl.checked = !this.#inputEl.checked;
                 event.stopPropagation();

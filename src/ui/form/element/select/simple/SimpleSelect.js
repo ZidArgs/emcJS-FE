@@ -1,26 +1,28 @@
 import {immute} from "@emcjs/core/data/Immutable.js";
-import i18n from "@emcjs/core/util/I18n.js";
+import {debounce} from "@emcjs/core/util/Debouncer.js";
 import EventMultiTargetManager from "@emcjs/core/util/event/EventMultiTargetManager.js";
 import EventTargetManager from "@emcjs/core/util/event/EventTargetManager.js";
-import {debounce} from "@emcjs/core/util/Debouncer.js";
 import {isStringNotEmpty} from "@emcjs/core/util/helper/CheckType.js";
-import AbstractFormElement from "../../AbstractFormElement.js";
+import i18n from "@emcjs/core/util/I18n.js";
+
 import FormElementRegistry from "../../../../../registry/form/FormElementRegistry.js";
-import {registerFocusable} from "../../../../../util/element/ElementFocusManager.js";
 import BusyIndicatorManager from "../../../../../util/busy/BusyIndicatorManager.js";
-import {nodeTextComparator} from "../../../../../util/node/NodeListSort.js";
+import {registerFocusable} from "../../../../../util/element/ElementFocusManager.js";
+import I18nOptionManager from "../../../../../util/form/manager/I18nOptionManager.js";
+import SelectEntryManager from "../../../../../util/form/manager/SelectEntryManager.js";
 import {
     setAttributes, setBooleanAttribute
 } from "../../../../../util/node/NodeAttributes.js";
+import {nodeTextComparator} from "../../../../../util/node/NodeListSort.js";
 import MutationObserverManager from "../../../../../util/observer/manager/MutationObserverManager.js";
-import I18nOption from "../../../../i18n/builtin/I18nOption.js";
-import SelectEntryManager from "../../../../../util/form/manager/SelectEntryManager.js";
-import I18nOptionManager from "../../../../../util/form/manager/I18nOptionManager.js";
 import "../../../../i18n/builtin/I18nInput.js";
+import I18nOption from "../../../../i18n/builtin/I18nOption.js";
 import "../../../../i18n/I18nLabel.js";
-import TPL from "./SimpleSelect.js.html" assert {type: "html"};
-import STYLE from "./SimpleSelect.js.css" assert {type: "css"};
+import AbstractFormElement from "../../AbstractFormElement.js";
+
 import CONFIG_FIELDS from "./SimpleSelect.js.json" assert {type: "json"};
+import STYLE from "./SimpleSelect.js.css" assert {type: "css"};
+import TPL from "./SimpleSelect.js.html" assert {type: "html"};
 
 const ESCAPE_KEYS = ["Tab", "Escape"];
 const SUBMIT_KEYS = ["Enter", " "];
@@ -455,9 +457,19 @@ export default class SimpleSelect extends AbstractFormElement {
                 }
             }
         } else {
-            nextEl = this.#optionsContainerEl.querySelector(`[value="${this.value ?? ""}"]`);
-            if (nextEl == null || nextEl.style.display === "none") {
+            const currentEl = this.#optionsContainerEl.querySelector(`[value="${this.value ?? ""}"]`);
+            if (currentEl == null || currentEl.style.display === "none") {
                 nextEl = this.#getFirstOption();
+            } else if (modeUp) {
+                nextEl = this.#getPrevOption(currentEl);
+                if (nextEl == null && currentEl.style.display === "none") {
+                    nextEl = this.#getNextOption(currentEl);
+                }
+            } else {
+                nextEl = this.#getNextOption(currentEl);
+                if (nextEl == null && currentEl.style.display === "none") {
+                    nextEl = this.#getPrevOption(currentEl);
+                }
             }
         }
         return nextEl;

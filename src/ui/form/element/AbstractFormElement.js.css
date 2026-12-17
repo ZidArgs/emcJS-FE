@@ -67,6 +67,6 @@
     /* BUTTONS */
     --button-color: var(--input-button-disabled-text-color, #757575);
     --button-background-color: var(--input-button-disabled-back-color, #999999);
-    --button-active-color: var(--input-button-active-disabled-text-color, #757575);
-    --button-active-background-color: var(--input-button-active-disabled-back-color, #3f3f3f);
+    --button-active-color: var(--input-button-disabled-text-color, #757575);
+    --button-active-background-color: var(--input-button-disabled-back-color, #3f3f3f);
 }

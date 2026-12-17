@@ -15,6 +15,7 @@
     /* base */
     --emc-back-color: #ffffff;
     --emc-text-color: #000000;
+    --emc-text-color-subtle: #585858;
     --emc-hover-back-color: #9ff1ff;
     --emc-hover-text-color: #000000;
     --emc-marked-back-color: #30e0ff;
@@ -22,6 +23,32 @@
     --emc-border-color: #cccccc;
     --emc-header-back-color: #cccccc;
     --emc-header-text-color: #000000;
+
+    --emc-invalid-back-color: #ffeeee;
+    --emc-invalid-text-color: #a70000;
+    --emc-invalid-border-color: #ff2500;
+    --emc-invalid-hover-back-color: #ff9987;
+
+    --emc-disabled-back-color: #999999;
+    --emc-disabled-text-color: #757575;
+    --emc-disabled-border-color: #6a6a6a;
+
+    /* form */
+    --emc-form-back-color: #ffffff;
+    --emc-form-text-color: #000000;
+    --emc-form-border-color: #222222;
+    --emc-input-back-color: #ffffff;
+    --emc-input-text-color: #000000;
+    --emc-input-border-color: #222222;
+    --emc-input-marked-back-color: #9ff1ff;
+
+    /* slider */
+    --emc-input-slider-track-color: #cccccc;
+    --emc-input-slider-fill-color: #9ff1ff;
+    --emc-input-slider-invalid-track-color: #ff8484;
+    --emc-input-slider-invalid-fill-color: #a70000;
+    --emc-input-slider-disabled-track-color: #757575;
+    --emc-input-slider-disabled-fill-color: #424242;
 
     /* link */
     --emc-link-text-color: #004472;

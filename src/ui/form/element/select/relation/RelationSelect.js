@@ -1,21 +1,23 @@
 import {immute} from "@emcjs/core/data/Immutable.js";
-import EventMultiTargetManager from "@emcjs/core/util/event/EventMultiTargetManager.js";
-import EventTargetManager from "@emcjs/core/util/event/EventTargetManager.js";
 import TypeStorage from "@emcjs/core/data/type/TypeStorage.js";
 import {debounce} from "@emcjs/core/util/Debouncer.js";
-import CharacterSearch from "@emcjs/core/util/search/CharacterSearch.js";
+import EventMultiTargetManager from "@emcjs/core/util/event/EventMultiTargetManager.js";
+import EventTargetManager from "@emcjs/core/util/event/EventTargetManager.js";
 import {isEqual} from "@emcjs/core/util/helper/Comparator.js";
-import AbstractFormElement from "../../AbstractFormElement.js";
+import CharacterSearch from "@emcjs/core/util/search/CharacterSearch.js";
+
 import FormElementRegistry from "../../../../../registry/form/FormElementRegistry.js";
-import {registerFocusable} from "../../../../../util/element/ElementFocusManager.js";
 import BusyIndicatorManager from "../../../../../util/busy/BusyIndicatorManager.js";
-import {sortNodeList} from "../../../../../util/node/NodeListSort.js";
+import {registerFocusable} from "../../../../../util/element/ElementFocusManager.js";
 import ElementListCache from "../../../../../util/element/ElementListCache.js";
-import RelationSelectEntry from "./components/RelationSelectEntry.js";
+import {sortNodeList} from "../../../../../util/node/NodeListSort.js";
 import "../../../../i18n/builtin/I18nInput.js";
-import TPL from "./RelationSelect.js.html" assert {type: "html"};
-import STYLE from "./RelationSelect.js.css" assert {type: "css"};
+import AbstractFormElement from "../../AbstractFormElement.js";
+import RelationSelectEntry from "./components/RelationSelectEntry.js";
+
 import CONFIG_FIELDS from "./RelationSelect.js.json" assert {type: "json"};
+import STYLE from "./RelationSelect.js.css" assert {type: "css"};
+import TPL from "./RelationSelect.js.html" assert {type: "html"};
 
 const ESCAPE_KEYS = [
     "Tab",
@@ -488,9 +490,19 @@ export default class RelationSelect extends AbstractFormElement {
             }
         } else {
             const value = this.value;
-            nextEl = this.#optionNodeList.querySelector(`[type="${value?.type ?? ""}"][name="${value?.name ?? ""}"]`);
-            if (nextEl == null || nextEl.style.display === "none") {
+            const currentEl = this.#optionNodeList.querySelector(`[type="${value?.type ?? ""}"][name="${value?.name ?? ""}"]`);
+            if (currentEl == null || currentEl.style.display === "none") {
                 nextEl = this.#getFirstOption();
+            } else if (modeUp) {
+                nextEl = this.#getPrevOption(currentEl);
+                if (nextEl == null && currentEl.style.display === "none") {
+                    nextEl = this.#getNextOption(currentEl);
+                }
+            } else {
+                nextEl = this.#getNextOption(currentEl);
+                if (nextEl == null && currentEl.style.display === "none") {
+                    nextEl = this.#getPrevOption(currentEl);
+                }
             }
         }
         return nextEl;
