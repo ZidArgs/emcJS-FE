@@ -1,0 +1,38 @@
+:root,
+:host {
+    /* === scrollbar === */
+    --scrollbar-size: 8px;
+
+    --scrollbar-track-color: var(--emc-back-color);
+    --scrollbar-track-border-color: var(--emc-border-color);
+    --scrollbar-track-border-width: 0px;
+    --scrollbar-track-border-radius: 0px;
+
+    --scrollbar-corner-color: #00000000;
+    --scrollbar-corner-border-color: #00000000;
+    --scrollbar-corner-border-width: 0px;
+    --scrollbar-corner-border-radius: 0px;
+
+    --scrollbar-resizer-top-color: #525252;
+    --scrollbar-resizer-bottom-color: #ffffff;
+
+    --scrollbar-thumb-color: var(--emc-scrollbar-color);
+    --scrollbar-thumb-border-color: #00000000;
+    --scrollbar-thumb-border-width: 2px;
+    --scrollbar-thumb-border-radius: 0px;
+
+    --scrollbar-thumb-hover-color: var(--scrollbar-thumb-color);
+    --scrollbar-thumb-hover-border-color: var(--scrollbar-thumb-border-color);
+
+    --scrollbar-thumb-active-color: var(--scrollbar-thumb-hover-color);
+    --scrollbar-thumb-active-border-color: var(--scrollbar-thumb-hover-border-color);
+
+    --scrollbar-disabled-track-color: var(--input-disabled-back-color);
+    --scrollbar-disabled-track-border-color: var(--input-disabled-text-color);
+    --scrollbar-disabled-corner-color: #00000000;
+    --scrollbar-disabled-corner-border-color: #00000000;
+    --scrollbar-disabled-resizer-top-color: #757575;
+    --scrollbar-disabled-resizer-bottom-color: #999999;
+    --scrollbar-disabled-thumb-color: var(--input-disabled-emphasize-color);
+    --scrollbar-disabled-thumb-border-color: var(--input-disabled-insignify-color);
+}

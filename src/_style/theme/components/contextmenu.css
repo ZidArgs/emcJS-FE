@@ -1,0 +1,11 @@
+:root,
+:host {
+    /* === contextmenu === */
+    --contextmenu-back-color: var(--emc-back-color);
+    --contextmenu-text-color: var(--emc-text-color);
+    --contextmenu-info-text-color: var(--contextmenu-text-color);
+    --contextmenu-border-color: var(--emc-border-color);
+    --contextmenu-hover-back-color: var(--emc-hover-back-color);
+    --contextmenu-hover-text-color: var(--emc-hover-text-color);
+    --contextmenu-info-hover-text-color: var(--contextmenu-hover-text-color);
+}

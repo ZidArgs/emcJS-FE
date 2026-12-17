@@ -1,0 +1,45 @@
+:root,
+:host {
+    --emc-gray-000: #ffffff;
+    --emc-gray-010: #f3f3f3;
+    --emc-gray-020: #e4e4e4;
+    --emc-gray-030: #d3d3d3;
+    --emc-gray-040: #bfbfbf;
+    --emc-gray-050: #a6a6a6;
+    --emc-gray-060: #898989;
+    --emc-gray-070: #676767;
+    --emc-gray-080: #434343;
+    --emc-gray-090: #1d1d1d;
+    --emc-gray-100: #000000;
+
+    /* base */
+    --emc-back-color: #ffffff;
+    --emc-text-color: #000000;
+    --emc-hover-back-color: #9ff1ff;
+    --emc-hover-text-color: #000000;
+    --emc-marked-back-color: #30e0ff;
+    --emc-marked-text-color: #000000;
+    --emc-border-color: #cccccc;
+    --emc-header-back-color: #cccccc;
+    --emc-header-text-color: #000000;
+
+    /* link */
+    --emc-link-text-color: #004472;
+    --emc-link-hover-text-color: #003597;
+
+    /* drop shadow */
+    --emc-drop-shadow-color: #000000aa;
+
+    /* state (icon/badge) */
+    --emc-state-text-color: #ffffff;
+    --emc-state-back-color: #222222;
+    --emc-state-prompt-color: #782bc0;
+    --emc-state-confirm-color: #009952;
+    --emc-state-info-color: #0000ff;
+    --emc-state-alert-color: #e98e2d;
+    --emc-state-error-color: #c50000;
+
+    /* scrollbar */
+    --emc-scrollbar-color: #222222;
+
+}

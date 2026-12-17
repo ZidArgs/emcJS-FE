@@ -1,6 +1,13 @@
 :host {
     display: flex;
     white-space: pre;
+    --color: var(--navigation-button-text-color, #000000);
+    --background-color: var(--navigation-button-back-color, #cdcdcd);
+    --border-style: solid;
+    --border-width: var(--navigation-button-border-width, 2px);
+    --border-color: var(--navigation-button-border-color, #222222);
+    --border-radius: var(--navigation-button-border-radius, 6px);
+    --marked-color: var(--navigation-button-marked-color, #000000);
 }
 
 /*
@@ -14,13 +21,12 @@ button {
     width: 100%;
     height: 100%;
     padding: 1px 6px;
-    border: none;
-    color: var(--navigation-button-text-color, #000000);
-    background-color: var(--navigation-button-back-color, #ffffff);
-    border-style: solid;
-    border-width: var(--navigation-button-border-width, 1px);
-    border-color: var(--navigation-button-border-color, #000000);
-    border-radius: var(--navigation-button-border-radius, 0px);
+    color: var(--color);
+    background-color: var(--background-color);
+    border-style: var(--border-style);
+    border-width: var(--border-width);
+    border-color: var(--border-color);
+    border-radius: var(--border-radius);
     font-weight: bold;
     font-size: 1em;
     text-align: left;
@@ -33,15 +39,15 @@ button {
 }
 
 button:hover {
-    box-shadow: var(--navigation-button-marker-color, #000000) inset 0px 0px 2px 1px;
+    box-shadow: var(--marked-color) inset 0px 0px 2px 1px;
 }
 
 button:active {
-    box-shadow: var(--navigation-button-marker-color, #000000) inset 0px 0px 4px 3px;
+    box-shadow: var(--marked-color) inset 0px 0px 4px 3px;
 }
 
 button:focus-visible {
-    box-shadow: var(--navigation-button-marker-color, #000000) 0px 0px 4px 3px;
+    box-shadow: var(--marked-color) 0px 0px 4px 3px;
     z-index: 1;
 }
 

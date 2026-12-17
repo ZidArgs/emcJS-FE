@@ -46,19 +46,29 @@ emc-navbar:not(:defined) {
 
     @media (min-width: 501px) {
         * {
-            box-sizing: border-box;
-            display: inline-block;
+            display: flex;
+            justify-content: center;
+            align-items: center;
             height: var(--navigation-button-height, 1.5em);
-            margin: var(--navigation-button-margin-y, 2px);
-            color: var(--navigation-button-text-color, #000000);
-            background-color: var(--navigation-button-back-color, #ffffff);
-            border-style: solid;
-            border-width: var(--navigation-button-border-width, 1px);
-            border-color: var(--navigation-button-border-color, #000000);
-            border-radius: var(--navigation-button-border-radius, 0px);
+            margin: var(--navigation-button-margin-y, 2px) var(--navigation-button-margin-x, 4px);
+            padding: 1px 6px;
 
             &.nav-button {
+                color: var(--navigation-button-text-color, #000000);
+                background-color: var(--navigation-button-back-color, #ffffff);
+                border-style: solid;
+                border-width: var(--navigation-button-border-width, 1px);
+                border-color: var(--navigation-button-border-color, #000000);
+                border-radius: var(--navigation-button-border-radius, 0px);
+                font-weight: bold;
+                font-size: 1em;
+                text-align: left;
                 cursor: pointer;
+                outline: none;
+                text-decoration: none;
+                appearance: none;
+                user-select: none;
+                white-space: inherit;
 
                 &:hover {
                     box-shadow: var(--navigation-button-marker-color, #000000) inset 0px 0px 2px 1px;

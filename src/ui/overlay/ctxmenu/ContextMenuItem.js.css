@@ -4,9 +4,11 @@
     margin-left: 1em;
     font-style: italic;
 }
+
 #info:empty {
     display: none;
 }
+
 :host(:hover) #info {
-    color: var(--contextmenu-info-hover-text-color, #ffffff);
+    color: var(--contextmenu-info-hover-text-color, #000000);
 }

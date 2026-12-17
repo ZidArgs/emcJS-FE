@@ -1,0 +1,17 @@
+:root,
+:host {
+    /* === navigation === */
+    --navigation-back-color: var(--emc-header-back-color);
+    --navigation-text-color: var(--emc-header-text-color);
+    --navigation-shadow-color: var(--navigation-text-color);
+    --navigation-button-height: 2em;
+    --navigation-button-touch-height: 3em;
+    --navigation-button-margin-x: 4px;
+    --navigation-button-margin-y: 2px;
+    --navigation-button-back-color: var(--navigation-back-color);
+    --navigation-button-text-color: var(--navigation-text-color);
+    --navigation-button-border-color: var(--navigation-text-color);
+    --navigation-button-border-width: 0px;
+    --navigation-button-border-radius: 0px;
+    --navigation-button-marked-color: var(--navigation-text-color);
+}

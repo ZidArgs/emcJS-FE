@@ -19,7 +19,7 @@
     --fill-color: var(--range-invalid-fill-color, #ff9987);
     --background-color: var(--input-invalid-back-color, #ffebeb);
     --border-color: var(--input-invalid-border-color, #ff4444);
-    --focus-color: var(--input-invalid-focus-color, #ff2500);
+    --focus-color: var(--emc-focus-ring-invalid-color, #ff2500b0);
 }
 
 :host([readonly]:not([readonly="false"])) {
@@ -68,8 +68,10 @@
     appearance: none;
 
     &:focus {
-        box-shadow: 0 0 2px 3px var(--focus-color);
-        outline: none;
+        outline-style: solid;
+        outline-width: var(--focus-ring-width, 3px);
+        outline-offset: var(--focus-ring-offset, 0px);
+        outline-color: var(--focus-ring-color, #06b5ffb0);
         z-index: 1;
     }
 
@@ -173,6 +175,7 @@
     position: relative;
     height: 1.2em;
     width: 0.6em;
+    margin: -0.2em 0px;
     background-color: var(--button-background-color);
     border-style: var(--button-border-style);
     border-width: var(--button-border-width);
@@ -204,6 +207,7 @@
     position: relative;
     height: 1.2em;
     width: 0.6em;
+    margin: -0.2em 0px;
     background-color: var(--button-background-color);
     border-style: var(--button-border-style);
     border-width: var(--button-border-width);

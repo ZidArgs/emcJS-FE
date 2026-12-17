@@ -1,0 +1,13 @@
+:root,
+:host {
+    /* === signal indicator ===*/
+    --signal-indicator-back-color: #00000000;
+    --signal-indicator-containers-color: #ffffff;
+    --signal-indicator-shadow-color: #000000;
+    --signal-indicator-no-color: #222222;
+    --signal-indicator-0-color: #ff0000;
+    --signal-indicator-25-color: #ffb000;
+    --signal-indicator-50-color: #ffef00;
+    --signal-indicator-75-color: #aeff00;
+    --signal-indicator-100-color: #00ff00;
+}

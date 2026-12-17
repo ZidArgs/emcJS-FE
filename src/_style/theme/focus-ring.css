@@ -1,0 +1,9 @@
+:root,
+:host {
+    /* === focus ring === */
+    --emc-focus-ring-width: 3px;
+    --emc-focus-ring-offset: 0px;
+    --emc-button-focus-ring-offset: 1px;
+    --emc-focus-ring-color: #06b5ffb0;
+    --emc-focus-ring-invalid-color: #ff2500b0;
+}

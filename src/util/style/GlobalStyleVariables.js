@@ -1,4 +1,5 @@
 import {debounce} from "@emcjs/core/util/Debouncer.js";
+
 import "../../polyfills/adoptedStyleSheet.polyfill.js";
 
 class GlobalStyleVariables {
@@ -14,7 +15,7 @@ class GlobalStyleVariables {
             this.#extractAllRules(sheet);
         }
         this.#stylesheet.replaceSync(":root {}");
-        document.adoptedStyleSheets = [...document.adoptedStyleSheets, this.#stylesheet];
+        document.adoptedStyleSheets.push(this.#stylesheet);
     }
 
     #extractAllRules(sheet) {
@@ -60,8 +61,24 @@ class GlobalStyleVariables {
         return this.#variables.get(name) ?? this.getDefault(name);
     }
 
+    getAll() {
+        return {
+            ...Object.fromEntries(this.#defaultVariables.entries()),
+            ...Object.fromEntries(this.#variables.entries())
+        };
+    }
+
+    delete(name) {
+        this.#variables.delete(name);
+        this.#update();
+    }
+
     getDefault(name) {
         return this.#defaultVariables.get(name);
+    }
+
+    getAllDefault() {
+        return Object.fromEntries(this.#defaultVariables.entries());
     }
 
     reset() {

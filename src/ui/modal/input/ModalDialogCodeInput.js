@@ -1,13 +1,15 @@
-import ModalDialog from "../ModalDialog.js";
-import Toast from "../../../util/toast/Toast.js";
-import "../../form/button/Button.js";
-import "../../form/element/input/code/CodeInput.js";
-import TPL from "./ModalDialogCodeInput.js.html" assert {type: "html"};
-import STYLE from "./ModalDialogCodeInput.js.css" assert {type: "css"};
+import {isNull} from "@emcjs/core/util/helper/CheckType.js";
+
 import {
     readTextFromClipboard, writeTextToClipboard
 } from "../../../util/Clipboard.js";
-import {isNull} from "@emcjs/core/util/helper/CheckType.js";
+import Toast from "../../../util/toast/Toast.js";
+import "../../form/button/Button.js";
+import "../../form/element/input/code/CodeInput.js";
+import ModalDialog from "../ModalDialog.js";
+
+import STYLE from "./ModalDialogCodeInput.js.css" assert {type: "css"};
+import TPL from "./ModalDialogCodeInput.js.html" assert {type: "html"};
 
 export default class ModalDialogCodeInput extends ModalDialog {
 
@@ -98,6 +100,10 @@ export default class ModalDialogCodeInput extends ModalDialog {
 
     getSubmitValue() {
         return this.#inputEl.value;
+    }
+
+    getCancelValue() {
+        return null;
     }
 
     get initialFocusElement() {

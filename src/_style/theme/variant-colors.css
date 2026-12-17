@@ -1,0 +1,51 @@
+:root,
+:host {
+    /* === color primary === */
+    --emc-color-primary-text: #ffffff;
+    --emc-color-primary-back: #0d6efd;
+    --emc-color-primary-border: #003c95;
+    --emc-color-primary-emphasis-back: #0549b1;
+    --emc-color-primary-focus: #3183fdb0;
+
+    /* === color secondary === */
+    --emc-color-secondary-text: #ffffff;
+    --emc-color-secondary-back: #6c757d;
+    --emc-color-secondary-border: #373737;
+    --emc-color-secondary-emphasis-back: #474a4e;
+    --emc-color-secondary-focus: #828a91b0;
+
+    /* === color success === */
+    --emc-color-success-text: #ffffff;
+    --emc-color-success-back: #198754;
+    --emc-color-success-border: #003d21;
+    --emc-color-success-emphasis-back: #145839;
+    --emc-color-success-focus: #3c996eb0;
+
+    /* === color danger === */
+    --emc-color-danger-text: #ffffff;
+    --emc-color-danger-back: #dc3545;
+    --emc-color-danger-border: #5d0009;
+    --emc-color-danger-emphasis-back: #97212d;
+    --emc-color-danger-focus: #e15361b0;
+
+    /* === color warn === */
+    --emc-color-warn-text: #000000;
+    --emc-color-warn-back: #ffeb91;
+    --emc-color-warn-border: #896700;
+    --emc-color-warn-emphasis-back: #ffd101;
+    --emc-color-warn-focus: #d9a406b0;
+
+    /* === color info === */
+    --emc-color-info--text: #000000;
+    --emc-color-info-back: #8ce3f5;
+    --emc-color-info-border: #007289;
+    --emc-color-info-emphasis-back: #41d5f3;
+    --emc-color-info-focus: #0bacccb0;
+
+    /* === color inverse === */
+    --emc-color-inverse-text: #ffffff;
+    --emc-color-inverse-back: #424649;
+    --emc-color-inverse-border: #000000;
+    --emc-color-inverse-emphasis-back: #212529;
+    --emc-color-inverse-focus: #424649b0;
+}

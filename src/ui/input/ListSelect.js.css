@@ -6,27 +6,35 @@
     user-select: none;
     overflow: hidden;
 }
+
 :host(:focus) {
-    box-shadow: 0 0 2px 2px var(--input-focus-color, #06b5ff);
-    outline: none;
+    outline-style: solid;
+    outline-width: var(--focus-ring-width, 3px);
+    outline-offset: var(--focus-ring-offset, 1px);
+    outline-color: var(--focus-ring-color, #06b5ffb0);
 }
+
 :host(:focus:not(:focus-visible)) {
     box-shadow: none;
     outline: none;
 }
+
 :focus {
     outline: none;
 }
+
 #scroll-container {
     flex: 1;
     overflow-x: hidden;
     overflow-y: auto;
     background-color: var(--list-color-back, #ffffff);
 }
+
 slot {
     display: block;
     width: 100%;
 }
+
 ::slotted([value]) {
     display: flex;
     align-items: center;
@@ -40,16 +48,20 @@ slot {
     font-size: 1rem;
     line-height: 1.3em;
 }
+
 ::slotted([value]:last-child) {
     border-bottom: none 0px transparent;
 }
+
 ::slotted([value][disabled]) {
     display: none;
 }
+
 ::slotted([value]:hover),
 ::slotted([value].marked) {
     background-color: var(--input-button-color, #cccccc);
 }
+
 ::slotted([value])::before {
     position: absolute;
     left: 0;
@@ -58,15 +70,18 @@ slot {
     line-height: 1em;
     content: "☐";
 }
+
 ::slotted([value].active)::before {
     content: "☑";
 }
+
 :host(:not([readonly])) ::slotted([value]:not(.active)),
 :host([readonly="false"]) ::slotted([value]:not(.active)),
 :host([multiple]:not([multiple="false"]):not([readonly])) ::slotted([value].active),
 :host([readonly="false"][multiple]:not([multiple="false"])) ::slotted([value].active) {
     cursor: pointer;
 }
+
 #empty {
     display: flex;
     align-items: center;

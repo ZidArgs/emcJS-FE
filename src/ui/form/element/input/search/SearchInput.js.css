@@ -17,7 +17,10 @@
     overflow: hidden;
 
     &:focus-within {
-        box-shadow: 0 0 2px 3px var(--focus-color);
+        outline-style: solid;
+        outline-width: var(--focus-ring-width, 3px);
+        outline-offset: var(--focus-ring-offset, 0px);
+        outline-color: var(--focus-ring-color, #06b5ffb0);
         z-index: 1;
     }
 }

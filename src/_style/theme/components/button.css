@@ -1,0 +1,25 @@
+:root,
+:host {
+    /* === button === */
+    --button-back-color: var(--emc-border-color);
+    --button-text-color: var(--emc-text-color);
+    --button-border-color: var(--emc-text-color);
+    --button-border-width: 2px;
+    --button-border-radius: 6px;
+
+    --button-emphasis-back-color: var(--emc-marked-back-color);
+
+    --button-disabled-opacity: 0.4;
+
+    /* === button count badge === */
+    --button-count-text-color: var(--emc-state-text-color);
+    --button-count-back-color: var(--emc-state-back-color);
+    --button-count-alert-back-color: var(--emc-state-alert-color);
+    --button-count-alert-text-color: var(--button-count-text-color);
+    --button-count-info-back-color: var(--emc-state-info-color);
+    --button-count-info-text-color: var(--button-count-text-color);
+    --button-count-success-back-color: var(--emc-state-confirm-color);
+    --button-count-success-text-color: var(--button-count-text-color);
+    --button-count-error-back-color: var(--emc-state-error-color);
+    --button-count-error-text-color: var(--button-count-text-color);
+}

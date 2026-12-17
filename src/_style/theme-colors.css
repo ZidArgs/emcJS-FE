@@ -1,0 +1,367 @@
+:root {
+    --hamburger-button-border-color: #00000000;
+    --scrollbar-corner-color: #00000000;
+    --scrollbar-corner-border-color: #00000000;
+    --scrollbar-thumb-border-color: #00000000;
+    --scrollbar-disabled-corner-color: #00000000;
+    --scrollbar-disabled-corner-border-color: #00000000;
+    --signal-indicator-back-color: #00000000;
+
+    --page-focus-color: #06b5ffb0;
+
+    --input-invalid-focus-color: #ff2500b0;
+
+    --button-primary-focus-color: #3183fdb0;
+
+    --button-secondary-focus-color: #828a91b0;
+
+    --button-success-focus-color: #3c996eb0;
+
+    --button-danger-focus-color: #e15361b0;
+
+    --button-warn-focus-color: #d9a406b0;
+
+    --button-info-focus-color: #0bacccb0;
+
+    --button-light-focus-color: #d3d4d5b0;
+
+    --button-dark-focus-color: #424649b0;
+
+    --modal-close-focus-color: #000000b0;
+
+    --page-text-color: #000000;
+    --page-hover-text-color: #000000;
+    --navigation-text-color: #000000;
+    --navigation-shadow-color: #000000;
+    --navigation-button-border-color: #000000;
+    --navigation-button-marker-color: #000000;
+    --form-section-header-fixed-shadow-start-color: #000000;
+    --select-option-text-color: #000000;
+    --select-option-marked-text-color: #000000;
+    --select-option-selected-text-color: #000000;
+    --select-option-selected-marked-text-color: #000000;
+    --button-text-color: #000000;
+    --button-active-text-color: #000000;
+    --button-warn-text-color: #000000;
+    --button-warn-hover-text-color: #000000;
+    --button-warn-active-text-color: #000000;
+    --button-warn-disabled-text-color: #000000;
+    --button-info--text-color: #000000;
+    --button-info-hover-text-color: #000000;
+    --button-info-active-text-color: #000000;
+    --button-info-disabled-text-color: #000000;
+    --button-light-text-color: #000000;
+    --button-light-hover-text-color: #000000;
+    --button-light-active-text-color: #000000;
+    --button-light-disabled-text-color: #000000;
+    --button-dark-border-color: #000000;
+    --button-dark-hover-border-color: #000000;
+    --button-dark-active-border-color: #000000;
+    --button-dark-disabled-border-color: #000000;
+    --button-hover-count-text-color: #000000;
+    --image-preview-light-border-color: #000000;
+    --image-preview-light-checkered-border-color: #000000;
+    --datagrid-text-color: #000000;
+    --datagrid-border-color: #000000;
+    --datagrid-row-hover-text-color: #000000;
+    --datagrid-select-cell-border-color: #000000;
+    --datalist-border-color: #000000;
+    --datalist-entry-text-color: #000000;
+    --datalist-entry-hover-text-color: #000000;
+    --datalist-entry-border-color: #000000;
+    --dataview-control-toolbar-border-color: #000000;
+    --signal-indicator-shadow-color: #000000;
+
+    --page-back-color: #ffffff;
+    --page-marked-text-color: #ffffff;
+    --modal-close-hover-text-color: #ffffff;
+    --select-option-back-color: #ffffff;
+    --button-hover-text-color: #ffffff;
+    --button-primary-text-color: #ffffff;
+    --button-primary-hover-text-color: #ffffff;
+    --button-primary-active-text-color: #ffffff;
+    --button-primary-disabled-text-color: #ffffff;
+    --button-secondary-text-color: #ffffff;
+    --button-secondary-hover-text-color: #ffffff;
+    --button-secondary-active-text-color: #ffffff;
+    --button-secondary-disabled-text-color: #ffffff;
+    --button-success-text-color: #ffffff;
+    --button-success-hover-text-color: #ffffff;
+    --button-success-active-text-color: #ffffff;
+    --button-success-disabled-text-color: #ffffff;
+    --button-danger-text-color: #ffffff;
+    --button-danger-hover-text-color: #ffffff;
+    --button-danger-active-text-color: #ffffff;
+    --button-danger-disabled-text-color: #ffffff;
+    --button-dark-text-color: #ffffff;
+    --button-dark-hover-text-color: #ffffff;
+    --button-dark-active-text-color: #ffffff;
+    --button-dark-disabled-text-color: #ffffff;
+    --button-count-text-color: #ffffff;
+    --button-hover-count-back-color: #ffffff;
+    --checkbox-unchecked-back-color: #ffffff;
+    --switch-unchecked-back-color: #ffffff;
+    --progress-track-color: #ffffff;
+    --image-preview-light-back-color: #ffffff;
+    --image-preview-dark-border-color: #ffffff;
+    --image-preview-light-checkered-back-color: #ffffff;
+    --image-preview-dark-checkered-border-color: #ffffff;
+    --datagrid-back-color: #ffffff;
+    --datagrid-column-seperator-color: #ffffff;
+    --datagrid-header-text-color: #ffffff;
+    --datagrid-header-seperator-color: #ffffff;
+    --datagrid-footer-text-color: #ffffff;
+    --datagrid-footer-seperator-color: #ffffff;
+    --datagrid-select-cell-back-color: #ffffff;
+    --datalist-back-color: #ffffff;
+    --datalist-entry-back-color: #ffffff;
+    --scrollbar-resizer-bottom-color: #ffffff;
+    --signal-indicator-containers-color: #ffffff;
+
+    --page-hover-back-color: #d6f7fd;
+    --datagrid-row-hover-back-color: #d6f7fd;
+    --datalist-entry-hover-back-color: #d6f7fd;
+
+    /* --- */
+
+    --emc-gray-090: #1d1d1d;
+    --page-marked-back-color: #222222;
+    --page-content-border-color: #222222;
+    --modal-close-text-color: #222222;
+    --modal-icon-default-color: #222222;
+    --select-overlay-border-color: #222222;
+    --button-border-color: #222222;
+    --button-hover-border-color: #222222;
+    --button-disabled-text-color: #222222;
+    --button-disabled-border-color: #222222;
+    --button-count-back-color: #222222;
+    --image-preview-dark-back-color: #222222;
+    --image-preview-dark-checkered-grid-color: #222222;
+    --signal-indicator-no-color: #222222;
+
+    --emc-gray-080: #434343;
+    --page-border-color: #313131;
+    --page-marked-border-color: #313131;
+    --range-track-color: #313131;
+
+    --datagrid-header-back-color: #333333;
+    --keycap-text-color: #333333;
+    --datagrid-row-seperator-color: #313131;
+
+    --input-disabled-emphasize-color: #3f3f3f;
+
+    --button-hover-back-color: #444444;
+    --switch-button-hover-back-color: #444444;
+
+    --datagrid-disabled-header-back-color: #4d4d4d;
+
+    --emc-gray-070: #676767;
+    --checkbox-checked-back-color: #505050;
+    --datagrid-select-cell-text-color: #505050;
+
+    --scrollbar-resizer-top-color: #525252;
+
+    --datagrid-empty-text-color: #666666;
+    --datagrid-empty-border-color: #666666;
+    --datagrid-footer-back-color: #666666;
+    --datalist-empty-text-color: #666666;
+    --datalist-empty-border-color: #666666;
+
+    --switch-button-disabled-back-color: #696969;
+    --datagrid-disabled-column-seperator-color: #696969;
+
+    --input-disabled-border-color: #6a6a6a;
+    --datagrid-disabled-select-cell-border-color: #6a6a6a;
+
+    --emc-gray-060: #898989;
+    --input-placeholder-text-color: #757575;
+    --input-length-info-text-color: #757575;
+    --input-disabled-text-color: #757575;
+    --input-disabled-insignify-color: #757575;
+    --datagrid-disabled-text-color: #757575;
+    --datagrid-disabled-border-color: #757575;
+    --datagrid-disabled-footer-back-color: #757575;
+    --datagrid-disabled-row-seperator-color: #757575;
+    --datagrid-disabled-select-cell-text-color: #757575;
+    --scrollbar-disabled-resizer-top-color: #757575;
+
+    --image-preview-dark-checkered-back-color: #929292;
+
+    --image-preview-light-checkered-grid-color: #969696;
+
+    --input-disabled-back-color: #999999;
+    --button-disabled-back-color: #999999;
+    --datagrid-disabled-back-color: #999999;
+    --datagrid-disabled-header-text-color: #999999;
+    --datagrid-disabled-footer-text-color: #999999;
+    --datagrid-disabled-select-cell-back-color: #999999;
+    --scrollbar-disabled-resizer-bottom-color: #999999;
+
+    --emc-gray-050: #a6a6a6;
+
+    --datagrid-fixed-column-seperator-color: #afafaf;
+
+    --emc-gray-040: #bfbfbf;
+    --datagrid-sort-grabber-indicator-color: #bbbbbb;
+
+    --input-insignify-color: #cccccc;
+    --select-option-marked-back-color: #cccccc;
+
+    --button-back-color: #cdcdcd;
+    --switch-button-back-color: #cdcdcd;
+
+    --emc-gray-030: #d3d3d3;
+    --navigation-back-color: #cecece;
+
+    --keycap-back-color: #d3d3d3;
+
+    --datagrid-empty-back-color: #dadada;
+    --datalist-empty-back-color: #dadada;
+
+
+    /* --- */
+
+    --modal-close-back-color: #cd6262;
+
+    --modal-close-hover-back-color: #ab0000;
+
+    --modal-icon-prompt-color: #782bc0;
+
+    --modal-icon-confirm-color: #009952;
+    --button-count-success-back-color: #009952;
+
+    --modal-icon-info-color: #0000ff;
+    --button-count-info-back-color: #0000ff;
+
+    --modal-icon-alert-color: #e98e2d;
+    --button-count-alert-back-color: #e98e2d;
+
+    --modal-icon-error-color: #c50000;
+    --button-count-error-back-color: #c50000;
+
+    --modal-icon-shadow-color: #000000aa;
+
+    --modal-link-text-color: #004472;
+
+    --modal-link-hover-text-color: #003597;
+
+    --form-invalid-text-color: #a70000;
+
+    --form-invalid-back-color: #ffeeee;
+
+    --input-emphasize-color: #b3e5ec;
+    --range-fill-color: #b3e5ec;
+
+    --input-invalid-back-color: #ffebeb;
+
+    --input-invalid-border-color: #ff2500;
+
+    --input-invalid-emphasize-color: #ff9987;
+
+    --input-invalid-insignify-color: #d8b5ad;
+
+    --select-option-selected-back-color: #b1f4ff;
+
+    --select-option-selected-marked-back-color: #26e0ff;
+
+    --button-active-back-color: #00dbd0;
+
+    --button-active-border-color: #006863;
+
+    --button-primary-back-color: #0d6efd;
+    --button-primary-disabled-back-color: #0d6efd;
+
+    --button-primary-border-color: #003c95;
+    --button-primary-hover-border-color: #003c95;
+    --button-primary-active-border-color: #003c95;
+    --button-primary-disabled-border-color: #003c95;
+
+    --button-primary-hover-back-color: #0549b1;
+    --button-primary-active-back-color: #0549b1;
+
+    --button-secondary-back-color: #6c757d;
+    --button-secondary-disabled-back-color: #6c757d;
+
+    --button-secondary-border-color: #373737;
+    --button-secondary-hover-border-color: #373737;
+    --button-secondary-active-border-color: #373737;
+    --button-secondary-disabled-border-color: #373737;
+
+    --button-secondary-hover-back-color: #474a4e;
+    --button-secondary-active-back-color: #474a4e;
+
+    --button-success-back-color: #198754;
+    --button-success-disabled-back-color: #198754;
+
+    --button-success-border-color: #003d21;
+    --button-success-hover-border-color: #003d21;
+    --button-success-active-border-color: #003d21;
+    --button-success-disabled-border-color: #003d21;
+
+    --button-success-hover-back-color: #145839;
+    --button-success-active-back-color: #145839;
+
+    --button-danger-back-color: #dc3545;
+    --button-danger-disabled-back-color: #dc3545;
+
+    --button-danger-border-color: #5d0009;
+    --button-danger-hover-border-color: #5d0009;
+    --button-danger-active-border-color: #5d0009;
+    --button-danger-disabled-border-color: #5d0009;
+
+    --button-danger-hover-back-color: #97212d;
+    --button-danger-active-back-color: #97212d;
+
+    --button-warn-back-color: #ffeb91;
+    --button-warn-disabled-back-color: #ffeb91;
+
+    --button-warn-border-color: #896700;
+    --button-warn-hover-border-color: #896700;
+    --button-warn-active-border-color: #896700;
+    --button-warn-disabled-border-color: #896700;
+
+    --button-warn-hover-back-color: #ffd101;
+    --button-warn-active-back-color: #ffd101;
+
+    --button-info-back-color: #8ce3f5;
+    --button-info-disabled-back-color: #8ce3f5;
+
+    --button-info-border-color: #007289;
+    --button-info-hover-border-color: #007289;
+    --button-info-active-border-color: #007289;
+    --button-info-disabled-border-color: #007289;
+
+    --button-info-hover-back-color: #41d5f3;
+    --button-info-active-back-color: #41d5f3;
+
+    --button-light-back-color: #f8f9fa;
+    --button-light-disabled-back-color: #f8f9fa;
+
+    --button-light-border-color: #b5b5b5;
+    --button-light-hover-border-color: #b5b5b5;
+    --button-light-active-border-color: #b5b5b5;
+    --button-light-disabled-border-color: #b5b5b5;
+
+    --button-light-hover-back-color: #d3d4d5;
+    --button-light-active-back-color: #d3d4d5;
+
+    --button-dark-back-color: #424649;
+    --button-dark-disabled-back-color: #424649;
+
+    --button-dark-hover-back-color: #212529;
+    --button-dark-active-back-color: #212529;
+
+    --button-hover-count-alert-back-color: #ffd7ac;
+
+    --button-hover-count-info-back-color: #b9b9ff;
+
+    --button-hover-count-success-back-color: #98ffa6;
+
+    --button-hover-count-error-back-color: #ffb7b7;
+
+    --switch-checked-back-color: #9ee1ec;
+
+    --progress-fill-color: #00eeff;
+
+    --datagrid-fixed-column-shadow-start-color: #00000030;
+}

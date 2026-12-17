@@ -15,6 +15,7 @@
 }
 
 :host(:disabled) {
+    opacity: var(--button-disabled-opacity);
     pointer-events: none !important;
 }
 
@@ -75,10 +76,11 @@
     text-transform: capitalize;
 }
 
-#button:focus,
-:host(:focus) #button {
-    box-shadow: 0 0 2px 3px var(--focus-color);
-    outline: none;
+#button:focus-visible {
+    outline-style: solid;
+    outline-width: var(--focus-ring-width, 3px);
+    outline-offset: var(--focus-ring-offset, 1px);
+    outline-color: var(--focus-ring-color, #06b5ffb0);
 }
 
 #text {
@@ -129,11 +131,6 @@
     font-size: 1em;
     line-height: 0.8em;
     content: attr(count-value);
-}
-
-:host(:hover) #button[count-value]::after {
-    color: var(--button-hover-count-text-color, #000000);
-    background-color: var(--button-hover-count-back-color, #ffffff);
 }
 
 :host([border-flat~="left"]) #button {
@@ -201,24 +198,4 @@
 #button[count-value][count-type="error"]::after {
     color: var(--button-count-error-text-color, #ffffff);
     background-color: var(--button-count-error-back-color, #c50000);
-}
-
-:host(:hover) #button[count-value][count-type="alert"]::after {
-    color: var(--button-hover-count-alert-text-color, #000000);
-    background-color: var(--button-hover-count-alert-back-color, #ffd7ac);
-}
-
-:host(:hover) #button[count-value][count-type="info"]::after {
-    color: var(--button-hover-count-info-text-color, #000000);
-    background-color: var(--button-hover-count-info-back-color, #b9b9ff);
-}
-
-:host(:hover) #button[count-value][count-type="success"]::after {
-    color: var(--button-hover-count-success-text-color, #000000);
-    background-color: var(--button-hover-count-success-back-color, #aefffb);
-}
-
-:host(:hover) #button[count-value][count-type="error"]::after {
-    color: var(--button-hover-count-error-text-color, #000000);
-    background-color: var(--button-hover-count-error-back-color, #ffb7b7);
 }
