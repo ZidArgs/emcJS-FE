@@ -2,14 +2,15 @@
     display: inline-block;
     width: 4em;
     height: 2em;
+    --background-color: var(--switch-unchecked-back-color, #ffffff);
     --button-background-color: var(--switch-button-back-color, #cdcdcd);
     --button-border-style: solid;
-    --button-border-width: var(--border-width);
-    --button-border-color: var(--input-border-color, #222222);
-    --button-border-top-left-radius: calc(var(--input-border-radius, 6px) / 2);
-    --button-border-top-right-radius: calc(var(--input-border-radius, 6px) / 2);
-    --button-border-bottom-left-radius: calc(var(--input-border-radius, 6px) / 2);
-    --button-border-bottom-right-radius: calc(var(--input-border-radius, 6px) / 2);
+    --button-border-width: var(--switch-button-border-width);
+    --button-border-color: var(--switch-button-border-color, #222222);
+    --button-border-top-left-radius: var(--switch-button-border-radius);
+    --button-border-top-right-radius: var(--switch-button-border-radius);
+    --button-border-bottom-left-radius: var(--switch-button-border-radius);
+    --button-border-bottom-right-radius: var(--switch-button-border-radius);
     --button-border-radius: var(--button-border-top-left-radius) var(--button-border-top-right-radius) var(--button-border-bottom-right-radius) var(--button-border-bottom-left-radius);
 }
 
@@ -18,6 +19,7 @@
 }
 
 :host(:disabled) {
+    --background-color: var(--switch-disabled-unchecked-back-color, #999999);
     --button-background-color: var(--switch-button-disabled-back-color, #757575);
 }
 
@@ -77,6 +79,20 @@
         opacity: 1 !important;
     }
 
+    &::before {
+        position: absolute;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 50%;
+        height: 100%;
+        top: 0;
+        left: 50%;
+        color: var(--switch-unchecked-text-color);
+        font-family: "emcJS-Icons";
+        content: "\e015";
+    }
+
     &::after {
         box-sizing: border-box;
         display: block;
@@ -98,5 +114,15 @@
 
     &:indeterminate::after {
         margin-left: 25%;
+    }
+
+    &:checked::before {
+        left: 0%;
+        color: var(--switch-checked-text-color);
+        content: "\e073";
+    }
+
+    &:indeterminate::before {
+        display: none;
     }
 }

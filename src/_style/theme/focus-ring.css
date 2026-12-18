@@ -4,6 +4,26 @@
     --emc-focus-ring-width: 3px;
     --emc-focus-ring-offset: 0px;
     --emc-button-focus-ring-offset: 1px;
-    --emc-focus-ring-color: #06b5ffb0;
-    --emc-focus-ring-invalid-color: #ff2500b0;
+    --emc-focus-ring-color: #1cb4f5;
+    --emc-focus-ring-invalid-color: #eb553a;
+}
+
+
+@media (prefers-color-scheme: dark) {
+
+    :root,
+    :host {
+        --emc-focus-ring-color: #a1e3ff;
+        --emc-focus-ring-invalid-color: #ffb1a3;
+    }
+}
+
+[data-emc-theme=light] {
+    --emc-focus-ring-color: #1cb4f5;
+    --emc-focus-ring-invalid-color: #eb553a;
+}
+
+[data-emc-theme=dark] {
+    --emc-focus-ring-color: #a1e3ff;
+    --emc-focus-ring-invalid-color: #ffb1a3;
 }

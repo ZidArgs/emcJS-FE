@@ -160,7 +160,7 @@
                 width: var(--datagrid-fixed-column-shadow-width, 4px);
                 top: 0px;
                 left: 100%;
-                background-image: linear-gradient(to right, var(--datagrid-fixed-column-shadow-start-color, #00000030), #00000000);
+                background-image: linear-gradient(to right, var(--datagrid-fixed-column-shadow-color, #00000030), #00000000);
                 border-left-style: solid;
                 border-left-width: var(--datagrid-fixed-column-seperator-width, 2px);
             }
@@ -181,7 +181,7 @@
             width: var(--datagrid-fixed-column-shadow-width, 4px);
             top: 0px;
             right: 100%;
-            background-image: linear-gradient(to left, var(--datagrid-fixed-column-shadow-start-color, #00000030), #00000000);
+            background-image: linear-gradient(to left, var(--datagrid-fixed-column-shadow-color, #00000030), #00000000);
             border-right-style: solid;
             border-right-width: var(--datagrid-fixed-column-seperator-width, 2px);
         }
@@ -296,6 +296,7 @@
             .cell {
                 color: var(--datagrid-row-hover-text-color, #000000);
                 background-color: var(--datagrid-row-hover-back-color, #d6f7fd);
+                cursor: grabbing;
             }
         }
 

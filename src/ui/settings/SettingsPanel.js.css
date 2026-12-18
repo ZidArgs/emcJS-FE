@@ -5,12 +5,12 @@
     align-items: center;
     justify-content: center;
     height: 100%;
-    color: var(--page-text-color, #000000);
-    background-color: var(--page-back-color, #ffffff);
+    color: var(--form-text-color, #000000);
+    background-color: var(--form-back-color, #ffffff);
     border-style: solid;
-    border-width: var(--page-border-width, 2px);
-    border-color: var(--page-border-color, #222222);
-    border-radius: var(--page-border-radius, 6px);
+    border-color: var(--form-border-color, #222222);
+    border-width: var(--form-border-width, 2px);
+    border-radius: var(--form-border-radius, 6px);
     container-type: inline-size;
     overflow: hidden;
 }
@@ -52,8 +52,6 @@
         --form-back-color: transparent;
         --form-border-width: 0px;
         --form-border-radius: 0px;
-        --form-section-header-text-color: var(--page-marked-text-color, #ffffff);
-        --form-section-header-back-color: var(--page-marked-back-color, #222222);
     }
 }
 

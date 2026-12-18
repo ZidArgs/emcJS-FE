@@ -5,6 +5,7 @@
     --contextmenu-text-color: var(--emc-text-color);
     --contextmenu-info-text-color: var(--contextmenu-text-color);
     --contextmenu-border-color: var(--emc-border-color);
+    --contextmenu-border-width: var(--emc-border-width);
     --contextmenu-hover-back-color: var(--emc-hover-back-color);
     --contextmenu-hover-text-color: var(--emc-hover-text-color);
     --contextmenu-info-hover-text-color: var(--contextmenu-hover-text-color);

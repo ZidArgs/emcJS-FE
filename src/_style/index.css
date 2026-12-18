@@ -8,8 +8,18 @@ body {
     height: 100vh;
     margin: 0px;
     padding: 0px;
-    color: var(--page-text-color);
-    background-color: var(--page-back-color);
+    color: var(--emc-text-color);
+    background-color: var(--emc-back-color);
+}
+
+a {
+    color: var(--emc-link-text-color, #004472);
+    text-decoration: none;
+    border-radius: var(--button-border-radius, 4px);
+
+    &:hover {
+        color: var(--emc-link-hover-text-color, #003597);
+    }
 }
 
 /* debug focus */

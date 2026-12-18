@@ -6,8 +6,9 @@
     width: 1em;
     height: 1em;
     user-select: none;
-    --color: var(--checkbox-checked-back-color, #505050);
+    --color: var(--checkbox-checked-text-color, #000000);
     --background-color: var(--checkbox-unchecked-back-color, #ffffff);
+    --checked-background-color: var(--checkbox-checked-back-color, #30e0ff);
     --border-style: solid;
     --border-width: var(--input-border-width, 2px);
     --border-color: var(--input-border-color, #222222);
@@ -55,8 +56,6 @@
     container-type: size;
     cursor: pointer;
     appearance: none;
-    --checkbox-color: var(--color);
-    --checkbox-background-color: var(--background-color);
     --checked-mask: url('data:image/svg+xml;base64,PHN2ZwogIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIKICAgd2lkdGg9IjEwMDAiCiAgIGhlaWdodD0iMTAwMCIKICAgdmlld0JveD0iMCAwIDEwMDAgMTAwMCI+CiAgPHBhdGgKICAgICBkPSJtIDEzMS40ODIyNiw0ODYuOTQ2OTQgYyAtNy45MzE1Myw3LjkzMTUyIC04LjY4NzkyLDE5Ljk0Mjc3IC0xLjY5NzQzLDI2LjkzMzI4IGwgMTY1LjkwNTUsMTY1LjkwNTQ5IDEuMjYyMjcsMS4yNjIyOSA5OC4yMDgwNCw5OC4yMDgwNCBjIDcuOTMxNTMsNy45MzE1MiAxOS45NDI4MSw4LjY4NzkxIDI2LjkzMzI5LDEuNjk3NDMgMTQ5LjM3MzQsLTE0OS4zNzM0IDI5OC43NDc4NCwtMjk4Ljc0Nzg1IDQ0OC4xMjEyNCwtNDQ4LjEyMTI1IDYuOTkwNDksLTYuOTkwNSA2LjIzNDA5LC0xOS4wMDE3NiAtMS42OTc0MywtMjYuOTMzMjcgbCAtODUuMTU0OTgsLTg1LjE1NDk3IGMgLTcuOTMxNSwtNy45MzE1MiAtMTkuOTQyNzksLTguNjg3OTQgLTI2LjkzMzI3LC0xLjY5NzQ0IEMgNjQzLjk0NjI0LDMzMS41Mjk3OCA1MDMuNTQ3OCw0NzEuOTI4MjQgNDA5LjQ3NzIyLDU2NS45OTg4MSBMIDI0My41NzE3NCw0MDAuMDkzMzEgYyAtNi45OTA0OSwtNi45OTA1IC0xOS4wMDE3NiwtNi4yMzQwOSAtMjYuOTMzMjksMS42OTc0MyB6IgogLz4KPC9zdmc+Cg==');
     --indeterminate-mask: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAwIiBoZWlnaHQ9IjEwMDAiIHZpZXdCb3g9IjAgMCAxMDAwIDEwMDAiPgo8cGF0aCBkPSJtIDg1NS4wMDczMyw0MDkuODU2NzQgYyAxMS4wNzU5MywwIDE5Ljk5MjY3LDEwLjExNDkzIDE5Ljk5MjY3LDIyLjY4MTg3IFYgNTY3LjQ2MTQgYyAwLDEyLjU2NjkzIC04LjkxNjc0LDIyLjY4MTg2IC0xOS45OTI2NywyMi42ODE4NiAtMjM2LjY3MTU2LDAgLTQ3My4zNDMxLDAgLTcxMC4wMTQ2NSwwIC0xMS4wNzU5NCwwIC0xOS45OTI2NywtMTAuMTE0OTMgLTE5Ljk5MjY3LC0yMi42ODE4NiBWIDQzMi41Mzg2MSBjIDAsLTEyLjU2Njk0IDguOTE2NzMsLTIyLjY4MTg3IDE5Ljk5MjY3LC0yMi42ODE4NyAyMzYuNjcxNTUsMCA0NzMuMzQzMDksMCA3MTAuMDE0NjUsMCB6Ii8+Cjwvc3ZnPgo=');
 
@@ -66,8 +65,7 @@
     }
 
     &.checked {
-        --checkbox-color: var(--background-color);
-        --checkbox-background-color: var(--color);
+        --background-color: var(--checked-background-color);
     }
 
     &::before {
@@ -78,7 +76,7 @@
         align-items: center;
         width: min(100cqw, 100cqh);
         height: min(100cqw, 100cqh);
-        background-color: var(--checkbox-background-color);
+        background-color: var(--background-color);
         border-style: var(--border-style);
         border-width: var(--border-width);
         border-color: var(--border-color);
@@ -101,7 +99,7 @@
         align-items: center;
         width: min(80cqw, 80cqh);
         height: min(80cqw, 80cqh);
-        background-color: var(--checkbox-color);
+        background-color: var(--color);
     }
 
     &.checked::after {

@@ -210,6 +210,34 @@ emc-form-field:not(:defined) {
 /* === select === */
 
 /* === button === */
+emc-button:not(:defined),
+emc-button-action:not(:defined),
+emc-button-error:not(:defined),
+emc-button-link:not(:defined),
+emc-button-reset:not(:defined),
+emc-button-submit:not(:defined) {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 2rem;
+    min-height: 2rem;
+    margin: 6px;
+    padding: 0px 4px;
+    color: var(--button-text-color, #000000);
+    background-color: var(--button-back-color, #cdcdcd);
+    border-style: solid;
+    border-width: var(--button-border-width, 2px);
+    border-color: var(--button-border-color, #222222);
+    border-radius: var(--button-border-radius, 6px);
+    appearance: none;
+    font-size: 1em;
+    font-weight: bold;
+    line-height: 1em;
+    text-decoration: none;
+    white-space: pre;
+    word-break: keep-all;
+    cursor: inherit;
+}
 
 /* === switch === */
 

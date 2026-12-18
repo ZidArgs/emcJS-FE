@@ -4,6 +4,6 @@
     --progress-track-color: var(--emc-back-color);
     --progress-fill-color: var(--emc-marked-back-color);
     --progress-border-color: var(--emc-input-border-color);
-    --progress-border-width: 2px;
-    --progress-border-radius: 6px;
+    --progress-border-width: var(--emc-border-width);
+    --progress-border-radius: var(--emc-border-radius);
 }

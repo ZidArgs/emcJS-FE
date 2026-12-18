@@ -11,6 +11,15 @@
     --focus-ring-color: var(--emc-focus-ring-color, #06b5ffb0);
 }
 
+:host([buttonstyle="outline"]) {
+    --background-color: transparent;
+}
+
+:host([buttonstyle="text"]) {
+    --background-color: transparent;
+    --border-color: transparent;
+}
+
 :host(:hover),
 :host(:active),
 :host([active]:not([active="false"])) {
@@ -33,6 +42,15 @@
     --border-bottom-right-radius: var(--input-border-radius, 6px);
 }
 
+:host([variant="label"][buttonstyle="outline"]) {
+    --background-color: transparent;
+}
+
+:host([variant="label"][buttonstyle="text"]) {
+    --background-color: transparent;
+    --border-color: transparent;
+}
+
 :host([variant="label"]:active),
 :host([variant="label"][active]:not([active="false"])) {
     --color: var(--input-text-color, #000000);
@@ -53,6 +71,17 @@
     --focus-ring-color: var(--emc-color-primary-focus);
 }
 
+:host([variant="primary"][buttonstyle="outline"]) {
+    --background-color: transparent;
+    --color: var(--emc-color-primary-emphasis-text);
+}
+
+:host([variant="primary"][buttonstyle="text"]) {
+    --background-color: transparent;
+    --color: var(--emc-color-primary-emphasis-text);
+    --border-color: transparent;
+}
+
 :host([variant="primary"]:hover),
 :host([variant="primary"]:active),
 :host([variant="primary"][active]:not([active="false"])) {
@@ -68,6 +97,17 @@
     --border-color: var(--emc-color-secondary-border);
     /* FOCUS */
     --focus-ring-color: var(--emc-color-secondary-focus);
+}
+
+:host([variant="secondary"][buttonstyle="outline"]) {
+    --background-color: transparent;
+    --color: var(--emc-color-secondary-emphasis-text);
+}
+
+:host([variant="secondary"][buttonstyle="text"]) {
+    --background-color: transparent;
+    --color: var(--emc-color-secondary-emphasis-text);
+    --border-color: transparent;
 }
 
 :host([variant="secondary"]:hover),
@@ -87,6 +127,17 @@
     --focus-ring-color: var(--emc-color-success-focus);
 }
 
+:host([variant="success"][buttonstyle="outline"]) {
+    --background-color: transparent;
+    --color: var(--emc-color-success-emphasis-text);
+}
+
+:host([variant="success"][buttonstyle="text"]) {
+    --background-color: transparent;
+    --color: var(--emc-color-success-emphasis-text);
+    --border-color: transparent;
+}
+
 :host([variant="success"]:hover),
 :host([variant="success"]:active),
 :host([variant="success"][active]:not([active="false"])) {
@@ -102,6 +153,17 @@
     --border-color: var(--emc-color-danger-border);
     /* FOCUS */
     --focus-ring-color: var(--emc-color-danger-focus);
+}
+
+:host([variant="danger"][buttonstyle="outline"]) {
+    --background-color: transparent;
+    --color: var(--emc-color-danger-emphasis-text);
+}
+
+:host([variant="danger"][buttonstyle="text"]) {
+    --background-color: transparent;
+    --color: var(--emc-color-danger-emphasis-text);
+    --border-color: transparent;
 }
 
 :host([variant="danger"]:hover),
@@ -121,6 +183,17 @@
     --focus-ring-color: var(--emc-color-warn-focus);
 }
 
+:host([variant="warn"][buttonstyle="outline"]) {
+    --background-color: transparent;
+    --color: var(--emc-color-warn-emphasis-text);
+}
+
+:host([variant="warn"][buttonstyle="text"]) {
+    --background-color: transparent;
+    --color: var(--emc-color-warn-emphasis-text);
+    --border-color: transparent;
+}
+
 :host([variant="warn"]:hover),
 :host([variant="warn"]:active),
 :host([variant="warn"][active]:not([active="false"])) {
@@ -138,6 +211,17 @@
     --focus-ring-color: var(--emc-color-info-focus);
 }
 
+:host([variant="info"][buttonstyle="outline"]) {
+    --background-color: transparent;
+    --color: var(--emc-color-info-emphasis-text);
+}
+
+:host([variant="info"][buttonstyle="text"]) {
+    --background-color: transparent;
+    --color: var(--emc-color-info-emphasis-text);
+    --border-color: transparent;
+}
+
 :host([variant="info"]:hover),
 :host([variant="info"]:active),
 :host([variant="info"][active]:not([active="false"])) {
@@ -153,6 +237,17 @@
     --border-color: var(--emc-color-inverse-border);
     /* FOCUS */
     --focus-ring-color: var(--emc-color-inverse-focus);
+}
+
+:host([variant="inverse"][buttonstyle="outline"]) {
+    --background-color: transparent;
+    --color: var(--emc-color-inverse-emphasis-text);
+}
+
+:host([variant="inverse"][buttonstyle="text"]) {
+    --background-color: transparent;
+    --color: var(--emc-color-inverse-emphasis-text);
+    --border-color: transparent;
 }
 
 :host([variant="inverse"]:hover),

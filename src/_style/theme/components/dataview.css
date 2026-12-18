@@ -1,0 +1,83 @@
+:root,
+:host {
+    /* === dataview control toolbar === */
+    --dataview-control-toolbar-border-color: var(--emc-border-color);
+    --dataview-control-toolbar-border-width: var(--emc-border-width);
+    --dataview-control-toolbar-border-radius: var(--emc-border-radius);
+
+    /* === datalist === */
+    --datalist-back-color: var(--emc-back-color);
+    --datalist-border-color: var(--emc-border-color);
+    --datalist-border-width: var(--emc-border-width);
+    --datalist-border-radius: var(--emc-border-radius);
+
+    --datalist-empty-back-color: var(--emc-dataview-empty-back-color);
+    --datalist-empty-text-color: var(--emc-dataview-empty-text-color);
+    --datalist-empty-border-color: var(--emc-dataview-empty-border-color);
+    --datalist-empty-border-width: var(--emc-dataview-empty-border-width);
+    --datalist-empty-border-radius: var(--emc-dataview-empty-border-radius);
+
+    --datalist-entry-back-color: var(--datalist-back-color);
+    --datalist-entry-text-color: var(--emc-text-color);
+
+    --datalist-entry-hover-back-color: var(--emc-hover-back-color);
+    --datalist-entry-hover-text-color: var(--emc-hover-text-color);
+
+    --datalist-entry-border-color: var(--datalist-border-color);
+    --datalist-entry-border-width: var(--emc-border-width);
+    --datalist-entry-border-radius: var(--emc-inner-border-radius);
+
+    /* === datagrid === */
+    --datagrid-back-color: var(--emc-back-color);
+    --datagrid-text-color: var(--emc-text-color);
+    --datagrid-border-color: var(--emc-border-color);
+    --datagrid-border-width: var(--emc-border-width);
+    --datagrid-border-radius: var(--emc-border-radius);
+
+    --datagrid-empty-back-color: var(--emc-dataview-empty-back-color);
+    --datagrid-empty-text-color: var(--emc-dataview-empty-text-color);
+    --datagrid-empty-border-color: var(--emc-dataview-empty-border-color);
+    --datagrid-empty-border-width: var(--emc-dataview-empty-border-width);
+    --datagrid-empty-border-radius: var(--emc-dataview-empty-border-radius);
+
+    --datagrid-column-seperator-color: var(--datagrid-back-color);
+    --datagrid-column-seperator-width: var(--emc-border-width);
+    --datagrid-fixed-column-seperator-color: var(--emc-text-color-subtle);
+    --datagrid-fixed-column-seperator-width: var(--emc-border-width);
+    --datagrid-fixed-column-shadow-color: var(--emc-shadow-color);
+    --datagrid-fixed-column-shadow-width: var(--emc-shadow-width);
+
+    --datagrid-disabled-back-color: var(--emc-disabled-back-color);
+    --datagrid-disabled-text-color: var(--emc-disabled-text-color);
+    --datagrid-disabled-border-color: var(--emc-disabled-border-color);
+    --datagrid-disabled-column-seperator-color: var(--emc-disabled-accent-color);
+
+    --datagrid-row-seperator-color: var(--datagrid-border-color);
+    --datagrid-row-seperator-width: var(--emc-small-border-width);
+
+    --datagrid-header-back-color: var(--emc-header-back-color);
+    --datagrid-header-text-color: var(--emc-header-text-color);
+    --datagrid-header-seperator-color: var(--datagrid-header-text-color);
+    --datagrid-fixed-header-seperator-color: var(--datagrid-fixed-column-seperator-color);
+
+    --datagrid-footer-back-color: var(--datagrid-header-back-color);
+    --datagrid-footer-text-color: var(--datagrid-header-text-color);
+    --datagrid-footer-seperator-color: var(--datagrid-header-seperator-color);
+    --datagrid-fixed-footer-seperator-color: var(--datagrid-fixed-header-seperator-color);
+
+    --datagrid-disabled-header-back-color: var(--emc-disabled-header-back-color);
+    --datagrid-disabled-header-text-color: var(--emc-disabled-header-text-color);
+    --datagrid-disabled-header-seperator-color: var(--datagrid-disabled-column-seperator-color);
+
+    --datagrid-disabled-footer-back-color: var(--datagrid-disabled-header-back-color);
+    --datagrid-disabled-footer-text-color: var(--datagrid-disabled-header-text-color);
+    --datagrid-disabled-footer-seperator-color: var(--datagrid-disabled-header-seperator-color);
+
+    --datagrid-disabled-row-seperator-color: var(--emc-disabled-border-color);
+
+    --datagrid-row-hover-back-color: var(--emc-hover-back-color);
+    --datagrid-row-hover-text-color: var(--emc-hover-text-color);
+
+    --datagrid-sort-grabber-indicator-color: var(--emc-text-color-subtle);
+    --datagrid-row-hover-sort-grabber-indicator-color: var(--datagrid-sort-grabber-indicator-color);
+}

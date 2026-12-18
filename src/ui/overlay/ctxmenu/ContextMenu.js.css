@@ -20,7 +20,9 @@
     max-width: calc(100dvw - 50px);
     max-height: calc(100dvh - 50px);
     background: var(--contextmenu-back-color, #ffffff);
-    border: solid 2px var(--contextmenu-border-color, #cccccc);
+    border-style: solid;
+    border-width: var(--contextmenu-border-width, 2px);
+    border-color: var(--contextmenu-border-color, #cccccc);
 }
 
 ::slotted(.item),
@@ -43,11 +45,11 @@
     background: var(--contextmenu-hover-back-color, #9ff1ff);
 }
 
-::slotted(.item:focus),
-::slotted([menu-action]:focus) {
+::slotted(.item:focus-visible),
+::slotted([menu-action]:focus-visible) {
     outline-style: solid;
     outline-width: var(--emc-focus-ring-width, 3px);
-    outline-offset: var(--emc-focus-ring-offset, 1px);
+    outline-offset: calc(-1 * var(--emc-focus-ring-width));
     outline-color: var(--emc-focus-ring-color, #06b5ffb0);
 }
 

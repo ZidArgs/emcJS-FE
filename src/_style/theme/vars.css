@@ -1,0 +1,199 @@
+:root,
+:host {
+    /* sizes */
+    --emc-border-width: 2px;
+    --emc-border-radius: 6px;
+    --emc-inner-border-radius: 4px;
+    --emc-small-border-width: 1px;
+    --emc-small-border-radius: 2px;
+    --emc-shadow-width: 4px;
+
+    /* === z-index (max = 2147483647) === */
+    --z-index-busy-indicator: 1000000000;
+    --z-index-input-expanded: 100000000;
+    --z-index-keybindeditpanel: 900900;
+    --z-index-tooltop: 900800;
+    --z-index-contextmenu: 900700;
+    --z-index-modal: 900600;
+    --z-index-overlay: 900500;
+    --z-index-navbar: 900400;
+    --z-index-element-popups: 1000;
+
+    /* base */
+    --emc-back-color: #ffffff;
+    --emc-text-color: #000000;
+    --emc-back-color-subtle: #cccccc;
+    --emc-text-color-subtle: #585858;
+    --emc-hover-back-color: #dcfaff;
+    --emc-hover-text-color: #000000;
+    --emc-marked-back-color: #9ff1ff;
+    --emc-marked-text-color: #000000;
+    --emc-border-color: #222222;
+    --emc-header-back-color: #222222;
+    --emc-header-text-color: #ffffff;
+
+    --emc-invalid-back-color: #ffeeee;
+    --emc-invalid-text-color: #a70000;
+    --emc-invalid-accent-color: #ff8484;
+    --emc-invalid-border-color: #ff2500;
+    --emc-invalid-hover-back-color: #ffccc3;
+
+    --emc-disabled-back-color: #cccccc;
+    --emc-disabled-text-color: #757575;
+    --emc-disabled-accent-color: #424242;
+    --emc-disabled-border-color: #6a6a6a;
+    --emc-disabled-header-back-color: #6a6a6a;
+    --emc-disabled-header-text-color: #cccccc;
+
+    --emc-link-text-color: #004472;
+    --emc-link-hover-text-color: #003597;
+
+    --emc-shadow-color: #000000aa;
+
+    --emc-scrollbar-color: #585858;
+
+    /* state (icon/badge) */
+    --emc-state-text-color: #ffffff;
+    --emc-state-back-color: #222222;
+    --emc-state-prompt-color: #782bc0;
+    --emc-state-confirm-color: #009952;
+    --emc-state-info-color: #0000ff;
+    --emc-state-alert-color: #e98e2d;
+    --emc-state-error-color: #c50000;
+
+    /* form */
+    --emc-form-back-color: var(--emc-back-color);
+    --emc-form-text-color: var(--emc-text-color);
+    --emc-form-border-color: var(--emc-border-color);
+    --emc-input-back-color: var(--emc-form-back-color);
+    --emc-input-text-color: var(--emc-form-text-color);
+    --emc-input-border-color: var(--emc-form-border-color);
+    --emc-input-marked-back-color: var(--emc-marked-back-color);
+    --emc-input-accent-back-color: var(--emc-back-color-subtle);
+
+    /* slider */
+    --emc-input-slider-track-color: var(--emc-input-accent-back-color);
+    --emc-input-slider-fill-color: var(--emc-input-marked-back-color);
+    --emc-input-slider-invalid-track-color: var(--emc-invalid-accent-color);
+    --emc-input-slider-invalid-fill-color: var(--emc-invalid-text-color);
+    --emc-input-slider-disabled-track-color: var(--emc-disabled-text-color);
+    --emc-input-slider-disabled-fill-color: var(--emc-disabled-accent-color);
+    --input-slider-button-border-width: var(--emc-small-border-width);
+    --input-slider-button-border-radius: var(--emc-small-border-radius);
+
+    /* dataview */
+    --emc-dataview-empty-back-color: var(--emc-disabled-back-color);
+    --emc-dataview-empty-text-color: var(--emc-disabled-text-color);
+    --emc-dataview-empty-border-color: var(--emc-disabled-border-color);
+    --emc-dataview-empty-border-width: var(--emc-border-width);
+    --emc-dataview-empty-border-radius: var(--emc-border-radius);
+
+}
+
+@media (prefers-color-scheme: dark) {
+
+    :root,
+    :host {
+        --emc-back-color: #131313;
+        --emc-text-color: #ffffff;
+        --emc-back-color-subtle: #585858;
+        --emc-text-color-subtle: #cccccc;
+        --emc-hover-back-color: #006f83;
+        --emc-hover-text-color: #ffffff;
+        --emc-marked-back-color: #00b5d4;
+        --emc-marked-text-color: #ffffff;
+        --emc-border-color: #aaaaaa;
+        --emc-header-back-color: #aaaaaa;
+        --emc-header-text-color: #222222;
+
+        --emc-invalid-back-color: #530e0e;
+        --emc-invalid-text-color: #ff9494;
+        --emc-invalid-accent-color: #ae3d3d;
+        --emc-invalid-border-color: #ed4d31;
+        --emc-invalid-hover-back-color: #b52d12;
+
+        --emc-disabled-back-color: #737373;
+        --emc-disabled-text-color: #bababa;
+        --emc-disabled-accent-color: #424242;
+        --emc-disabled-border-color: #8f8f8f;
+        --emc-disabled-header-back-color: #8f8f8f;
+        --emc-disabled-header-text-color: #cccccc;
+
+        --emc-link-text-color: #b3e0ff;
+        --emc-link-hover-text-color: #86b0fe;
+
+        --emc-shadow-color: #ffffffaa;
+
+        --emc-scrollbar-color: #dddddd;
+    }
+}
+
+[data-emc-theme=light] {
+    color-scheme: light;
+    --emc-back-color: #ffffff;
+    --emc-text-color: #000000;
+    --emc-back-color-subtle: #cccccc;
+    --emc-text-color-subtle: #585858;
+    --emc-hover-back-color: #dcfaff;
+    --emc-hover-text-color: #000000;
+    --emc-marked-back-color: #9ff1ff;
+    --emc-marked-text-color: #000000;
+    --emc-border-color: #222222;
+    --emc-header-back-color: #222222;
+    --emc-header-text-color: #ffffff;
+
+    --emc-invalid-back-color: #ffeeee;
+    --emc-invalid-text-color: #a70000;
+    --emc-invalid-accent-color: #ff8484;
+    --emc-invalid-border-color: #ff2500;
+    --emc-invalid-hover-back-color: #ffccc3;
+
+    --emc-disabled-back-color: #cccccc;
+    --emc-disabled-text-color: #757575;
+    --emc-disabled-accent-color: #424242;
+    --emc-disabled-border-color: #6a6a6a;
+    --emc-disabled-header-back-color: #6a6a6a;
+    --emc-disabled-header-text-color: #cccccc;
+
+    --emc-link-text-color: #004472;
+    --emc-link-hover-text-color: #003597;
+
+    --emc-shadow-color: #000000aa;
+
+    --emc-scrollbar-color: #585858;
+}
+
+[data-emc-theme=dark] {
+    color-scheme: dark;
+    --emc-back-color: #131313;
+    --emc-text-color: #ffffff;
+    --emc-back-color-subtle: #585858;
+    --emc-text-color-subtle: #cccccc;
+    --emc-hover-back-color: #006f83;
+    --emc-hover-text-color: #ffffff;
+    --emc-marked-back-color: #00b5d4;
+    --emc-marked-text-color: #ffffff;
+    --emc-border-color: #aaaaaa;
+    --emc-header-back-color: #aaaaaa;
+    --emc-header-text-color: #222222;
+
+    --emc-invalid-back-color: #530e0e;
+    --emc-invalid-text-color: #ff9494;
+    --emc-invalid-accent-color: #ae3d3d;
+    --emc-invalid-border-color: #ed4d31;
+    --emc-invalid-hover-back-color: #b52d12;
+
+    --emc-disabled-back-color: #737373;
+    --emc-disabled-text-color: #bababa;
+    --emc-disabled-accent-color: #424242;
+    --emc-disabled-border-color: #8f8f8f;
+    --emc-disabled-header-back-color: #8f8f8f;
+    --emc-disabled-header-text-color: #cccccc;
+
+    --emc-link-text-color: #b3e0ff;
+    --emc-link-hover-text-color: #86b0fe;
+
+    --emc-shadow-color: #ffffffaa;
+
+    --emc-scrollbar-color: #dddddd;
+}

@@ -1,6 +1,10 @@
 :host {
     display: block;
     margin: 8px;
+    /* FOCUS */
+    --focus-ring-width: var(--emc-focus-ring-width, 3px);
+    --focus-ring-offset: var(--emc-focus-ring-offset, 0px);
+    --focus-ring-color: var(--emc-focus-ring-color, #06b5ffb0);
 }
 
 #content {
@@ -16,15 +20,12 @@
     background-color: transparent;
     border: none;
     font-size: 1em;
+    /* BUTTONS */
     --button-border-width: var(--dataview-control-toolbar-border-width, 2px);
     --button-border-radius: var(--dataview-control-toolbar-border-radius, 6px);
     --button-border-color: var(--dataview-control-toolbar-border-color, #222222);
     --button-disabled-border-color: var(--dataview-control-toolbar-border-color, #222222);
     --button-hover-border-color: var(--dataview-control-toolbar-border-color, #222222);
-    --focus-ring-width: var(--emc-focus-ring-width, 3px);
-    --focus-ring-offset: var(--emc-focus-ring-offset, 1px);
-    --focus-ring-color: var(--emc-focus-ring-color, #06b5ffb0);
-    --button-focus-color: var(--emc-focus-ring-color, #06b5ffb0);
 }
 
 .control-container {
@@ -71,9 +72,9 @@
 #current:focus,
 #size:focus {
     outline-style: solid;
-    outline-width: var(--emc-focus-ring-width, 3px);
-    outline-offset: var(--emc-focus-ring-offset, 1px);
-    outline-color: var(--emc-focus-ring-color, #06b5ffb0);
+    outline-width: var(--focus-ring-width);
+    outline-offset: var(--focus-ring-offset);
+    outline-color: var(--focus-ring-color);
     z-index: 1;
 }
 
@@ -137,6 +138,13 @@
 #max-text {
     margin-left: calc(var(--dataview-control-toolbar-border-width, 2px) * -1);
     margin-right: calc(var(--dataview-control-toolbar-border-width, 2px) * -1);
+}
+
+#decrease,
+#first,
+#increase,
+#last {
+    --focus-ring-offset: 0px;
 }
 
 #decrease,

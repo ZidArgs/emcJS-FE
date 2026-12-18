@@ -64,6 +64,7 @@
     --color: var(--input-disabled-text-color, #757575);
     --background-color: var(--input-disabled-back-color, #999999);
     --border-color: var(--input-disabled-border-color, #6a6a6a);
+    --placeholder-color: var(--input-disabled-placeholder-text-color, #757575);
     /* BUTTONS */
     --button-color: var(--input-button-disabled-text-color, #757575);
     --button-background-color: var(--input-button-disabled-back-color, #999999);

@@ -1,11 +1,11 @@
 :root,
 :host {
     /* === button === */
-    --button-back-color: var(--emc-border-color);
+    --button-back-color: var(--emc-back-color-subtle);
     --button-text-color: var(--emc-text-color);
-    --button-border-color: var(--emc-text-color);
-    --button-border-width: 2px;
-    --button-border-radius: 6px;
+    --button-border-color: var(--emc-border-color);
+    --button-border-width: var(--emc-border-width);
+    --button-border-radius: var(--emc-border-radius);
 
     --button-emphasis-back-color: var(--emc-marked-back-color);
 

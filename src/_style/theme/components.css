@@ -1,6 +1,8 @@
 @import "./components/button.css";
 @import "./components/contextmenu.css";
+@import "./components/dataview.css";
 @import "./components/form.css";
+@import "./components/image.css";
 @import "./components/modal.css";
 @import "./components/navigation.css";
 @import "./components/panel.css";
