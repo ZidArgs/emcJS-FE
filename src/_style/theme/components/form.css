@@ -1,0 +1,134 @@
+:root,
+:host {
+    /* === form === */
+    --form-back-color: var(--emc-form-back-color);
+    --form-text-color: var(--emc-form-text-color);
+    --form-border-color: var(--emc-form-border-color);
+    --form-border-width: var(--emc-border-width);
+    --form-border-radius: var(--emc-border-radius);
+
+    --form-hover-back-color: var(--emc-hover-back-color);
+    --form-hover-text-color: var(--emc-hover-text-color);
+
+    --form-invalid-back-color: var(--emc-invalid-back-color);
+    --form-invalid-text-color: var(--emc-invalid-text-color);
+
+    /* === form section === */
+    --form-section-header-back-color: var(--emc-header-back-color);
+    --form-section-header-text-color: var(--emc-header-text-color);
+    --form-section-header-fixed-shadow-color: var(--emc-shadow-color);
+    --form-section-header-fixed-shadow-width: var(--emc-shadow-width);
+
+    /* === fieldset === */
+    --fieldset-back-color: var(--form-back-color);
+    --fieldset-border-color: var(--form-border-color);
+    --fieldset-border-width: var(--form-border-width);
+    --fieldset-border-radius: var(--form-border-radius);
+
+    --fieldset-legend-text-color: var(--form-text-color);
+    --fieldset-legend-back-color: var(--fieldset-back-color);
+    --fieldset-legend-border-color: var(--fieldset-border-color);
+    --fieldset-legend-border-width: var(--fieldset-border-width);
+    --fieldset-legend-border-radius: var(--fieldset-border-radius);
+
+    /* === input === */
+    --input-back-color: var(--emc-input-back-color);
+    --input-text-color: var(--emc-input-text-color);
+    --input-border-color: var(--emc-input-border-color);
+    --input-border-width: var(--form-border-width);
+    --input-border-radius: var(--form-border-radius);
+    --input-placeholder-text-color: var(--emc-text-color-subtle);
+    --input-length-info-text-color: var(--emc-text-color-subtle);
+
+    --input-invalid-back-color: var(--emc-invalid-back-color);
+    --input-invalid-text-color: var(--emc-invalid-text-color);
+    --input-invalid-border-color: var(--emc-invalid-border-color);
+
+    --input-disabled-back-color: var(--emc-disabled-back-color);
+    --input-disabled-text-color: var(--emc-disabled-text-color);
+    --input-disabled-border-color: var(--emc-disabled-border-color);
+    --input-disabled-placeholder-text-color: var(--emc-text-color-subtle);
+
+    /* === checkbox */
+    --checkbox-unchecked-back-color: var(--emc-input-back-color);
+    --checkbox-checked-back-color: var(--emc-input-marked-back-color);
+    --checkbox-checked-text-color: var(--emc-input-text-color);
+
+    /* === switch === */
+    --switch-unchecked-back-color: var(--input-back-color);
+    --switch-unchecked-text-color: var(--input-text-color);
+    --switch-indeterminate-back-color: var(--input-back-color);
+    --switch-checked-back-color: var(--emc-input-marked-back-color);
+    --switch-checked-text-color: var(--input-text-color);
+
+    --switch-disabled-unchecked-back-color: var(--input-disabled-back-color);
+    --switch-disabled-indeterminate-back-color: var(--input-disabled-back-color);
+    --switch-disabled-checked-back-color: var(--input-disabled-border-color);
+
+    --switch-button-back-color: var(--input-text-color);
+    --switch-button-border-color: var(--input-border-color);
+    --switch-button-border-width: var(--emc-border-width);
+    --switch-button-border-radius: var(--emc-inner-border-radius);
+
+    --switch-button-disabled-back-color: var(--input-disabled-text-color);
+
+    /* === select === */
+    --select-overlay-border-color: var(--input-border-color);
+
+    --select-option-back-color: var(--input-back-color);
+    --select-option-text-color: var(--input-text-color);
+
+    --select-option-divider-width: var(--emc-small-border-width);
+    --select-option-divider-color: var(--select-overlay-border-color);
+
+    --select-option-hover-back-color: var(--emc-hover-back-color);
+    --select-option-hover-text-color: var(--emc-hover-text-color);
+
+    --select-option-selected-back-color: var(--emc-marked-back-color);
+    --select-option-selected-text-color: var(--emc-marked-text-color);
+
+    /* === slider === */
+    --slider-track-color: var(--emc-input-slider-track-color);
+    --slider-fill-color: var(--emc-input-slider-fill-color);
+
+    --slider-invalid-track-color: var(--emc-input-slider-invalid-track-color);
+    --slider-invalid-fill-color: var(--emc-input-slider-invalid-fill-color);
+
+    --slider-disabled-track-color: var(--emc-input-slider-disabled-track-color);
+    --slider-disabled-fill-color: var(--emc-input-slider-disabled-fill-color);
+
+    --slider-button-back-color: var(--input-button-back-color);
+    --slider-button-border-width: var(--input-slider-button-border-width);
+    --slider-button-border-radius: var(--input-slider-button-border-radius);
+    --slider-button-border-color: var(--input-button-border-color);
+    --slider-button-hover-back-color: var(--input-button-hover-back-color);
+    --slider-button-hover-border-color: var(--input-button-hover-border-color);
+    --slider-button-disabled-back-color: var(--input-button-disabled-back-color);
+    --slider-button-disabled-border-color: var(--input-button-disabled-border-color);
+
+    /* === input-button === */
+    --input-button-back-color: var(--input-back-color);
+    --input-button-text-color: var(--input-text-color);
+
+    --input-button-hover-text-color: var(--emc-marked-text-color);
+    --input-button-hover-back-color: var(--emc-marked-back-color);
+
+    --input-button-active-back-color: var(--emc-marked-back-color);
+    --input-button-active-text-color: var(--emc-marked-text-color);
+
+    --input-button-active-hover-back-color: var(--input-button-active-back-color);
+    --input-button-active-hover-text-color: var(--input-button-active-text-color);
+
+    --input-button-disabled-back-color: var(--input-disabled-back-color);
+    --input-button-disabled-text-color: var(--input-disabled-text-color);
+
+    --input-button-invalid-text-color: var(--input-invalid-text-color);
+    --input-button-invalid-back-color: var(--input-invalid-back-color);
+
+    --input-button-invalid-hover-text-color: var(--input-button-invalid-text-color);
+    --input-button-invalid-hover-back-color: var(--emc-invalid-hover-back-color);
+
+    /* === keycap === */
+    --keycap-back-color: var(--emc-header-back-color);
+    --keycap-text-color: var(--emc-header-text-color);
+}

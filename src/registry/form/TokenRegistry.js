@@ -5,7 +5,6 @@ export default class TokenRegistry extends EventTarget {
     #token = new Set();
 
     constructor(name) {
-        super();
         if (name != null && typeof name !== "string" || name === "") {
             throw new TypeError("non empty string or null expected");
         }
@@ -13,6 +12,7 @@ export default class TokenRegistry extends EventTarget {
         if (REGISTRY_STORAGE.has(name)) {
             return REGISTRY_STORAGE.get(name);
         }
+        super();
         REGISTRY_STORAGE.set(name, this);
     }
 

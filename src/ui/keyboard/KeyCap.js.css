@@ -32,7 +32,7 @@ default sizes:
     padding-bottom: 0.375em;
     /* 8px */
     padding-right: 0.5em;
-    background-color: var(--keycap-back-color, #d6d6d6);
+    background-color: var(--keycap-back-color, #d3d3d3);
     background-image: linear-gradient(350deg, #0000005c, #00000021, #00000000, #ffffff42);
     box-shadow:
         /* -8px 0px 8px */
@@ -62,7 +62,7 @@ default sizes:
         bottom: 0.25em;
         /* 3px */
         right: 0.1875em;
-        background-color: var(--keycap-back-color, #d6d6d6);
+        background-color: var(--keycap-back-color, #d3d3d3);
         background-image: linear-gradient(170deg, #0000003b, #00000008, #00000000, #ffffff2b);
         /* 3px */
         border-radius: 0.1875em;

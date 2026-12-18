@@ -1,8 +1,12 @@
+import CheckBoxStyles from "../../../../../../enum/form/CheckBoxStyles.js";
 import CustomElement from "../../../../../element/CustomElement.js";
-import TPL from "./RelationSelectEntry.js.html" assert {type: "html"};
+
 import STYLE from "./RelationSelectEntry.js.css" assert {type: "css"};
+import TPL from "./RelationSelectEntry.js.html" assert {type: "html"};
 
 export default class RelationSelectEntry extends CustomElement {
+
+    #checkboxEl;
 
     #containerEl;
 
@@ -15,6 +19,7 @@ export default class RelationSelectEntry extends CustomElement {
         this.shadowRoot.append(TPL.generate());
         STYLE.apply(this.shadowRoot);
         /* --- */
+        this.#checkboxEl = this.shadowRoot.getElementById("checkbox");
         this.#containerEl = this.shadowRoot.getElementById("container");
         this.#nameEl = this.shadowRoot.getElementById("name");
         this.#typeEl = this.shadowRoot.getElementById("type");
@@ -51,8 +56,21 @@ export default class RelationSelectEntry extends CustomElement {
         return this.getBooleanAttribute("selected");
     }
 
+    set checkStyle(value) {
+        this.setEnumAttribute("checkstyle", value, CheckBoxStyles);
+    }
+
+    get checkStyle() {
+        return this.getEnumAttribute("checkstyle", CheckBoxStyles);
+    }
+
     static get observedAttributes() {
-        return ["name", "type"];
+        return [
+            "name",
+            "type",
+            "selected",
+            "checkstyle"
+        ];
     }
 
     attributeChangedCallback(name, oldValue, newValue) {
@@ -67,6 +85,16 @@ export default class RelationSelectEntry extends CustomElement {
                 if (oldValue != newValue) {
                     this.#typeEl.innerText = newValue;
                     this.#containerEl.title = `${this.name || "---"}\n[${newValue || "---"}]`;
+                }
+            } break;
+            case "selected": {
+                if (oldValue != newValue) {
+                    this.#checkboxEl.value = this.selected;
+                }
+            } break;
+            case "checkstyle": {
+                if (oldValue != newValue) {
+                    this.#checkboxEl.checkStyle = this.checkStyle;
                 }
             } break;
         }

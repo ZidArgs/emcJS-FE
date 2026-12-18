@@ -19,8 +19,10 @@
 }
 
 #input:focus {
-    box-shadow: 0 0 2px 3px var(--input-focus-color, #06b5ff);
-    outline: none;
+    outline-style: solid;
+    outline-width: var(--emc-focus-ring-width, 3px);
+    outline-offset: var(--emc-focus-ring-offset, 1px);
+    outline-color: var(--emc-focus-ring-color, #06b5ffb0);
 }
 
 #input:disabled {
@@ -33,7 +35,7 @@
 }
 
 :host(:invalid) #input:focus {
-    box-shadow: 0 0 2px 3px var(--input-invalid-focus-color, #ff2500);
+    outline-color: var(--emc-focus-ring-invalid-color, #ff2500b0);
 }
 
 :host([readonly]:not([readonly="false"])) #input {

@@ -6,11 +6,11 @@ const INDEX = new Map();
 
 export default class CSSTemplate {
 
-    #stylesheets;
+    #stylesheet;
 
     constructor(rules, baseUrl) {
         if (rules instanceof CSSStyleSheet) {
-            this.#stylesheets = rules;
+            this.#stylesheet = rules;
         } else if (typeof rules === "string") {
             if (baseUrl) {
                 rules = resolveBaseUrl(rules, baseUrl);
@@ -18,18 +18,18 @@ export default class CSSTemplate {
             if ("replaceSync" in CSSStyleSheet.prototype) {
                 const styleSheet = new CSSStyleSheet(/* {baseUrl} */);
                 styleSheet.replaceSync(rules);
-                this.#stylesheets = styleSheet;
+                this.#stylesheet = styleSheet;
             } else {
                 const element = document.createElement("style");
                 element.innerHTML = rules;
-                this.#stylesheets = element;
+                this.#stylesheet = element;
             }
         }
     }
 
     apply(target) {
         if (target instanceof Document || target instanceof ShadowRoot) {
-            target.adoptedStyleSheets = [...target.adoptedStyleSheets, this.#stylesheets];
+            target.adoptedStyleSheets.push(this.#stylesheet);
         }
     }
 

@@ -7,17 +7,23 @@
     border-radius: 2px;
     user-select: none;
 }
+
 :host(:focus) {
-    box-shadow: 0 0 2px 2px var(--input-focus-color, #06b5ff);
-    outline: none;
+    outline-style: solid;
+    outline-width: var(--focus-ring-width, 3px);
+    outline-offset: var(--focus-ring-offset, 1px);
+    outline-color: var(--focus-ring-color, #06b5ffb0);
 }
+
 :host(:focus:not(:focus-visible)) {
     box-shadow: none;
     outline: none;
 }
+
 :focus {
     outline: none;
 }
+
 .button {
     display: flex;
     align-items: center;
@@ -29,6 +35,7 @@
     font-size: 1.5rem;
     cursor: pointer;
 }
+
 #search {
     flex: 1;
     height: 2rem;
@@ -40,6 +47,7 @@
     -webkit-appearance: none;
     outline: none;
 }
+
 #search::placeholder {
     font-style: italic;
 }

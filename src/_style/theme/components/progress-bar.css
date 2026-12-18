@@ -1,0 +1,9 @@
+:root,
+:host {
+    /* === progress bar === */
+    --progress-track-color: var(--emc-back-color);
+    --progress-fill-color: var(--emc-marked-back-color);
+    --progress-border-color: var(--emc-input-border-color);
+    --progress-border-width: var(--emc-border-width);
+    --progress-border-radius: var(--emc-border-radius);
+}

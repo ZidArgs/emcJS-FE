@@ -16,8 +16,6 @@ export default class ButtonVariants extends Enum {
 
     static INFO = new this("info");
 
-    static LIGHT = new this("light");
-
-    static DARK = new this("dark");
+    static INVERSE = new this("inverse");
 
 }

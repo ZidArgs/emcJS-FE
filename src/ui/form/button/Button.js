@@ -1,17 +1,19 @@
-
 import {deepClone} from "@emcjs/core/util/helper/DeepClone.js";
-import CustomFormElement from "../../element/CustomFormElement.js";
-import ButtonVariants from "../../../enum/form/ButtonVariants.js";
+
 import ButtonBorderPositions from "../../../enum/form/ButtonBorderPositions.js";
+import ButtonStyles from "../../../enum/form/ButtonStyles.js";
+import ButtonVariants from "../../../enum/form/ButtonVariants.js";
 import {registerFocusable} from "../../../util/element/ElementFocusManager.js";
-import "../../i18n/I18nTooltip.js";
+import CustomFormElement from "../../element/CustomFormElement.js";
 import "../../i18n/I18nLabel.js";
+import "../../i18n/I18nTooltip.js";
 import "../../icon/FAIcon.js";
 import "../../icon/FontIcon.js";
-import TPL from "./Button.js.html" assert {type: "html"};
+
+import CONFIG_FIELDS from "./Button.js.json" assert {type: "json"};
 import STYLE from "./Button.js.css" assert {type: "css"};
 import VARIANT_STYLE from "./style/ButtonVariant.css" assert {type: "css"};
-import CONFIG_FIELDS from "./Button.js.json" assert {type: "json"};
+import TPL from "./Button.js.html" assert {type: "html"};
 
 // TODO add "outline" variants
 export default class Button extends CustomFormElement {
@@ -114,6 +116,14 @@ export default class Button extends CustomFormElement {
         return this.getEnumAttribute("variant", ButtonVariants);
     }
 
+    set buttonStyle(value) {
+        this.setEnumAttribute("button-style", value, ButtonStyles);
+    }
+
+    get buttonStyle() {
+        return this.getEnumAttribute("button-style", ButtonStyles);
+    }
+
     set active(value) {
         this.setBooleanAttribute("active", value);
     }
@@ -147,7 +157,9 @@ export default class Button extends CustomFormElement {
     }
 
     static get observedAttributes() {
+        const superObserved = super.observedAttributes ?? [];
         return [
+            ...superObserved,
             "text",
             "icon",
             "tooltip",
@@ -156,6 +168,7 @@ export default class Button extends CustomFormElement {
     }
 
     attributeChangedCallback(name, oldValue, newValue) {
+        super.attributeChangedCallback?.(name, oldValue, newValue);
         switch (name) {
             case "text": {
                 if (oldValue != newValue) {

@@ -1,13 +1,15 @@
 import {immute} from "@emcjs/core/data/Immutable.js";
-import AbstractFormElement from "../../AbstractFormElement.js";
+
 import FormElementRegistry from "../../../../../registry/form/FormElementRegistry.js";
 import {registerFocusable} from "../../../../../util/element/ElementFocusManager.js";
 import {
     setBooleanAttribute, setNumberAttribute
 } from "../../../../../util/node/NodeAttributes.js";
-import TPL from "./SliderInput.js.html" assert {type: "html"};
-import STYLE from "./SliderInput.js.css" assert {type: "css"};
+import AbstractFormElement from "../../AbstractFormElement.js";
+
 import CONFIG_FIELDS from "./SliderInput.js.json" assert {type: "json"};
+import STYLE from "./SliderInput.js.css" assert {type: "css"};
+import TPL from "./SliderInput.js.html" assert {type: "html"};
 
 export default class SliderInput extends AbstractFormElement {
 
@@ -123,10 +125,10 @@ export default class SliderInput extends AbstractFormElement {
         const max = this.max;
         if (min < max) {
             const parts = max - min;
-            this.#inputWrapperEl.style.setProperty("--range-parts", parts);
+            this.#inputWrapperEl.style.setProperty("--slider-parts", parts);
             this.#applyGradationsValue();
         } else {
-            this.#inputWrapperEl.style.setProperty("--range-parts", 1);
+            this.#inputWrapperEl.style.setProperty("--slider-parts", 1);
             this.#applyGradationsValue();
         }
     }
@@ -136,13 +138,13 @@ export default class SliderInput extends AbstractFormElement {
         const max = this.max;
         if (min < max) {
             if (value !== "") {
-                this.#inputWrapperEl.style.setProperty("--range-value", value - min);
+                this.#inputWrapperEl.style.setProperty("--slider-value", value - min);
             } else {
                 const pos = (max - min) / 2;
-                this.#inputWrapperEl.style.setProperty("--range-value", pos - min);
+                this.#inputWrapperEl.style.setProperty("--slider-value", pos - min);
             }
         } else {
-            this.#inputWrapperEl.style.setProperty("--range-value", 0);
+            this.#inputWrapperEl.style.setProperty("--slider-value", 0);
             this.#applyGradationsValue();
         }
     }

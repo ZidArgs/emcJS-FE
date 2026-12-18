@@ -1,0 +1,6 @@
+:root,
+:host {
+    /* === tabpanel === */
+    --tabpanel-categories-border-color: var(--emc-border-color);
+    --tabpanel-categories-border-width: var(--emc-border-width);
+}

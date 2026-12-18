@@ -1,7 +1,8 @@
 import CustomElement from "../../../element/CustomElement.js";
 import "../../../i18n/builtin/I18nInput.js";
-import TPL from "./ErrorButtonItem.js.html" assert {type: "html"};
+
 import STYLE from "./ErrorButtonItem.js.css" assert {type: "css"};
+import TPL from "./ErrorButtonItem.js.html" assert {type: "html"};
 
 export default class ErrorButtonItem extends CustomElement {
 
@@ -32,10 +33,16 @@ export default class ErrorButtonItem extends CustomElement {
     }
 
     static get observedAttributes() {
-        return ["label", "name"];
+        const superObserved = super.observedAttributes ?? [];
+        return [
+            ...superObserved,
+            "label",
+            "name"
+        ];
     }
 
     attributeChangedCallback(name, oldValue, newValue) {
+        super.attributeChangedCallback?.(name, oldValue, newValue);
         switch (name) {
             case "label": {
                 if (oldValue != newValue) {

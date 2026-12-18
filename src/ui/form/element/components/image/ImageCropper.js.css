@@ -15,7 +15,9 @@
     --border-bottom-left-radius: var(--input-border-radius, 6px);
     --border-bottom-right-radius: var(--input-border-radius, 6px);
     --border-radius: var(--border-top-left-radius) var(--border-top-right-radius) var(--border-bottom-right-radius) var(--border-bottom-left-radius);
-    --focus-color: var(--input-focus-color, #06b5ffb0);
+    --focus-ring-width: var(--emc-focus-ring-width, 3px);
+    --focus-ring-offset: var(--emc-focus-ring-offset, 1px);
+    --focus-ring-color: var(--emc-focus-ring-color, #06b5ffb0);
 }
 
 #container {
@@ -34,8 +36,10 @@
     cursor: grab;
 
     &:focus-within {
-        box-shadow: 0 0 2px 3px var(--focus-color, #06b5ff);
-        outline: none;
+        outline-style: solid;
+        outline-width: var(--focus-ring-width, 3px);
+        outline-offset: var(--focus-ring-offset, 0px);
+        outline-color: var(--focus-ring-color, #06b5ffb0);
         z-index: 1;
     }
 

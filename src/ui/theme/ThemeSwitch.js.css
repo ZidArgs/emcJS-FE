@@ -1,0 +1,51 @@
+:host {
+    margin: 6px;
+}
+
+#button {
+    margin: 0;
+}
+
+#icon {
+    margin-right: 8px;
+}
+
+#option-container {
+    position: fixed;
+    display: none;
+    max-height: 300px;
+    margin: 4px 0px;
+    overflow-x: hidden;
+    overflow-y: auto;
+    color: var(--input-text-color, #000000);
+    background-color: var(--input-back-color, #ffffff);
+    border-style: solid;
+    border-width: var(--input-border-width, 2px);
+    border-color: var(--input-border-color, #222222);
+    border-radius: var(--input-border-radius, 6px);
+    z-index: var(--z-index-element-popups, 1000);
+    box-shadow: #000000 4px 4px 8px -4px;
+    text-align: left;
+
+    .option {
+        display: flex;
+        align-items: center;
+        width: 100%;
+        min-height: calc(1em + 16px);
+        padding: 8px;
+        color: var(--select-option-text-color, #000000);
+        background-color: var(--select-option-back-color, #ffffff);
+        user-select: none;
+        white-space: normal;
+        cursor: pointer;
+
+        &:hover {
+            color: var(--select-option-hover-text-color, #000000);
+            background-color: var(--select-option-hover-back-color, #9ff1ff);
+        }
+
+        .option-icon {
+            margin-right: 8px;
+        }
+    }
+}

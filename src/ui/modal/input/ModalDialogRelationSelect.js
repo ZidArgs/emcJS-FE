@@ -1,20 +1,15 @@
-import ModalDialog from "../ModalDialog.js";
 import "../../form/button/Button.js";
 import "../../form/element/select/relation/RelationSelect.js";
-import TPL from "./ModalDialogRelationSelect.js.html" assert {type: "html"};
+import ModalDialog from "../ModalDialog.js";
+
 import STYLE from "./ModalDialogRelationSelect.js.css" assert {type: "css"};
+import TPL from "./ModalDialogRelationSelect.js.html" assert {type: "html"};
 
 export default class ModalDialogRelationSelect extends ModalDialog {
 
     #contentEl;
 
-    #footerEl;
-
     #inputEl;
-
-    #submitEl;
-
-    #cancelEl;
 
     constructor(caption = "Select entity", options = {}) {
         super(caption, {
@@ -26,7 +21,6 @@ export default class ModalDialogRelationSelect extends ModalDialog {
         STYLE.apply(this.shadowRoot);
         /* --- */
         this.#contentEl = this.shadowRoot.getElementById("content");
-        this.#footerEl = this.shadowRoot.getElementById("footer");
 
         this.#inputEl = els.getElementById("input");
         this.#contentEl.append(this.#inputEl);
@@ -34,14 +28,6 @@ export default class ModalDialogRelationSelect extends ModalDialog {
             this.submit();
             event.stopPropagation();
         });
-
-        this.#cancelEl = els.getElementById("cancel");
-        this.#cancelEl.addEventListener("click", () => this.cancel());
-        this.#footerEl.append(this.#cancelEl);
-
-        this.#submitEl = els.getElementById("submit");
-        this.#submitEl.addEventListener("click", () => this.submit());
-        this.#footerEl.append(this.#submitEl);
     }
 
     async show(value) {
@@ -51,6 +37,10 @@ export default class ModalDialogRelationSelect extends ModalDialog {
 
     getSubmitValue() {
         return this.#inputEl.value;
+    }
+
+    getCancelValue() {
+        return null;
     }
 
     set types(value) {

@@ -16,8 +16,10 @@
 }
 
 :host(:focus) {
-    box-shadow: 0 0 2px 3px var(--input-focus-color, #06b5ff);
-    outline: none;
+    outline-style: solid;
+    outline-width: var(--emc-focus-ring-width, 3px);
+    outline-offset: var(--emc-focus-ring-offset, 1px);
+    outline-color: var(--emc-focus-ring-color, #06b5ffb0);
 }
 
 #header {
@@ -108,8 +110,10 @@
 }
 
 .placeholder:focus {
-    box-shadow: 0 0 2px 2px var(--input-focus-color, #06b5ff);
-    outline: none;
+    outline-style: solid;
+    outline-width: var(--focus-ring-width, 3px);
+    outline-offset: var(--focus-ring-offset, 1px);
+    outline-color: var(--focus-ring-color, #06b5ffb0);
 }
 
 :host([disabled]:not([disabled="false"])),

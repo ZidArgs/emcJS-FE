@@ -84,8 +84,8 @@
     border: none;
     align-items: center;
     justify-content: center;
-    color: var(--modal-close-text-color, #222222);
-    background-color: var(--modal-close-back-color, #ffb9b9);
+    color: var(--modal-close-text-color, #ffffff);
+    background-color: var(--modal-close-back-color, #dc3545);
     cursor: pointer;
     user-select: none;
     appearance: none;
@@ -94,12 +94,15 @@
 
     &:hover {
         color: var(--modal-close-hover-text-color, #ffffff);
-        background-color: var(--modal-close-hover-back-color, #ff0000);
+        background-color: var(--modal-close-hover-back-color, #97212d);
     }
 
     &:focus {
-        box-shadow: inset var(--modal-close-focus-color, #000000) 0 0px 3px 4px;
         outline: none;
+    }
+
+    &:focus-visible {
+        box-shadow: inset var(--modal-close-focus-color, #000000) 0 0px 3px 4px;
     }
 }
 

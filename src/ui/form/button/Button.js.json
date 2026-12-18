@@ -36,8 +36,18 @@
             "danger": "Danger",
             "warn": "Warn",
             "info": "Info",
-            "light": "Light",
-            "dark": "Dark"
+            "inverse": "Inverse"
+        }
+    },
+    {
+        "type": "SimpleSelect",
+        "name": "buttonstyle",
+        "label": "Button Style",
+        "value": "",
+        "options": {
+            "": "Solid",
+            "outline": "Outline",
+            "text": "Text"
         }
     },
     {

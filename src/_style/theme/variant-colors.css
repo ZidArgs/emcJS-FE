@@ -1,0 +1,116 @@
+:root,
+:host {
+    /* === color primary === */
+    --emc-color-primary-back: #0087fe;
+    --emc-color-primary-text: #ffffff;
+    --emc-color-primary-border: #07429b;
+    --emc-color-primary-emphasis-back: #0549b1;
+    --emc-color-primary-emphasis-text: #0087fe;
+    --emc-color-primary-focus: #65a2fd;
+
+    /* === color secondary === */
+    --emc-color-secondary-back: #e2e2e2;
+    --emc-color-secondary-text: #000000;
+    --emc-color-secondary-border: #a5a5a5;
+    --emc-color-secondary-emphasis-back: #d3d3d3;
+    --emc-color-secondary-emphasis-text: #646464;
+    --emc-color-secondary-focus: #707070;
+
+    /* === color success === */
+    --emc-color-success-back: #198754;
+    --emc-color-success-text: #ffffff;
+    --emc-color-success-border: #003d21;
+    --emc-color-success-emphasis-back: #145839;
+    --emc-color-success-emphasis-text: #198754;
+    --emc-color-success-focus: #73cfa4;
+
+    /* === color danger === */
+    --emc-color-danger-back: #dc3545;
+    --emc-color-danger-text: #ffffff;
+    --emc-color-danger-border: #5d0009;
+    --emc-color-danger-emphasis-back: #97212d;
+    --emc-color-danger-emphasis-text: #dc3545;
+    --emc-color-danger-focus: #e77782;
+
+    /* === color warn === */
+    --emc-color-warn-back: #ffbb2c;
+    --emc-color-warn-text: #000000;
+    --emc-color-warn-border: #aa7400;
+    --emc-color-warn-emphasis-back: #ffd445;
+    --emc-color-warn-emphasis-text: #ffbb2c;
+    --emc-color-warn-focus: #f8c65b;
+
+    /* === color info === */
+    --emc-color-info-back: #00b4f8;
+    --emc-color-info--text: #000000;
+    --emc-color-info-border: #008ec4;
+    --emc-color-info-emphasis-back: #42d5fd;
+    --emc-color-info-emphasis-text: #00b4f8;
+    --emc-color-info-focus: #219fda;
+
+    /* === color inverse === */
+    --emc-color-inverse-back: #424242;
+    --emc-color-inverse-text: #ffffff;
+    --emc-color-inverse-border: #000000;
+    --emc-color-inverse-emphasis-back: #212121;
+    --emc-color-inverse-emphasis-text: #424242;
+    --emc-color-inverse-focus: #797979;
+}
+
+@media (prefers-color-scheme: dark) {
+
+    :root,
+    :host {
+        /* === color secondary === */
+        --emc-color-secondary-back: #5d666e;
+        --emc-color-secondary-text: #ffffff;
+        --emc-color-secondary-border: #373737;
+        --emc-color-secondary-emphasis-back: #474747;
+        --emc-color-secondary-emphasis-text: #9b9b9b;
+        --emc-color-secondary-focus: #a7a7a7;
+
+        /* === color inverse === */
+        --emc-color-inverse-back: #cccccc;
+        --emc-color-inverse-text: #222222;
+        --emc-color-inverse-border: #ffffff;
+        --emc-color-inverse-emphasis-back: #eeeeee;
+        --emc-color-inverse-emphasis-text: #cccccc;
+        --emc-color-inverse-focus: #e0e0e0;
+    }
+}
+
+[data-emc-theme=light] {
+    /* === color secondary === */
+    --emc-color-secondary-back: #e2e2e2;
+    --emc-color-secondary-text: #000000;
+    --emc-color-secondary-border: #a5a5a5;
+    --emc-color-secondary-emphasis-back: #d3d3d3;
+    --emc-color-secondary-emphasis-text: #646464;
+    --emc-color-secondary-focus: #707070;
+
+    /* === color inverse === */
+    --emc-color-inverse-back: #424242;
+    --emc-color-inverse-text: #ffffff;
+    --emc-color-inverse-border: #000000;
+    --emc-color-inverse-emphasis-back: #212121;
+    --emc-color-inverse-emphasis-text: #424242;
+    --emc-color-inverse-focus: #797979;
+}
+
+[data-emc-theme=dark] {
+    /* === color secondary === */
+    --emc-color-secondary-back: #5d666e;
+    --emc-color-secondary-text: #ffffff;
+    --emc-color-secondary-border: #373737;
+    --emc-color-secondary-emphasis-back: #474747;
+    --emc-color-secondary-emphasis-text: #9b9b9b;
+    --emc-color-secondary-focus: #a7a7a7;
+
+    /* === color inverse === */
+    --emc-color-inverse-back: #cccccc;
+    --emc-color-inverse-text: #222222;
+    --emc-color-inverse-border: #ffffff;
+    --emc-color-inverse-emphasis-back: #eeeeee;
+    --emc-color-inverse-emphasis-text: #cccccc;
+    --emc-color-inverse-focus: #e0e0e0;
+}

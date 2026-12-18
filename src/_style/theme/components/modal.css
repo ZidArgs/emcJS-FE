@@ -1,0 +1,34 @@
+:root,
+:host {
+    /* === modal === */
+    --modal-back-color: var(--emc-back-color);
+    --modal-text-color: var(--emc-text-color);
+
+    --modal-close-back-color: var(--emc-color-danger-back);
+    --modal-close-text-color: var(--emc-color-danger-text);
+    --modal-close-hover-back-color: var(--emc-color-danger-emphasis-back);
+    --modal-close-hover-text-color: var(--modal-close-text-color);
+    --modal-close-focus-color: var(--modal-close-text-color);
+
+    --modal-border-color: var(--emc-border-color);
+    --modal-border-width: var(--emc-border-width);
+    --modal-border-radius: var(--emc-border-radius);
+
+    --modal-header-back-color: var(--emc-header-back-color);
+    --modal-header-text-color: var(--emc-header-text-color);
+
+    --modal-footer-back-color: var(--modal-header-back-color);
+    --modal-footer-text-color: var(--modal-header-text-color);
+
+    --modal-icon-default-color: var(--emc-state-back-color);
+    --modal-icon-prompt-color: var(--emc-state-prompt-color);
+    --modal-icon-confirm-color: var(--emc-state-confirm-color);
+    --modal-icon-info-color: var(--emc-state-info-color);
+    --modal-icon-alert-color: var(--emc-state-alert-color);
+    --modal-icon-error-color: var(--emc-state-error-color);
+
+    --modal-icon-shadow-color: var(--emc-shadow-color);
+
+    --modal-link-text-color: var(--emc-link-text-color);
+    --modal-link-hover-text-color: var(--emc-link-hover-text-color);
+}
