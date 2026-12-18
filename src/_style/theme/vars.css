@@ -19,7 +19,9 @@
     --z-index-navbar: 900400;
     --z-index-element-popups: 1000;
 
-    /* base */
+    /* === theme === */
+    color-scheme: light dark;
+
     --emc-back-color: #ffffff;
     --emc-text-color: #000000;
     --emc-back-color-subtle: #cccccc;
@@ -87,7 +89,6 @@
     --emc-dataview-empty-border-color: var(--emc-disabled-border-color);
     --emc-dataview-empty-border-width: var(--emc-border-width);
     --emc-dataview-empty-border-radius: var(--emc-border-radius);
-
 }
 
 @media (prefers-color-scheme: dark) {
