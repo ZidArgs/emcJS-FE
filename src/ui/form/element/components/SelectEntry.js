@@ -1,9 +1,10 @@
-import CustomElement from "../../../element/CustomElement.js";
 import CheckBoxStyles from "../../../../enum/form/CheckBoxStyles.js";
+import CustomElement from "../../../element/CustomElement.js";
 import "../../../i18n/I18nLabel.js";
 import "./checkbox/SelectCheckBox.js";
-import TPL from "./SelectEntry.js.html" assert {type: "html"};
+
 import STYLE from "./SelectEntry.js.css" assert {type: "css"};
+import TPL from "./SelectEntry.js.html" assert {type: "html"};
 
 export default class SelectEntry extends CustomElement {
 
@@ -53,7 +54,9 @@ export default class SelectEntry extends CustomElement {
     }
 
     static get observedAttributes() {
+        const superObserved = super.observedAttributes ?? [];
         return [
+            ...superObserved,
             "value",
             "label",
             "selected",
@@ -62,6 +65,7 @@ export default class SelectEntry extends CustomElement {
     }
 
     attributeChangedCallback(name, oldValue, newValue) {
+        super.attributeChangedCallback?.(name, oldValue, newValue);
         switch (name) {
             case "value": {
                 if (oldValue != newValue && !this.label) {

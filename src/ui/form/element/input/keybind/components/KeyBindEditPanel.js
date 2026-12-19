@@ -1,11 +1,13 @@
 import EventTargetManager from "@emcjs/core/util/event/EventTargetManager.js";
+import {toStartUppercaseEndLowercase} from "@emcjs/core/util/helper/string/ConvertCase.js";
 import HotkeyHandler from "@emcjs/core/util/HotkeyHandler.js";
 import {resolveKey} from "@emcjs/core/util/keyboard/KeyConverter.js";
-import {toStartUppercaseEndLowercase} from "@emcjs/core/util/helper/string/ConvertCase.js";
+
 import CustomElement from "../../../../../element/CustomElement.js";
 import "../../../../../keyboard/KeyCap.js";
-import TPL from "./KeyBindEditPanel.js.html" assert {type: "html"};
+
 import STYLE from "./KeyBindEditPanel.js.css" assert {type: "css"};
+import TPL from "./KeyBindEditPanel.js.html" assert {type: "html"};
 
 const BLACKLIST = [
     "Tab",
@@ -126,10 +128,12 @@ export default class KeyBindEditPanel extends CustomElement {
     }
 
     connectedCallback() {
+        super.connectedCallback?.();
         this.#inputEventTargetManager.active = true;
     }
 
     disconnectedCallback() {
+        super.disconnectedCallback?.();
         this.#inputEventTargetManager.active = false;
     }
 

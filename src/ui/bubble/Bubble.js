@@ -37,6 +37,7 @@ export default class Bubble extends CustomElement {
     }
 
     connectedCallback() {
+        super.connectedCallback?.();
         this.#refNode = this.#findRefNode();
         this.#viewportNode = BubbleLayer.findNextLayer(this);
         this.refreshTooltipPosition();
@@ -64,7 +65,7 @@ export default class Bubble extends CustomElement {
     }
 
     attributeChangedCallback(name, oldValue, newValue) {
-        super.attributeChangedCallback?.();
+        super.attributeChangedCallback?.(name, oldValue, newValue);
         switch (name) {
             case "position": {
                 if (oldValue != newValue) {

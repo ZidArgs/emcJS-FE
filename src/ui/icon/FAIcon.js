@@ -1,7 +1,8 @@
 import CustomElement from "../element/CustomElement.js";
 import FontawesomeMixin from "../mixin/FontawesomeMixin.js";
-import TPL from "./FAIcon.js.html" assert {type: "html"};
+
 import STYLE from "./FAIcon.js.css" assert {type: "css"};
+import TPL from "./FAIcon.js.html" assert {type: "html"};
 
 export default class FAIcon extends FontawesomeMixin(CustomElement) {
 
@@ -32,10 +33,12 @@ export default class FAIcon extends FontawesomeMixin(CustomElement) {
     }
 
     static get observedAttributes() {
-        return ["type", "icon"];
+        const superObserved = super.observedAttributes ?? [];
+        return [...superObserved, "type", "icon"];
     }
 
     attributeChangedCallback(name, oldValue, newValue) {
+        super.attributeChangedCallback?.(name, oldValue, newValue);
         if ((name === "type" || name === "icon") && oldValue != newValue) {
             const type = this.type;
             const icon = this.icon;

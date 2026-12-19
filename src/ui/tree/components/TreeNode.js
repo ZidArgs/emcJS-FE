@@ -1,14 +1,16 @@
-import i18n from "@emcjs/core/util/I18n.js";
-import EventTargetManager from "@emcjs/core/util/event/EventTargetManager.js";
 import {debounce} from "@emcjs/core/util/Debouncer.js";
-import CustomElement from "../../element/CustomElement.js";
-import TreeNodeElementManager from "../../../util/tree/manager/TreeNodeElementManager.js";
-import {scrollIntoViewIfNeeded} from "../../../util/node/Scroll.js";
-import {nodeTextComparator} from "../../../util/node/NodeListSort.js";
+import EventTargetManager from "@emcjs/core/util/event/EventTargetManager.js";
+import i18n from "@emcjs/core/util/I18n.js";
+
 import {findParentBySelector} from "../../../util/node/FindParentBySelector.js";
+import {nodeTextComparator} from "../../../util/node/NodeListSort.js";
+import {scrollIntoViewIfNeeded} from "../../../util/node/Scroll.js";
+import TreeNodeElementManager from "../../../util/tree/manager/TreeNodeElementManager.js";
+import CustomElement from "../../element/CustomElement.js";
 import "../../i18n/I18nLabel.js";
-import TPL from "./TreeNode.js.html" assert {type: "html"};
+
 import STYLE from "./TreeNode.js.css" assert {type: "css"};
+import TPL from "./TreeNode.js.html" assert {type: "html"};
 
 const NODE_TYPES = new Map();
 
@@ -166,10 +168,6 @@ export default class TreeNode extends CustomElement {
         }
     }
 
-    disconnectedCallback() {
-        super.disconnectedCallback?.();
-    }
-
     set connectedNode(value) {
         if (value instanceof Node) {
             this.#removeConnectedNode(this.connectedNode);
@@ -234,10 +232,12 @@ export default class TreeNode extends CustomElement {
     }
 
     static get observedAttributes() {
-        return ["label", "sorted"];
+        const superObserved = super.observedAttributes ?? [];
+        return [...superObserved, "label", "sorted"];
     }
 
     attributeChangedCallback(name, oldValue, newValue) {
+        super.attributeChangedCallback?.(name, oldValue, newValue);
         if (oldValue != newValue) {
             switch (name) {
                 case "label": {

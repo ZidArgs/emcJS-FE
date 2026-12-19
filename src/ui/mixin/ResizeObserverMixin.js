@@ -10,16 +10,12 @@ const RESIZE_OBSERVER = new ResizeObserver((entries) => {
 export default createMixin((superclass) => class ResizeObserverMixin extends superclass {
 
     connectedCallback() {
-        if (super.connectedCallback) {
-            super.connectedCallback?.();
-        }
+        super.connectedCallback?.();
         RESIZE_OBSERVER.observe(this);
     }
 
     disconnectedCallback() {
-        if (super.disconnectedCallback) {
-            super.disconnectedCallback?.();
-        }
+        super.disconnectedCallback?.();
         RESIZE_OBSERVER.unobserve(this);
     }
 

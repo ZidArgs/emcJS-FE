@@ -1,6 +1,7 @@
 import CustomElement from "../../../element/CustomElement.js";
-import TPL from "./IconOption.js.html" assert {type: "html"};
+
 import STYLE from "./IconOption.js.css" assert {type: "css"};
+import TPL from "./IconOption.js.html" assert {type: "html"};
 
 export default class IconOption extends CustomElement {
 
@@ -64,12 +65,15 @@ export default class IconOption extends CustomElement {
     }
 
     static get observedAttributes() {
+        const superObserved = super.observedAttributes ?? [];
         return [
+            ...superObserved,
             "icon"
         ];
     }
 
     attributeChangedCallback(name, oldValue, newValue) {
+        super.attributeChangedCallback?.(name, oldValue, newValue);
         switch (name) {
             case "icon": {
                 if (oldValue != newValue) {

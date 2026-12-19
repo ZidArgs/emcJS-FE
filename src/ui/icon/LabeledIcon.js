@@ -1,8 +1,9 @@
-import CustomElement from "../element/CustomElement.js";
 import HorizontalAlign from "../../enum/HorizontalAlign.js";
 import VerticalAlign from "../../enum/VerticalAlign.js";
-import TPL from "./LabeledIcon.js.html" assert {type: "html"};
+import CustomElement from "../element/CustomElement.js";
+
 import STYLE from "./LabeledIcon.js.css" assert {type: "css"};
+import TPL from "./LabeledIcon.js.html" assert {type: "html"};
 
 function getAlign(value) {
     switch (value) {
@@ -60,7 +61,9 @@ export default class LabeledIcon extends CustomElement {
     }
 
     static get observedAttributes() {
+        const superObserved = super.observedAttributes ?? [];
         return [
+            ...superObserved,
             "src",
             "text",
             "halign",
@@ -69,6 +72,7 @@ export default class LabeledIcon extends CustomElement {
     }
 
     attributeChangedCallback(name, oldValue, newValue) {
+        super.attributeChangedCallback?.(name, oldValue, newValue);
         if (oldValue != newValue) {
             switch (name) {
                 case "src": {

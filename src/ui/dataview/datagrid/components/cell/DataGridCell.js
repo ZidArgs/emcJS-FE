@@ -1,8 +1,10 @@
-import {deepClone} from "@emcjs/core/util/helper/DeepClone.js";
 import {isEqual} from "@emcjs/core/util/helper/Comparator.js";
+import {deepClone} from "@emcjs/core/util/helper/DeepClone.js";
+
 import CustomElementDelegating from "../../../../element/CustomElementDelegating.js";
-import TPL from "./DataGridCell.js.html" assert {type: "html"};
+
 import STYLE from "./DataGridCell.js.css" assert {type: "css"};
+import TPL from "./DataGridCell.js.html" assert {type: "html"};
 
 const CELL_TYPES = new Map();
 const MIN_WIDTH = new Map();
@@ -128,10 +130,12 @@ export default class DataGridCell extends CustomElementDelegating {
     }
 
     static get observedAttributes() {
-        return ["value", "col-name"];
+        const superObserved = super.observedAttributes ?? [];
+        return [...superObserved, "value", "col-name"];
     }
 
     attributeChangedCallback(name, oldValue, newValue) {
+        super.attributeChangedCallback?.(name, oldValue, newValue);
         if (oldValue != newValue) {
             switch (name) {
                 case "value": {

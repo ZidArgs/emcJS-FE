@@ -1,11 +1,14 @@
-import CustomElement from "../../element/CustomElement.js";
+import CustomElementDelegating from "../../element/CustomElementDelegating.js";
 import "../../i18n/I18nTooltip.js";
-import TPL from "./HamburgerButton.js.html" assert {type: "html"};
-import STYLE from "./HamburgerButton.js.css" assert {type: "css"};
 
-export default class HamburgerButton extends CustomElement {
+import STYLE from "./HamburgerButton.js.css" assert {type: "css"};
+import TPL from "./HamburgerButton.js.html" assert {type: "html"};
+
+export default class HamburgerButton extends CustomElementDelegating {
 
     #tooltipEl;
+
+    #iconEl;
 
     constructor() {
         super();
@@ -13,6 +16,7 @@ export default class HamburgerButton extends CustomElement {
         STYLE.apply(this.shadowRoot);
         /* --- */
         this.#tooltipEl = this.shadowRoot.getElementById("tooltip");
+        this.#iconEl = this.shadowRoot.getElementById("icon");
     }
 
     set open(val) {
@@ -32,16 +36,27 @@ export default class HamburgerButton extends CustomElement {
     }
 
     static get observedAttributes() {
-        return ["tooltip"];
+        const superObserved = super.observedAttributes ?? [];
+        return [
+            ...superObserved,
+            "tooltip",
+            "open"
+        ];
     }
 
     attributeChangedCallback(name, oldValue, newValue) {
-        if (oldValue != newValue) {
-            switch (name) {
-                case "tooltip":
+        super.attributeChangedCallback?.(name, oldValue, newValue);
+        switch (name) {
+            case "tooltip": {
+                if (oldValue != newValue) {
                     this.#tooltipEl.i18nTooltip = newValue;
-                    break;
-            }
+                }
+            } break;
+            case "open": {
+                if (oldValue != newValue) {
+                    this.#iconEl.icon = this.open ? "cross" : "menu";
+                }
+            } break;
         }
     }
 

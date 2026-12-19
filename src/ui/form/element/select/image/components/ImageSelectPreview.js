@@ -1,7 +1,8 @@
-import CustomFormElement from "../../../../../element/CustomFormElement.js";
 import ImageBackgroundTypes from "../../../../../../enum/form/ImageBackgroundTypes.js";
-import TPL from "./ImageSelectPreview.js.html" assert {type: "html"};
+import CustomFormElement from "../../../../../element/CustomFormElement.js";
+
 import STYLE from "./ImageSelectPreview.js.css" assert {type: "css"};
+import TPL from "./ImageSelectPreview.js.html" assert {type: "html"};
 
 export default class ImageSelectPreview extends CustomFormElement {
 
@@ -46,10 +47,12 @@ export default class ImageSelectPreview extends CustomFormElement {
     }
 
     static get observedAttributes() {
-        return ["value", "text"];
+        const superObserved = super.observedAttributes ?? [];
+        return [...superObserved, "value", "text"];
     }
 
     attributeChangedCallback(name, oldValue, newValue) {
+        super.attributeChangedCallback?.(name, oldValue, newValue);
         switch (name) {
             case "value": {
                 if (oldValue != newValue) {

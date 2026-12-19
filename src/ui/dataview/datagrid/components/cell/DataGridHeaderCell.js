@@ -1,6 +1,7 @@
 import CustomElementDelegating from "../../../../element/CustomElementDelegating.js";
-import TPL from "./DataGridHeaderCell.js.html" assert {type: "html"};
+
 import STYLE from "./DataGridHeaderCell.js.css" assert {type: "css"};
+import TPL from "./DataGridHeaderCell.js.html" assert {type: "html"};
 
 export default class DataGridHeaderCell extends CustomElementDelegating {
 
@@ -82,10 +83,12 @@ export default class DataGridHeaderCell extends CustomElementDelegating {
     }
 
     static get observedAttributes() {
-        return ["col-name", "sortorder"];
+        const superObserved = super.observedAttributes ?? [];
+        return [...superObserved, "col-name", "sortorder"];
     }
 
     attributeChangedCallback(name, oldValue, newValue) {
+        super.attributeChangedCallback?.(name, oldValue, newValue);
         if (oldValue != newValue) {
             switch (name) {
                 case "col-name": {

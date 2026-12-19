@@ -1,8 +1,9 @@
-import CustomElement from "../element/CustomElement.js";
 import LogTypes from "../../enum/log/LogTypes.js";
+import CustomElement from "../element/CustomElement.js";
 import "./LogValue.js";
-import TPL from "./LogEntry.js.html" assert {type: "html"};
+
 import STYLE from "./LogEntry.js.css" assert {type: "css"};
+import TPL from "./LogEntry.js.html" assert {type: "html"};
 
 export default class LogEntry extends CustomElement {
 
@@ -52,7 +53,7 @@ export default class LogEntry extends CustomElement {
     }
 
     attributeChangedCallback(name, oldValue, newValue) {
-        super.attributeChangedCallback?.();
+        super.attributeChangedCallback?.(name, oldValue, newValue);
         switch (name) {
             case "time": {
                 if (oldValue != newValue) {

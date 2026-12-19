@@ -65,7 +65,9 @@ export default class RelationSelectEntry extends CustomElement {
     }
 
     static get observedAttributes() {
+        const superObserved = super.observedAttributes ?? [];
         return [
+            ...superObserved,
             "name",
             "type",
             "selected",
@@ -74,6 +76,7 @@ export default class RelationSelectEntry extends CustomElement {
     }
 
     attributeChangedCallback(name, oldValue, newValue) {
+        super.attributeChangedCallback?.(name, oldValue, newValue);
         switch (name) {
             case "name": {
                 if (oldValue != newValue) {

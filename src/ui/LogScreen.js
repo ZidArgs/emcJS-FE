@@ -1,6 +1,7 @@
 import CustomElement from "./element/CustomElement.js";
-import TPL from "./LogScreen.js.html" assert {type: "html"};
+
 import STYLE from "./LogScreen.js.css" assert {type: "css"};
+import TPL from "./LogScreen.js.html" assert {type: "html"};
 
 export default class LogScreen extends CustomElement {
 
@@ -23,10 +24,12 @@ export default class LogScreen extends CustomElement {
     }
 
     static get observedAttributes() {
-        return ["title"];
+        const superObserved = super.observedAttributes ?? [];
+        return [...superObserved, "title"];
     }
 
     attributeChangedCallback(name, oldValue, newValue) {
+        super.attributeChangedCallback?.(name, oldValue, newValue);
         switch (name) {
             case "title":
                 if (oldValue != newValue) {

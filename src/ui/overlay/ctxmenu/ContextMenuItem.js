@@ -1,6 +1,7 @@
 import CustomElement from "../../element/CustomElement.js";
-import TPL from "./ContextMenuItem.js.html" assert {type: "html"};
+
 import STYLE from "./ContextMenuItem.js.css" assert {type: "css"};
+import TPL from "./ContextMenuItem.js.html" assert {type: "html"};
 
 export default class ContextMenuItem extends CustomElement {
 
@@ -27,10 +28,12 @@ export default class ContextMenuItem extends CustomElement {
     }
 
     static get observedAttributes() {
-        return ["info"];
+        const superObserved = super.observedAttributes ?? [];
+        return [...superObserved, "info"];
     }
 
     attributeChangedCallback(name, oldValue, newValue) {
+        super.attributeChangedCallback?.(name, oldValue, newValue);
         if (oldValue != newValue) {
             switch (name) {
                 case "info": {

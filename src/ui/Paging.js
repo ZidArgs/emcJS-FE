@@ -1,6 +1,7 @@
 import CustomElement from "./element/CustomElement.js";
-import TPL from "./Paging.js.html" assert {type: "html"};
+
 import STYLE from "./Paging.js.css" assert {type: "css"};
+import TPL from "./Paging.js.html" assert {type: "html"};
 
 export default class Paging extends CustomElement {
 
@@ -20,10 +21,12 @@ export default class Paging extends CustomElement {
     }
 
     static get observedAttributes() {
-        return ["active"];
+        const superObserved = super.observedAttributes ?? [];
+        return [...superObserved, "active"];
     }
 
     attributeChangedCallback(name, oldValue, newValue) {
+        super.attributeChangedCallback?.(name, oldValue, newValue);
         switch (name) {
             case "active":
                 if (oldValue != newValue) {

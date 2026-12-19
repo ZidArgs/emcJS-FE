@@ -1,12 +1,15 @@
-import EventManager from "@emcjs/core/util/event/EventManager.js";
-import {deepClone} from "@emcjs/core/util/helper/DeepClone.js";
-import {isEqual} from "@emcjs/core/util/helper/Comparator.js";
 import {debounce} from "@emcjs/core/util/Debouncer.js";
+import EventManager from "@emcjs/core/util/event/EventManager.js";
 import {getArrayMutations} from "@emcjs/core/util/helper/collection/ArrayMutations.js";
-import StickyObserverGroupManager from "../observer/manager/StickyObserverGroupManager.js";
-import SelectCheckBox from "../../ui/form/element/components/checkbox/SelectCheckBox.js";
-import DataGridHeaderCell from "../../ui/dataview/datagrid/components/cell/DataGridHeaderCell.js";
+import {isEqual} from "@emcjs/core/util/helper/Comparator.js";
+import {deepClone} from "@emcjs/core/util/helper/DeepClone.js";
 
+import DataGridHeaderCell from "../../ui/dataview/datagrid/components/cell/DataGridHeaderCell.js";
+import SelectCheckBox from "../../ui/form/element/components/checkbox/SelectCheckBox.js";
+import StickyObserverGroupManager from "../observer/manager/StickyObserverGroupManager.js";
+
+// TODO make more efficient by only updating the needed parts (cache data and compare with new data)
+// TODO add function to set data without updating view
 export default class HeaderManager extends EventTarget {
 
     #dataGridId;

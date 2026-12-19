@@ -1,8 +1,10 @@
 import EventMultiTargetManager from "@emcjs/core/util/event/EventMultiTargetManager.js";
 import {classExtends} from "@emcjs/core/util/helper/Class.js";
+
 import CheckBoxStyles from "../../../enum/form/CheckBoxStyles.js";
-import DataList from "./DataList.js";
 import DataListSelectEntry from "./components/DataListSelectEntry.js";
+import DataList from "./DataList.js";
+
 import STYLE from "./DataListSelect.js.css" assert {type: "css"};
 
 export default class DataListSelect extends DataList {
@@ -140,7 +142,9 @@ export default class DataListSelect extends DataList {
     }
 
     static get observedAttributes() {
+        const superObserved = super.observedAttributes ?? [];
         return [
+            ...superObserved,
             "selectend",
             "multiple",
             "disabled",
@@ -150,6 +154,7 @@ export default class DataListSelect extends DataList {
     }
 
     attributeChangedCallback(name, oldValue, newValue) {
+        super.attributeChangedCallback?.(name, oldValue, newValue);
         if (oldValue != newValue) {
             switch (name) {
                 case "selectend": {

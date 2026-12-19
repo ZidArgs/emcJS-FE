@@ -1,6 +1,7 @@
 import CustomElement from "../element/CustomElement.js";
-import TPL from "./LogValue.js.html" assert {type: "html"};
+
 import STYLE from "./LogValue.js.css" assert {type: "css"};
+import TPL from "./LogValue.js.html" assert {type: "html"};
 
 export default class LogValue extends CustomElement {
 
@@ -28,7 +29,7 @@ export default class LogValue extends CustomElement {
     }
 
     attributeChangedCallback(name, oldValue, newValue) {
-        super.attributeChangedCallback?.();
+        super.attributeChangedCallback?.(name, oldValue, newValue);
         switch (name) {
             case "value": {
                 if (oldValue != newValue) {

@@ -17,7 +17,7 @@
     --border-radius: var(--border-top-left-radius) var(--border-top-right-radius) var(--border-bottom-right-radius) var(--border-bottom-left-radius);
     --focus-ring-width: var(--emc-focus-ring-width, 3px);
     --focus-ring-offset: var(--emc-focus-ring-offset, 1px);
-    --focus-ring-color: var(--emc-focus-ring-color, #06b5ffb0);
+    --focus-ring-color: var(--emc-focus-ring-color, #1cb4f5);
 }
 
 #container {

@@ -1,8 +1,9 @@
 import CustomElement from "../../element/CustomElement.js";
 import "../../i18n/I18nLabel.js";
 import "../../i18n/I18nTooltip.js";
-import TPL from "./NavbarButton.js.html" assert {type: "html"};
+
 import STYLE from "./NavbarButton.js.css" assert {type: "css"};
+import TPL from "./NavbarButton.js.html" assert {type: "html"};
 
 const EXPANDABLE_VALUES = ["down", "right"];
 
@@ -46,10 +47,12 @@ export default class NavbarButton extends CustomElement {
     }
 
     static get observedAttributes() {
-        return ["content", "tooltip"];
+        const superObserved = super.observedAttributes ?? [];
+        return [...superObserved, "content", "tooltip"];
     }
 
     attributeChangedCallback(name, oldValue, newValue) {
+        super.attributeChangedCallback?.(name, oldValue, newValue);
         if (oldValue != newValue) {
             switch (name) {
                 case "content":

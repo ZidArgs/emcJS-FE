@@ -1,6 +1,7 @@
 import CustomElement from "../element/CustomElement.js";
-import TPL from "./CaptionPanel.js.html" assert {type: "html"};
+
 import STYLE from "./CaptionPanel.js.css" assert {type: "css"};
+import TPL from "./CaptionPanel.js.html" assert {type: "html"};
 
 export default class CaptionPanel extends CustomElement {
 
@@ -23,10 +24,12 @@ export default class CaptionPanel extends CustomElement {
     }
 
     static get observedAttributes() {
-        return ["caption"];
+        const superObserved = super.observedAttributes ?? [];
+        return [...superObserved, "caption"];
     }
 
     attributeChangedCallback(name, oldValue, newValue) {
+        super.attributeChangedCallback?.(name, oldValue, newValue);
         switch (name) {
             case "caption":
                 if (oldValue != newValue) {

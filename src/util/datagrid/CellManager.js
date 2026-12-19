@@ -1,9 +1,10 @@
-import {getFromObjectByPath} from "@emcjs/core/util/helper/collection/ObjectContent.js";
-import {deepClone} from "@emcjs/core/util/helper/DeepClone.js";
-import {isEqual} from "@emcjs/core/util/helper/Comparator.js";
 import {debounce} from "@emcjs/core/util/Debouncer.js";
-import {getArrayMutations} from "@emcjs/core/util/helper/collection/ArrayMutations.js";
 import EventManager from "@emcjs/core/util/event/EventManager.js";
+import {getArrayMutations} from "@emcjs/core/util/helper/collection/ArrayMutations.js";
+import {getFromObjectByPath} from "@emcjs/core/util/helper/collection/ObjectContent.js";
+import {isEqual} from "@emcjs/core/util/helper/Comparator.js";
+import {deepClone} from "@emcjs/core/util/helper/DeepClone.js";
+
 import CellCache from "../../data/datagrid/CellCache.js";
 import DataGridCell from "../../ui/dataview/datagrid/components/cell/DataGridCell.js";
 import SelectCheckBox from "../../ui/form/element/components/checkbox/SelectCheckBox.js";
@@ -22,6 +23,8 @@ const BLACKLISTED_ATTRIBUTES = [
     "backcolor"
 ];
 
+// TODO make more efficient by only updating the needed parts (cache data and compare with new data)
+// TODO add function to set data without updating view
 export default class CellManager extends EventTarget {
 
     #dataGridId;

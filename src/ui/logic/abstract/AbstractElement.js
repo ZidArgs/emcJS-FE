@@ -1,9 +1,11 @@
 import {appUID} from "@emcjs/core/util/helper/UniqueGenerator.js";
-import CustomElement from "../../element/CustomElement.js";
+
 import DragDropMemory from "../../../data/DragDropMemory.js";
-import TPL from "./AbstractElement.js.html" assert {type: "html"};
+import CustomElement from "../../element/CustomElement.js";
+
 import STYLE from "./AbstractElement.js.css" assert {type: "css"};
 import STYLE_ERROR from "./AbstractElement.js.ErrorElement.css" assert {type: "css"};
+import TPL from "./AbstractElement.js.html" assert {type: "html"};
 
 function dragStart(event) {
     DragDropMemory.clear();
@@ -248,7 +250,9 @@ export default class AbstractElement extends CustomElement {
     }
 
     static get observedAttributes() {
+        const superObserved = super.observedAttributes ?? [];
         return [
+            ...superObserved,
             "disabled",
             "readonly",
             "visualize",
@@ -257,6 +261,7 @@ export default class AbstractElement extends CustomElement {
     }
 
     attributeChangedCallback(name, oldValue, newValue) {
+        super.attributeChangedCallback?.(name, oldValue, newValue);
         switch (name) {
             case "visualize": {
                 if (oldValue != newValue) {

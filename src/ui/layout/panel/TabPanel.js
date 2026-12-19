@@ -1,8 +1,10 @@
 import {isStringNotEmpty} from "@emcjs/core/util/helper/CheckType.js";
+
 import CustomElement from "../../element/CustomElement.js";
 import "../../form/button/Button.js";
-import TPL from "./TabPanel.js.html" assert {type: "html"};
+
 import STYLE from "./TabPanel.js.css" assert {type: "css"};
+import TPL from "./TabPanel.js.html" assert {type: "html"};
 
 export default class TabPanel extends CustomElement {
 
@@ -55,10 +57,12 @@ export default class TabPanel extends CustomElement {
     }
 
     static get observedAttributes() {
-        return ["active"];
+        const superObserved = super.observedAttributes ?? [];
+        return [...superObserved, "active"];
     }
 
     attributeChangedCallback(name, oldValue, newValue) {
+        super.attributeChangedCallback?.(name, oldValue, newValue);
         if (oldValue != newValue) {
             switch (name) {
                 case "active": {

@@ -1,7 +1,8 @@
 import {attachButtonAction} from "../../../util/form/ButtonActionEventHelper.js";
 import AbstractElement from "./AbstractElement.js";
-import TPL from "./AbstractRestrictorElement.js.html" assert {type: "html"};
+
 import STYLE from "./AbstractRestrictorElement.js.css" assert {type: "css"};
+import TPL from "./AbstractRestrictorElement.js.html" assert {type: "html"};
 
 export default class AbstractRestrictorElement extends AbstractElement {
 
@@ -41,6 +42,7 @@ export default class AbstractRestrictorElement extends AbstractElement {
     }
 
     connectedCallback() {
+        super.connectedCallback?.();
         if (this.editable) {
             this.#placeholderEl.disabled = false;
             this.#inputEl.disabled = false;

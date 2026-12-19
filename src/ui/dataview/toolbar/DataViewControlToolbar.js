@@ -1,14 +1,15 @@
+import AbstractDataProvider from "@emcjs/core/util/dataprovider/AbstractDataProvider.js";
 import {debounce} from "@emcjs/core/util/Debouncer.js";
 import EventTargetManager from "@emcjs/core/util/event/EventTargetManager.js";
+
 import CustomElementDelegating from "../../element/CustomElementDelegating.js";
-import "../../i18n/I18nLabel.js";
 import "../../form/button/Button.js";
-import TPL from "./DataViewControlToolbar.js.html" assert {type: "html"};
+import "../../i18n/I18nLabel.js";
+
 import STYLE from "./DataViewControlToolbar.js.css" assert {type: "css"};
-import AbstractDataProvider from "@emcjs/core/util/dataprovider/AbstractDataProvider.js";
+import TPL from "./DataViewControlToolbar.js.html" assert {type: "html"};
 
 // TODO add sort manager (modal with two lists, one contains available columns, the other the sort order)
-
 /* TODO
 - create component for each control
 - add abstract control as base class
@@ -17,7 +18,6 @@ import AbstractDataProvider from "@emcjs/core/util/dataprovider/AbstractDataProv
 
 - updates should be more instant and not one at a time (page, pagesize, total, currernt)
 */
-
 export default class DataViewControlToolbar extends CustomElementDelegating {
 
     static get controls() {
@@ -204,7 +204,9 @@ export default class DataViewControlToolbar extends CustomElementDelegating {
     }
 
     static get observedAttributes() {
+        const superObserved = super.observedAttributes ?? [];
         return [
+            ...superObserved,
             "value",
             "max",
             "size",
@@ -215,6 +217,7 @@ export default class DataViewControlToolbar extends CustomElementDelegating {
     }
 
     attributeChangedCallback(name, oldValue, newValue) {
+        super.attributeChangedCallback?.(name, oldValue, newValue);
         switch (name) {
             case "value": {
                 if (oldValue != newValue) {

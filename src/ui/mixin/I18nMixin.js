@@ -37,12 +37,8 @@ export default createMixin((superclass) => class I18nMixin extends superclass {
     }
 
     connectedCallback() {
-        if (super.connectedCallback) {
-            super.connectedCallback?.();
-        }
-        /* --- */
+        super.connectedCallback?.();
         this.#i18nEventManager.active = true;
-        /* --- */
         for (const attr of this.constructor.i18nObservedAttributes) {
             const key = this.getAttribute(attr);
             if (key) {
@@ -52,10 +48,7 @@ export default createMixin((superclass) => class I18nMixin extends superclass {
     }
 
     disconnectedCallback() {
-        if (super.disconnectedCallback) {
-            super.disconnectedCallback?.();
-        }
-        /* --- */
+        super.disconnectedCallback?.();
         this.#i18nEventManager.active = false;
     }
 

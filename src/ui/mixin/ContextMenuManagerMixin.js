@@ -1,6 +1,7 @@
 import {createMixin} from "@emcjs/core/mixin/Mixin.js";
-import EventTargetManager from "@emcjs/core/util/event/EventTargetManager.js";
 import ActiveCounter from "@emcjs/core/util/counter/ActiveCounter.js";
+import EventTargetManager from "@emcjs/core/util/event/EventTargetManager.js";
+
 import ContextMenuLayer from "../overlay/ctxmenu/ContextMenuLayer.js";
 
 const DEFAULT_MENU_ID = "main";
@@ -186,9 +187,7 @@ export default createMixin((superclass) => class ContextMenuManagerMixin extends
     }
 
     connectedCallback() {
-        if (super.connectedCallback) {
-            super.connectedCallback?.();
-        }
+        super.connectedCallback?.();
         const catcherEl = ContextMenuLayer.findNextLayer(this);
         for (const [, menu] of this.#menus) {
             catcherEl.append(menu);
@@ -196,9 +195,7 @@ export default createMixin((superclass) => class ContextMenuManagerMixin extends
     }
 
     disconnectedCallback() {
-        if (super.disconnectedCallback) {
-            super.disconnectedCallback?.();
-        }
+        super.disconnectedCallback?.();
         for (const [, menu] of this.#menus) {
             menu.remove();
         }

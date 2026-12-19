@@ -1,7 +1,8 @@
 import CustomElement from "../element/CustomElement.js";
 import TooltipLayer from "./TooltipLayer.js";
-import TPL from "./Tooltip.js.html" assert {type: "html"};
+
 import STYLE from "./Tooltip.js.css" assert {type: "css"};
+import TPL from "./Tooltip.js.html" assert {type: "html"};
 
 const LAYER_MARGIN = 5;
 const TOOLTIP_MARGIN = 5;
@@ -16,16 +17,19 @@ export default class Tooltip extends CustomElement {
     }
 
     connectedCallback() {
+        super.connectedCallback?.();
         if (!this.hasAttribute("slot")) {
             this.setAttribute("slot", "tooltip");
         }
     }
 
     static get observedAttributes() {
-        return ["slot"];
+        const superObserved = super.observedAttributes ?? [];
+        return [...superObserved, "slot"];
     }
 
     attributeChangedCallback(name, oldValue, newValue) {
+        super.attributeChangedCallback?.(name, oldValue, newValue);
         if (name == "slot" && newValue != "tooltip") {
             this.setAttribute("slot", "tooltip");
         }

@@ -6,7 +6,6 @@ all; top_bottom right_left; top right bottom left
 @import "./theme/vars.css";
 @import "./theme/variant-colors.css";
 @import "./theme/focus-ring.css";
-@import "./theme/scrollbar.css";
 
 @import "./theme/components.css";
 

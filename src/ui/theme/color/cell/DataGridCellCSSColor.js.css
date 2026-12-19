@@ -19,7 +19,7 @@
 }
 
 :host(:invalid) #input:focus {
-    outline-color: var(--emc-focus-ring-invalid-color, #ff2500b0);
+    outline-color: var(--emc-focus-ring-invalid-color, #eb553a);
 }
 
 #input::placeholder {

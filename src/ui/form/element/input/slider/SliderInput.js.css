@@ -19,7 +19,7 @@
     --fill-color: var(--slider-invalid-fill-color, #ff9987);
     --background-color: var(--input-invalid-back-color, #ffebeb);
     --border-color: var(--input-invalid-border-color, #ff4444);
-    --focus-color: var(--emc-focus-ring-invalid-color, #ff2500b0);
+    --focus-color: var(--emc-focus-ring-invalid-color, #eb553a);
 }
 
 :host([readonly]:not([readonly="false"])) {

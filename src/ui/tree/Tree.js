@@ -1,14 +1,16 @@
-import EventTargetManager from "@emcjs/core/util/event/EventTargetManager.js";
-import i18n from "@emcjs/core/util/I18n.js";
-import {deepClone} from "@emcjs/core/util/helper/DeepClone.js";
 import {debounce} from "@emcjs/core/util/Debouncer.js";
-import CustomElement from "../element/CustomElement.js";
+import EventTargetManager from "@emcjs/core/util/event/EventTargetManager.js";
+import {deepClone} from "@emcjs/core/util/helper/DeepClone.js";
+import i18n from "@emcjs/core/util/I18n.js";
+
 import {nodeTextComparator} from "../../util/node/NodeListSort.js";
 import {scrollIntoViewIfNeeded} from "../../util/node/Scroll.js";
 import TreeNodeElementManager from "../../util/tree/manager/TreeNodeElementManager.js";
+import CustomElement from "../element/CustomElement.js";
 import TreeNode from "./components/TreeNode.js";
-import TPL from "./Tree.js.html" assert {type: "html"};
+
 import STYLE from "./Tree.js.css" assert {type: "css"};
+import TPL from "./Tree.js.html" assert {type: "html"};
 
 // TODO add cut/copy/paste functionality
 // TODO add optional  search
@@ -166,10 +168,12 @@ export default class Tree extends CustomElement {
     }
 
     static get observedAttributes() {
-        return ["sorted"];
+        const superObserved = super.observedAttributes ?? [];
+        return [...superObserved, "sorted"];
     }
 
     attributeChangedCallback(name, oldValue, newValue) {
+        super.attributeChangedCallback?.(name, oldValue, newValue);
         if (oldValue != newValue) {
             switch (name) {
                 case "sorted": {

@@ -1,6 +1,7 @@
 import CustomElement from "../element/CustomElement.js";
-import TPL from "./Icon.js.html" assert {type: "html"};
+
 import STYLE from "./Icon.js.css" assert {type: "css"};
+import TPL from "./Icon.js.html" assert {type: "html"};
 
 export default class Icon extends CustomElement {
 
@@ -23,10 +24,12 @@ export default class Icon extends CustomElement {
     }
 
     static get observedAttributes() {
-        return ["src"];
+        const superObserved = super.observedAttributes ?? [];
+        return [...superObserved, "src"];
     }
 
     attributeChangedCallback(name, oldValue, newValue) {
+        super.attributeChangedCallback?.(name, oldValue, newValue);
         if (oldValue != newValue) {
             switch (name) {
                 case "src": {

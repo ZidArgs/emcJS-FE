@@ -1,11 +1,13 @@
+import {debounce} from "@emcjs/core/util/Debouncer.js";
 import EventManager from "@emcjs/core/util/event/EventManager.js";
 import {deepClone} from "@emcjs/core/util/helper/DeepClone.js";
-import {debounce} from "@emcjs/core/util/Debouncer.js";
+
 import CustomElement from "../../element/CustomElement.js";
-import ContextMenuLayer from "./ContextMenuLayer.js";
 import "./ContextMenuItem.js";
-import TPL from "./ContextMenu.js.html" assert {type: "html"};
+import ContextMenuLayer from "./ContextMenuLayer.js";
+
 import STYLE from "./ContextMenu.js.css" assert {type: "css"};
+import TPL from "./ContextMenu.js.html" assert {type: "html"};
 
 const Q_TAB = [
     "button:not([tabindex=\"-1\"])",
@@ -93,14 +95,12 @@ export default class ContextMenu extends CustomElement {
 
     connectedCallback() {
         super.connectedCallback?.();
-
         this.#entriesEventManager.active = true;
         this.initItems();
     }
 
     disconnectedCallback() {
         super.disconnectedCallback?.();
-
         this.#entriesEventManager.active = false;
     }
 

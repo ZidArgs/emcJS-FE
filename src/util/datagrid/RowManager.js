@@ -1,10 +1,11 @@
+import ArraySet from "@emcjs/core/data/collection/ArraySet.js";
+import {debounce} from "@emcjs/core/util/Debouncer.js";
+import EventManager from "@emcjs/core/util/event/EventManager.js";
+import {isArrayOf} from "@emcjs/core/util/helper/CheckType.js";
+import {getArrayMutations} from "@emcjs/core/util/helper/collection/ArrayMutations.js";
 import {isEqual} from "@emcjs/core/util/helper/Comparator.js";
 import {deepClone} from "@emcjs/core/util/helper/DeepClone.js";
-import {isArrayOf} from "@emcjs/core/util/helper/CheckType.js";
-import {debounce} from "@emcjs/core/util/Debouncer.js";
-import ArraySet from "@emcjs/core/data/collection/ArraySet.js";
-import {getArrayMutations} from "@emcjs/core/util/helper/collection/ArrayMutations.js";
-import EventManager from "@emcjs/core/util/event/EventManager.js";
+
 import CellCache from "../../data/datagrid/CellCache.js";
 import CellManager from "./CellManager.js";
 
@@ -12,6 +13,8 @@ const DRAG_PREVIEW = document.createElement("div");
 DRAG_PREVIEW.style.display = "none";
 document.body.append(DRAG_PREVIEW);
 
+// TODO make more efficient by only updating the needed parts (cache data and compare with new data)
+// TODO add function to set data without updating view
 export default class RowManager extends EventTarget {
 
     #dataGridId;

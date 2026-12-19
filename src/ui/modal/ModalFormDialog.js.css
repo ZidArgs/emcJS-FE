@@ -27,7 +27,7 @@
     outline-style: solid;
     outline-width: var(--emc-focus-ring-width, 3px);
     outline-offset: var(--emc-focus-ring-offset, 1px);
-    outline-color: var(--emc-focus-ring-color, #06b5ffb0);
+    outline-color: var(--emc-focus-ring-color, #1cb4f5);
 }
 
 ::slotted(input.prompt-input::placeholder) {

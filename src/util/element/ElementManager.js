@@ -1,5 +1,3 @@
-
-import {deepClone} from "@emcjs/core/util/helper/DeepClone.js";
 import {debounce} from "@emcjs/core/util/Debouncer.js";
 import {
     isFunction,
@@ -7,7 +5,10 @@ import {
 } from "@emcjs/core/util/helper/CheckType.js";
 import {getArrayMutations} from "@emcjs/core/util/helper/collection/ArrayMutations.js";
 import {isEqual} from "@emcjs/core/util/helper/Comparator.js";
+import {deepClone} from "@emcjs/core/util/helper/DeepClone.js";
 
+// TODO make more efficient by only updating the needed parts (cache data and compare with new data)
+// TODO add function to set data without updating view
 export default class ElementManager extends EventTarget {
 
     #target;
@@ -32,10 +33,6 @@ export default class ElementManager extends EventTarget {
         this.#target = target;
         this.#params = params;
     }
-
-    connectedCallback() {}
-
-    disconnectedCallback() {}
 
     manage(data) {
         if (!Array.isArray(data)) {

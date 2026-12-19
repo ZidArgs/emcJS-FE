@@ -1,15 +1,17 @@
 import {immute} from "@emcjs/core/data/Immutable.js";
 import {delimitInteger} from "@emcjs/core/util/helper/number/Integer.js";
-import CustomElement from "../element/CustomElement.js";
+
+import {getBoundingContentRect} from "../../util/element/ElementSizeRetriever.js";
 import {findAllParentsBySelector} from "../../util/node/FindParentBySelector.js";
 import {
     scrollIntoView, scrollIntoViewIfNeeded
 } from "../../util/node/Scroll.js";
-import {getBoundingContentRect} from "../../util/element/ElementSizeRetriever.js";
+import CustomElement from "../element/CustomElement.js";
 import "../i18n/I18nLabel.js";
-import TPL from "./FormSection.js.html" assert {type: "html"};
-import STYLE from "./FormSection.js.css" assert {type: "css"};
+
 import CONFIG_FIELDS from "./FormSection.js.json" assert {type: "json"};
+import STYLE from "./FormSection.js.css" assert {type: "css"};
+import TPL from "./FormSection.js.html" assert {type: "html"};
 
 export default class FormSection extends CustomElement {
 
@@ -44,6 +46,7 @@ export default class FormSection extends CustomElement {
     }
 
     connectedCallback() {
+        super.connectedCallback?.();
         this.#parentSectionEls = findAllParentsBySelector(this, "emc-form-section");
         const level = delimitInteger(this.#parentSectionEls.length + 1, 1, 6);
 
@@ -55,6 +58,7 @@ export default class FormSection extends CustomElement {
     }
 
     disconnectedCallback() {
+        super.disconnectedCallback?.();
         this.#headerEl.innerHTML = "";
     }
 

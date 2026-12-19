@@ -1,24 +1,25 @@
-
-import {appUID} from "@emcjs/core/util/helper/UniqueGenerator.js";
-import {isEqual} from "@emcjs/core/util/helper/Comparator.js";
-import {deepClone} from "@emcjs/core/util/helper/DeepClone.js";
+import DataReceiverMixin from "@emcjs/core/util/datareceiver/DataReceiverMixin.js";
 import {debounce} from "@emcjs/core/util/Debouncer.js";
 import {filterInPlace} from "@emcjs/core/util/helper/collection/ArrayMutations.js";
-import DataReceiverMixin from "@emcjs/core/util/datareceiver/DataReceiverMixin.js";
-import CustomElement from "../../element/CustomElement.js";
+import {isEqual} from "@emcjs/core/util/helper/Comparator.js";
+import {deepClone} from "@emcjs/core/util/helper/DeepClone.js";
+import {appUID} from "@emcjs/core/util/helper/UniqueGenerator.js";
+
 import CellCache from "../../../data/datagrid/CellCache.js";
-import BusyIndicator from "../../BusyIndicator.js";
-import StickyObserver from "../../../util/observer/StickyObserver.js";
+import "../../../loader/CellTypeLoader.js";
 import HeaderManager from "../../../util/datagrid/HeaderManager.js";
 import RowManager from "../../../util/datagrid/RowManager.js";
 import {getAllAttributes} from "../../../util/node/NodeAttributes.js";
 import MutationObserverManager from "../../../util/observer/manager/MutationObserverManager.js";
+import StickyObserver from "../../../util/observer/StickyObserver.js";
+import BusyIndicator from "../../BusyIndicator.js";
+import CustomElement from "../../element/CustomElement.js";
+import "../../i18n/I18nLabel.js";
 import Column from "./Column.js";
 import DataGridCell from "./components/cell/DataGridCell.js";
-import "../../i18n/I18nLabel.js";
-import "../../../loader/CellTypeLoader.js";
-import TPL from "./DataGrid.js.html" assert {type: "html"};
+
 import STYLE from "./DataGrid.js.css" assert {type: "css"};
+import TPL from "./DataGrid.js.html" assert {type: "html"};
 
 const MUTATION_CONFIG = {attributes: true};
 
@@ -374,7 +375,9 @@ export default class DataGrid extends DataReceiverMixin(CustomElement) {
     }
 
     static get observedAttributes() {
+        const superObserved = super.observedAttributes ?? [];
         return [
+            ...superObserved,
             "sortable",
             "selectable",
             "selectend",
@@ -385,6 +388,7 @@ export default class DataGrid extends DataReceiverMixin(CustomElement) {
     }
 
     attributeChangedCallback(name, oldValue, newValue) {
+        super.attributeChangedCallback?.(name, oldValue, newValue);
         if (oldValue != newValue) {
             switch (name) {
                 case "sortable": {

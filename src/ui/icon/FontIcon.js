@@ -1,7 +1,8 @@
 import CustomElement from "../element/CustomElement.js";
 import IconStyleMixin from "../mixin/IconStyleMixin.js";
-import TPL from "./FontIcon.js.html" assert {type: "html"};
+
 import STYLE from "./FontIcon.js.css" assert {type: "css"};
+import TPL from "./FontIcon.js.html" assert {type: "html"};
 
 export default class FontIcon extends IconStyleMixin(CustomElement) {
 
@@ -32,10 +33,12 @@ export default class FontIcon extends IconStyleMixin(CustomElement) {
     }
 
     static get observedAttributes() {
-        return ["icon"];
+        const superObserved = super.observedAttributes ?? [];
+        return [...superObserved, "icon"];
     }
 
     attributeChangedCallback(name, oldValue, newValue) {
+        super.attributeChangedCallback?.(name, oldValue, newValue);
         if (name === "icon" && oldValue != newValue) {
             this.#iconEl.className = `emcjs-icon-${newValue}`;
         }

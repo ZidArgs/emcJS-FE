@@ -1,8 +1,9 @@
 import CustomElementDelegating from "../element/CustomElementDelegating.js";
-import "../input/SearchField.js";
 import "../i18n/I18nTooltip.js";
-import TPL from "./SelectionHeader.js.html" assert {type: "html"};
+import "../input/SearchField.js";
+
 import STYLE from "./SelectionHeader.js.css" assert {type: "css"};
+import TPL from "./SelectionHeader.js.html" assert {type: "html"};
 
 /**
  * @deprecated
@@ -59,10 +60,12 @@ export default class SelectionHeader extends CustomElementDelegating {
     }
 
     static get observedAttributes() {
-        return ["checked", "search"];
+        const superObserved = super.observedAttributes ?? [];
+        return [...superObserved, "checked", "search"];
     }
 
     attributeChangedCallback(name, oldValue, newValue) {
+        super.attributeChangedCallback?.(name, oldValue, newValue);
         if (oldValue != newValue) {
             switch (name) {
                 case "checked": {

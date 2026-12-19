@@ -110,9 +110,10 @@
     display: flex;
     align-items: center;
     justify-content: flex-end;
+    flex-wrap: wrap;
     flex-shrink: 0;
     min-height: 16px;
-    padding: 5px;
+    padding: 5px 5px 0px;
     color: var(--modal-footer-text-color, #000000);
     background-color: var(--modal-footer-back-color, #e4e4e4);
     border-top: solid var(--modal-border-width, 2px) var(--modal-border-color, #cccccc);
@@ -121,14 +122,21 @@
         display: none;
     }
 
-    & > * {
-        margin: 0px 5px;
-
-        &.button {
-            min-width: 100px;
-        }
+    * {
+        margin: 0px 5px 5px;
     }
 
+    .button {
+        min-width: 100px;
+    }
+
+    .group {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        flex-wrap: wrap;
+        margin: 0px;
+    }
 
 }
 
@@ -276,7 +284,7 @@ a {
         outline-style: solid;
         outline-width: var(--emc-focus-ring-width, 3px);
         outline-offset: var(--emc-focus-ring-offset, 1px);
-        outline-color: var(--emc-focus-ring-color, #06b5ffb0);
+        outline-color: var(--emc-focus-ring-color, #1cb4f5);
     }
 }
 

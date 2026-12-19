@@ -4,11 +4,13 @@ import {
     isFunction,
     isHttpUrl
 } from "@emcjs/core/util/helper/CheckType.js";
+
 import CustomElement from "../element/CustomElement.js";
-import "./button/NavbarButton.js";
 import "./button/HamburgerButton.js";
-import TPL from "./NavBar.js.html" assert {type: "html"};
+import "./button/NavbarButton.js";
+
 import STYLE from "./NavBar.js.css" assert {type: "css"};
+import TPL from "./NavBar.js.html" assert {type: "html"};
 
 const MIXINS = new Map();
 
@@ -92,10 +94,12 @@ export default class NavBar extends CustomElement {
     }
 
     static get observedAttributes() {
-        return ["maxwidth"];
+        const superObserved = super.observedAttributes ?? [];
+        return [...superObserved, "maxwidth"];
     }
 
     attributeChangedCallback(name, oldValue, newValue) {
+        super.attributeChangedCallback?.(name, oldValue, newValue);
         if (name == "maxwidth") {
             if (oldValue != newValue) {
                 this.#containerEl.style.maxWidth = `${newValue}px`;
