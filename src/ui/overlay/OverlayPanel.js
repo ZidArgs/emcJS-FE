@@ -1,9 +1,10 @@
-import CustomElement from "../element/CustomElement.js";
 import {getFocusableElements} from "../../util/element/ElementFocusManager.js";
+import CustomElement from "../element/CustomElement.js";
 import "../form/button/Button.js";
 import "../icon/FontIcon.js";
-import TPL from "./OverlayPanel.js.html" assert {type: "html"};
+
 import STYLE from "./OverlayPanel.js.css" assert {type: "css"};
+import TPL from "./OverlayPanel.js.html" assert {type: "html"};
 
 let activeOverlay = null;
 
@@ -90,14 +91,6 @@ export default class OverlayPanel extends CustomElement {
         } else  {
             this.#closeEl.focus();
         }
-    }
-
-    focusFirst() {
-        this.#closeEl.focus();
-    }
-
-    focusLast() {
-        this.#closeEl.focus();
     }
 
 }

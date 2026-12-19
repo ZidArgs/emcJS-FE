@@ -1,19 +1,20 @@
-
 import UniqueEntriesStack from "@emcjs/core/data/stack/UniqueEntriesStack.js";
 import {
     isColorString, isPrimitive,
     isStringNotEmpty
 } from "@emcjs/core/util/helper/CheckType.js";
-import CustomElement from "../element/CustomElement.js";
+
 import Direction from "../../enum/Direction.js";
-import {getFocusableElements} from "../../util/element/ElementFocusManager.js";
 import BusyIndicatorController from "../../util/busy/BusyIndicatorController.js";
+import {getFocusableElements} from "../../util/element/ElementFocusManager.js";
 import BusyIndicator from "../BusyIndicator.js";
+import CustomElement from "../element/CustomElement.js";
 import "../i18n/I18nLabel.js";
 import "../icon/FAIcon.js";
 import "../icon/FontIcon.js";
-import TPL from "./Modal.js.html" assert {type: "html"};
+
 import STYLE from "./Modal.js.css" assert {type: "css"};
+import TPL from "./Modal.js.html" assert {type: "html"};
 
 const SIZE_REGEXP = /^[0-9]+(?:\.[0-9]+)?(?:em|px|%)$/;
 
@@ -286,29 +287,6 @@ export default class Modal extends CustomElement {
                 const footerEls = this.#getFooterFocusable();
                 if (footerEls.length) {
                     footerEls[0].focus();
-                } else {
-                    this.#closeEl.focus();
-                }
-            }
-        }
-    }
-
-    focusFirst() {
-        this.#closeEl.focus();
-    }
-
-    focusLast() {
-        const footerEls = this.#getFooterFocusable();
-        if (footerEls.length) {
-            footerEls.at(-1).focus();
-        } else {
-            const contentEls = this.#getContentFocusable();
-            if (contentEls.length) {
-                contentEls.at(-1).focus();
-            } else  {
-                const textEls = this.#getTextFocusable();
-                if (textEls.length) {
-                    textEls.at(-1).focus();
                 } else {
                     this.#closeEl.focus();
                 }

@@ -1,16 +1,18 @@
 import SearchEvery from "@emcjs/core/util/search/SearchEvery.js";
-import CustomElement from "../element/CustomElement.js";
+
 import FormContext from "../../util/form/context/FormContext.js";
-import FormBuilder from "../../util/form/FormBuilder.js";
 import {getFilterText} from "../../util/form/FilterTextHelper.js";
-import TreeNode from "../tree/components/TreeNode.js";
-import SectionTreeManager from "../../util/form/manager/SectionTreeManager.js";
+import FormBuilder from "../../util/form/FormBuilder.js";
 import FormErrorButtonManager from "../../util/form/manager/errorbutton/FormErrorButtonManager.js";
+import SectionTreeManager from "../../util/form/manager/SectionTreeManager.js";
+import CustomElement from "../element/CustomElement.js";
 import "../form/element/input/search/SearchInput.js";
-import "../tree/Tree.js";
 import "../navigation/button/HamburgerButton.js";
-import TPL from "./SettingsPanel.js.html" assert {type: "html"};
+import TreeNode from "../tree/components/TreeNode.js";
+import "../tree/Tree.js";
+
 import STYLE from "./SettingsPanel.js.css" assert {type: "css"};
+import TPL from "./SettingsPanel.js.html" assert {type: "html"};
 
 export default class SettingsPanel extends CustomElement {
 
@@ -253,24 +255,6 @@ export default class SettingsPanel extends CustomElement {
 
     initialFocus() {
         this.#searchEl.focus();
-    }
-
-    focusFirst() {
-        const panelWidth = this.clientWidth;
-        if (panelWidth < 800) {
-            this.#hamburgerEl.focus();
-        } else {
-            this.#searchEl.focus();
-        }
-    }
-
-    focusLast() {
-        const inputEls = this.#settingsFormEl.querySelectorAll("[name]");
-        if (inputEls.length > 0) {
-            inputEls.at(-1).focus();
-        } else {
-            this.#formSectionNavigationEl.focus();
-        }
     }
 
     setErrorButton(errorButtonEl) {

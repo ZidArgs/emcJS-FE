@@ -1,9 +1,10 @@
-import OverlayPanel from "../overlay/OverlayPanel.js";
 import "../form/button/Button.js";
 import "../icon/FontIcon.js";
+import OverlayPanel from "../overlay/OverlayPanel.js";
 import "./SettingsPanel.js";
-import TPL from "./SettingsOverlay.js.html" assert {type: "html"};
+
 import STYLE from "./SettingsOverlay.js.css" assert {type: "css"};
+import TPL from "./SettingsOverlay.js.html" assert {type: "html"};
 
 export default class SettingsOverlay extends OverlayPanel {
 
@@ -135,10 +136,6 @@ export default class SettingsOverlay extends OverlayPanel {
 
     initialFocus() {
         this.#settingsPanelEl.initialFocus();
-    }
-
-    focusLast() {
-        this.#submitEl.focus();
     }
 
 }

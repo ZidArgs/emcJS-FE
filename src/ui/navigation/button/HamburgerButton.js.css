@@ -37,7 +37,7 @@ button {
     border-color: var(--border-color);
     border-radius: var(--border-radius);
     font-weight: bold;
-    font-size: 2em;
+    font-size: 1.6em;
     text-align: left;
     cursor: pointer;
     outline: none;
