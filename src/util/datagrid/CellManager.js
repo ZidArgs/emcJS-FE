@@ -105,6 +105,13 @@ export default class CellManager extends EventTarget {
         this.#lastCellEl = document.createElement("td");
         this.#lastCellEl.classList.add("cell");
         this.#lastCellEl.classList.add("last-cell");
+
+        this.#eventManager.set(this, "edit", (event) => {
+            const {
+                value, columnName
+            } = event.data;
+            this.#valueCache.set(columnName, value);
+        });
     }
 
     set selected(value) {

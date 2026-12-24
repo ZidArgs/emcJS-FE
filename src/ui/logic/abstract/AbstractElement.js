@@ -1,6 +1,6 @@
 import {appUID} from "@emcjs/core/util/helper/UniqueGenerator.js";
 
-import DragDropMemory from "../../../data/DragDropMemory.js";
+import DragDropElementMemory from "../../../data/dragdrop/DragDropElementMemory.js";
 import CustomElement from "../../element/CustomElement.js";
 
 import STYLE from "./AbstractElement.js.css" assert {type: "css"};
@@ -8,8 +8,8 @@ import STYLE_ERROR from "./AbstractElement.js.ErrorElement.css" assert {type: "c
 import TPL from "./AbstractElement.js.html" assert {type: "html"};
 
 function dragStart(event) {
-    DragDropMemory.clear();
-    DragDropMemory.add(event.currentTarget);
+    DragDropElementMemory.clear();
+    DragDropElementMemory.add(event.currentTarget);
     event.stopPropagation();
 }
 
@@ -355,7 +355,7 @@ export default class AbstractElement extends CustomElement {
     }
 
     static dropOnPlaceholder(event) {
-        const nodes = DragDropMemory.get();
+        const nodes = DragDropElementMemory.get();
         if (nodes.length) {
             const node = nodes[0];
             if (!!node && node instanceof AbstractElement) {
@@ -371,7 +371,7 @@ export default class AbstractElement extends CustomElement {
                 }
             }
         }
-        DragDropMemory.clear();
+        DragDropElementMemory.clear();
         event.preventDefault();
         event.stopPropagation();
         return false;

@@ -136,12 +136,12 @@
         --emc-text-color: #ffffff;
         --emc-back-color-subtle: #585858;
         --emc-text-color-subtle: #cccccc;
-        --emc-hover-back-color: #006f83;
+        --emc-hover-back-color: #2d2050;
         --emc-hover-text-color: #ffffff;
-        --emc-marked-back-color: #00b5d4;
+        --emc-marked-back-color: #6900b1;
         --emc-marked-text-color: #ffffff;
         --emc-border-color: #aaaaaa;
-        --emc-header-back-color: #aaaaaa;
+        --emc-header-back-color: #a584ff;
         --emc-header-text-color: #222222;
 
         --emc-invalid-back-color: #530e0e;
@@ -202,17 +202,16 @@
 }
 
 [data-emc-theme=dark] {
-    color-scheme: dark;
     --emc-back-color: #131313;
     --emc-text-color: #ffffff;
     --emc-back-color-subtle: #585858;
     --emc-text-color-subtle: #cccccc;
-    --emc-hover-back-color: #006f83;
+    --emc-hover-back-color: #2d2050;
     --emc-hover-text-color: #ffffff;
-    --emc-marked-back-color: #00b5d4;
+    --emc-marked-back-color: #6900b1;
     --emc-marked-text-color: #ffffff;
     --emc-border-color: #aaaaaa;
-    --emc-header-back-color: #aaaaaa;
+    --emc-header-back-color: #a584ff;
     --emc-header-text-color: #222222;
 
     --emc-invalid-back-color: #530e0e;

@@ -1,27 +1,28 @@
 import {immute} from "@emcjs/core/data/Immutable.js";
-import {isEqual} from "@emcjs/core/util/helper/Comparator.js";
 import {debounce} from "@emcjs/core/util/Debouncer.js";
+import {isEqual} from "@emcjs/core/util/helper/Comparator.js";
 import {reduceLogic} from "@emcjs/logic/util/LogicReducer.js";
-import AbstractFormElement from "../../AbstractFormElement.js";
-import {attachButtonAction} from "../../../../../util/form/ButtonActionEventHelper.js";
+
+import DragDropElementMemory from "../../../../../data/dragdrop/DragDropElementMemory.js";
+import Direction from "../../../../../enum/Direction.js";
+import "../../../../../loader/LogicElementsLoader.js";
 import FormElementRegistry from "../../../../../registry/form/FormElementRegistry.js";
 import {registerFocusable} from "../../../../../util/element/ElementFocusManager.js";
-import Direction from "../../../../../enum/Direction.js";
-import DragDropMemory from "../../../../../data/DragDropMemory.js";
+import {attachButtonAction} from "../../../../../util/form/ButtonActionEventHelper.js";
+import LogicAbstractElement from "../../../../logic/abstract/AbstractElement.js";
 import ContextMenuManagerMixin from "../../../../mixin/ContextMenuManagerMixin.js";
+import "../../../button/Button.js";
+import "../../../FormRow.js";
+import AbstractFormElement from "../../AbstractFormElement.js";
 import LogicEditorContextMenuElement from "./components/contexmenu/LogicEditorContextMenuElement.js";
 import LogicElementModal from "./components/modal/LogicElementModal.js";
 import LogicJSONModal from "./components/modal/LogicJSONModal.js";
-import LogicAbstractElement from "../../../../logic/abstract/AbstractElement.js";
-import "../../../FormRow.js";
-import "../../../button/Button.js";
-import "../../../../../loader/LogicElementsLoader.js";
-import TPL from "./LogicInput.js.html" assert {type: "html"};
-import STYLE from "./LogicInput.js.css" assert {type: "css"};
+
 import CONFIG_FIELDS from "./LogicInput.js.json" assert {type: "json"};
+import STYLE from "./LogicInput.js.css" assert {type: "css"};
+import TPL from "./LogicInput.js.html" assert {type: "html"};
 
 // TODO add negate function to contextmenu (add optional negation readonly property to logic elements)
-
 const MUTATION_CONFIG = {
     childList: true,
     subtree: true
@@ -110,7 +111,7 @@ export default class LogicInput extends ContextMenuManagerMixin(AbstractFormElem
             return false;
         };
         this.#placeholderEl.ondrop = (event) => {
-            const els = DragDropMemory.get();
+            const els = DragDropElementMemory.get();
             if (els.length) {
                 const el = els[0];
                 if (el) {

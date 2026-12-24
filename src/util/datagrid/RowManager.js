@@ -7,14 +7,14 @@ import {isEqual} from "@emcjs/core/util/helper/Comparator.js";
 import {deepClone} from "@emcjs/core/util/helper/DeepClone.js";
 
 import CellCache from "../../data/datagrid/CellCache.js";
+import DragDropSortMemory from "../../data/dragdrop/DragDropSortMemory.js";
 import CellManager from "./CellManager.js";
 
 const DRAG_PREVIEW = document.createElement("div");
 DRAG_PREVIEW.style.display = "none";
 document.body.append(DRAG_PREVIEW);
 
-// TODO make more efficient by only updating the needed parts (cache data and compare with new data)
-// TODO add function to set data without updating view
+// TODO on edit cell update cache to avoid rerender
 export default class RowManager extends EventTarget {
 
     #dataGridId;
@@ -41,7 +41,7 @@ export default class RowManager extends EventTarget {
 
     #selectEnd = false;
 
-    #draggingRowEl;
+    #dragDropSortMemory;
 
     #eventManager = new EventManager();
 
@@ -95,7 +95,7 @@ export default class RowManager extends EventTarget {
     }
 
     get isDragging() {
-        return this.#draggingRowEl != null;
+        return this.#dragDropSortMemory != null;
     }
 
     set sortOrder(value) {
@@ -262,18 +262,24 @@ export default class RowManager extends EventTarget {
         const rowEl = document.createElement("tr");
         rowEl.rowKey = key;
         this.#eventManager.set(rowEl, "dragstart", (event) => {
-            this.#draggingRowEl = rowEl;
+            this.#dragDropSortMemory = new DragDropSortMemory(rowEl, this.#sortOrder);
             rowEl.classList.add("dragging");
             event.dataTransfer.dropEffect = "move";
             event.dataTransfer.setDragImage(DRAG_PREVIEW, 0, 0);
         });
-        this.#eventManager.set(rowEl, "dragend", () => {
-            this.#draggingRowEl = null;
+        this.#eventManager.set(rowEl, "dragend", (event) => {
+            console.log("dragend", event);
             rowEl.classList.remove("dragging");
-            this.#updateSortOrder();
+            if (this.#dragDropSortMemory.sortChanged(this.#sortOrder)) {
+                const event = new Event("sort-change");
+                event.newOrder = [...this.#sortOrder];
+                event.oldOrder = this.#dragDropSortMemory.sortOrder;
+                this.dispatchEvent(event);
+            }
+            this.#dragDropSortMemory = null;
         });
-        this.#eventManager.set(rowEl, "dragover", (e) => {
-            this.#dragOverItem(e.currentTarget, e.clientY);
+        this.#eventManager.set(rowEl, "dragover", (event) => {
+            this.#dragOverItem(event.currentTarget, event.clientY);
         });
 
         const cellManager = new CellManager(rowEl, this.#cellCache, this.#dataGridId);
@@ -345,23 +351,38 @@ export default class RowManager extends EventTarget {
     });
 
     #dragOverItem(draggingOverItem, cursorY) {
-        if (this.#draggingRowEl && draggingOverItem && draggingOverItem !== this.#draggingRowEl) {
-            const draggedBox = this.#draggingRowEl.getBoundingClientRect();
+        if (this.#dragDropSortMemory.draggedElement && draggingOverItem && draggingOverItem !== this.#dragDropSortMemory.draggedElement) {
+            const draggedBox = this.#dragDropSortMemory.draggedElement.getBoundingClientRect();
             if (cursorY > draggedBox.bottom) {
-                draggingOverItem.after(this.#draggingRowEl);
+                draggingOverItem.after(this.#dragDropSortMemory.draggedElement);
+                this.#moveItemDown(this.#dragDropSortMemory.draggedElement, draggingOverItem);
             } else if (cursorY < draggedBox.top) {
-                draggingOverItem.before(this.#draggingRowEl);
+                draggingOverItem.before(this.#dragDropSortMemory.draggedElement);
+                this.#moveItemUp(this.#dragDropSortMemory.draggedElement, draggingOverItem);
             }
         }
     }
 
-    #updateSortOrder() {
-        const items = [...this.#target.querySelectorAll("tr")];
-        const sortOrder = [];
-        for (const item of items) {
-            sortOrder.push(item.rowKey);
-        }
-        this.sortOrder = sortOrder;
+    #moveItemDown(movingElement) {
+        const index = this.#sortOrder.indexOf(movingElement.rowKey);
+        const afterItem = this.#sortOrder[index + 1];
+        this.#sortOrder = [
+            ...this.#sortOrder.slice(0, index),
+            afterItem,
+            movingElement.rowKey,
+            ...this.#sortOrder.slice(index + 2)
+        ];
+    }
+
+    #moveItemUp(movingElement) {
+        const index = this.#sortOrder.indexOf(movingElement.rowKey);
+        const beforeItem = this.#sortOrder[index - 1];
+        this.#sortOrder = [
+            ...this.#sortOrder.slice(0, index - 1),
+            movingElement.rowKey,
+            beforeItem,
+            ...this.#sortOrder.slice(index + 1)
+        ];
     }
 
 }

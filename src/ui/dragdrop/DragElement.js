@@ -1,12 +1,14 @@
 import {appUID} from "@emcjs/core/util/helper/UniqueGenerator.js";
-import DragDropMemory from "../../data/DragDropMemory.js";
+
+import DragDropElementMemory from "../../data/dragdrop/DragDropElementMemory.js";
 import CustomElement from "../element/CustomElement.js";
-import TPL from "./DragElement.js.html" assert {type: "html"};
+
 import STYLE from "./DragElement.js.css" assert {type: "css"};
+import TPL from "./DragElement.js.html" assert {type: "html"};
 
 function dragElement(event) {
-    DragDropMemory.clear();
-    DragDropMemory.add(event.currentTarget);
+    DragDropElementMemory.clear();
+    DragDropElementMemory.add(event.currentTarget);
     event.stopPropagation();
 }
 

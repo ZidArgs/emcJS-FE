@@ -1,6 +1,6 @@
 const DRAGGED = new Set();
 
-class DragDropMemory {
+class DragDropElementMemory {
 
     add(element) {
         if (Array.isArray(element)) {
@@ -22,4 +22,4 @@ class DragDropMemory {
 
 }
 
-export default new DragDropMemory();
+export default new DragDropElementMemory();
